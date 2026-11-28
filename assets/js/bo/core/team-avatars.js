@@ -1,7 +1,7 @@
 /**
  * Kitten Code — Team Profile Image Resolver
  * Maps back-office user records to their official portrait on the main website
- * (index.html #team & team-profile/*.html) using strict whole-word name and email matching.
+ * ( #team & team-profile/*.html) using strict whole-word name and email matching.
  */
 
 export const TEAM_MEMBERS = [

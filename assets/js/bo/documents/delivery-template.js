@@ -1,5 +1,5 @@
 /**
- * Delivery note (ใบส่งของ) A4 renderer. Shared by the editor preview (delivery.html) and the document viewer.
+ * Delivery note (ใบส่งของ) A4 renderer. Shared by the editor preview (delivery) and the document viewer.
  * Classic script: window.KCDelivery.render(data, container) appends one or more .a4-page elements to `container`.
  * data: { issuer, docNo, docDate(ISO), docRef, custName, custAddr, custTel, shipTo, items:[{desc,qty,unit}], note,
  *         signReceiver, signSender, signAuth }

@@ -553,7 +553,7 @@
             if (!it) return '';
             return `<p class="ct-item">${numbered ? `<span class="ct-no">${num}.${idx}</span>` : ''}<span>${it}</span></p>`;
         }
-        if (it.html) return `<div class="ct-item ct-raw">${it.html}</div>`;
+        if (it) return `<div class="ct-item ct-raw">${it.html}</div>`;
         const list = (it.list || []).map((x) => `<li>${x}</li>`).join('');
         return `<div class="ct-item ct-has-list">${it.text ? `<p>${numbered ? `<span class="ct-no">${num}.${idx}</span>` : ''}<span>${it.text}</span></p>` : ''}<ul class="ct-list">${list}</ul></div>`;
     }
@@ -583,7 +583,7 @@
     function renderNotice(t, f, h, rec) {
         const n = t.notice(f, h, K) || {};
         const paras = (n.paras || []).filter((x) => x !== '' && x != null).map((x) =>
-            typeof x === 'string' ? `<p class="ct-para">${x}</p>` : (x.html ? `<div class="ct-raw">${x.html}</div>` : `<ul class="ct-list">${(x.list || []).map((l) => `<li>${l}</li>`).join('')}</ul>`)).join('');
+            typeof x === 'string' ? `<p class="ct-para">${x}</p>` : (x ? `<div class="ct-raw">${x.html}</div>` : `<ul class="ct-list">${(x.list || []).map((l) => `<li>${l}</li>`).join('')}</ul>`)).join('');
         const signer = String(f.signerName || '').trim();
         const ack = n.ack ? `
             <div class="ct-ack">

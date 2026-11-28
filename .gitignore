@@ -35,3 +35,8 @@ coverage/
 .claude/
 .windsurf/
 .superdesign/tmp/
+
+# Generated copies from tracked asset and sitemap sources
+/public/assets/
+/public/robots.txt
+/public/sitemap.xml

@@ -48,7 +48,7 @@
   };
 
   function section(id) {
-    return isHome ? '#' + id : ROOT + 'index.html#' + id;
+    return isHome ? '#' + id : ROOT + '#' + id;
   }
 
   function langButtons() {
@@ -102,7 +102,7 @@
     return '' +
       '<header id="header" class="header d-flex align-items-center fixed-top">' +
       '<div class="container-fluid container-xl position-relative header-inner">' +
-      '<a href="' + ROOT + 'index.html" class="logo d-flex align-items-center"><h1 class="sitename">KITTEN CODE</h1></a>' +
+      '<a href="' + ROOT + '" class="logo d-flex align-items-center"><h1 class="sitename">KITTEN CODE</h1></a>' +
       '<nav id="navmenu" class="navmenu" aria-label="Main"><ul>' + items + '</ul></nav>' +
       '<div class="header-tools">' + langButtons() +
       '<button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Toggle dark mode">' +
@@ -117,9 +117,9 @@
     var useful = NAV.map(function (n) {
       return '<li><a href="' + section(n[1]) + '" data-i18n="nav.' + n[0] + '">' + FALLBACK.nav[n[0]] + '</a></li>';
     }).join('');
-    useful += '<li><a href="' + ROOT + 'trust.html" data-i18n="footer.trust">Trust &amp; data care</a></li>';
+    useful += '<li><a href="' + ROOT + 'trust" data-i18n="footer.trust">Trust &amp; data care</a></li>';
     var services = SERVICES.map(function (s) {
-      return '<li><a href="' + ROOT + 'services/service-' + s[1] + '.html" data-i18n="services.list.' + s[0] + '.title">' +
+      return '<li><a href="' + ROOT + 'services/service-' + s[1] + '/" data-i18n="services.list.' + s[0] + '.title">' +
         FALLBACK.services[s[0]] + '</a></li>';
     }).join('');
     var mail = 'mailto:kittencode.co.ltd@gmail.com?subject=Project%20inquiry';
@@ -138,7 +138,7 @@
       '<div class="container"><div class="kc-foot-grid">' +
 
       '<div class="kc-foot-col kc-foot-brand" style="--i:0">' +
-      '<a href="' + ROOT + 'index.html" class="kc-foot-logo">KITTEN CODE</a>' +
+      '<a href="' + ROOT + '" class="kc-foot-logo">KITTEN CODE</a>' +
       '<p data-i18n="footer.tagline">A registered digital agency from Phitsanulok, Thailand, building web, apps, AI and media.</p>' +
       '<div class="kc-foot-social">' +
       '<a href="https://www.facebook.com/people/Kitten-Code/61578657051567/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>' +
@@ -182,10 +182,10 @@
 
   function adminLinks(signedIn) {
     if (signedIn) {
-      return '<li><a href="' + ROOT + 'back-office/back-office.html" data-i18n="footer.back_office">Back Office</a></li>' +
+      return '<li><a href="' + ROOT + 'back-office/back-office" data-i18n="footer.back_office">Back Office</a></li>' +
         '<li><a href="#" data-kc-logout data-i18n="footer.logout">Logout</a></li>';
     }
-    return '<li><a href="' + ROOT + 'back-office/login.html" data-i18n="footer.login">Login</a></li>';
+    return '<li><a href="' + ROOT + 'back-office/login" data-i18n="footer.login">Login</a></li>';
   }
 
   function replace(el, html) {

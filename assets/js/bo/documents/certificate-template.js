@@ -11,8 +11,8 @@
 //     - award_partner           : เกียรติบัตรขอบคุณหน่วยงานพันธมิตร / ผู้สนับสนุน
 //     - award_intern_excellence : ประกาศนียบัตรสำเร็จการฝึกงาน (แนวนอน)
 //
-//  Used by back-office/certificate.html (live preview & PDF export) and
-//  back-office/document-viewer.html (re-print from Document Record).
+//  Used by back-office/certificate (live preview & PDF export) and
+//  back-office/document-viewer (re-print from Document Record).
 //  Exposes window.KCCertificate = { render, TYPES, THEMES, isLandscapeCert, buildLandscapeDraft, ... }.
 //  All values are raw text; escaping happens here at render time.
 // ============================================================

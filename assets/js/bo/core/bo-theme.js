@@ -4,7 +4,7 @@
  *  - Font Size : 'small' | 'normal' | 'large' (key: 'kittencode-fontsize')
  *  - Language  : 'th'    | 'en'               (key: 'kittencode-lang')
  *
- * Loaded in <head> on the shell (back-office.html) and every page inside it,
+ * Loaded in <head> on the shell (back-office) and every page inside it,
  * so preferences apply before first paint and stay synchronized across
  * parent shell <-> iframe and across tabs.
  */

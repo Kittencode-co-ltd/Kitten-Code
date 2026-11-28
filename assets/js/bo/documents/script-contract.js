@@ -195,9 +195,9 @@
             el.insertAdjacentHTML('beforeend', `<button type="button" class="btn helper-btn ct-convert" id="ct-convert"><i class="fas fa-file-invoice"></i> ${esc(t.convertTo.label)}</button>`);
             $('ct-convert').addEventListener('click', () => {
                 try { localStorage.setItem('kc_wht_prefill', JSON.stringify(t.convertTo.map(fields))); } catch (e) { /* ignore */ }
-                const inShell = window.parent !== window && /back-office\.html$/.test(window.parent.location.pathname);
+                const inShell = window.parent !== window && window.parent.location.pathname.replace(/[/]$/, '').endsWith('/back-office/back-office');
                 if (inShell) window.parent.location.hash = '#contract:' + t.convertTo.type;
-                else window.location.href = 'contract.html?type=' + t.convertTo.type;
+                else window.location.href = `/back-office/contract/?type=${encodeURIComponent(t.convertTo.type)}`;
             });
         }
     }

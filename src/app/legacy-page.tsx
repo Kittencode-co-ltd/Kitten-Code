@@ -11,13 +11,18 @@ export default function LegacyPage({
   bodyHtml,
   bodyAttrs,
   scripts,
+  htmlLang,
 }: {
   bodyHtml: string;
   bodyAttrs: Record<string, string | true>;
   scripts: LegacyScript[];
+  htmlLang: string;
 }) {
   useEffect(() => {
     const body = document.body;
+    const html = document.documentElement;
+    const previousLang = html.lang;
+    html.lang = htmlLang;
     const saved = new Map<string, string | null>();
     for (const [name, value] of Object.entries(bodyAttrs)) {
       saved.set(name, body.getAttribute(name));
@@ -67,13 +72,14 @@ export default function LegacyPage({
     void run();
     return () => {
       cancelled = true;
+      html.lang = previousLang;
       for (const script of mounted) script.remove();
       for (const [name, value] of saved) {
         if (value === null) body.removeAttribute(name);
         else body.setAttribute(name, value);
       }
     };
-  }, [bodyAttrs, scripts]);
+  }, [bodyAttrs, scripts, htmlLang]);
 
   return <div data-kc-legacy-page="" dangerouslySetInnerHTML={{ __html: bodyHtml }} />;
 }

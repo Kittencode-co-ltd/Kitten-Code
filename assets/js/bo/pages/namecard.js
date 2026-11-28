@@ -12,7 +12,7 @@ const FIELDS = [
 ];
 const LIMITS = { name: 80, nameEn: 80, position: 80, positionEn: 80, tagline: 200, phone: 30, email: 100, line: 50, website: 200, facebook: 200, instagram: 200, address: 200 };
 const ACC_BG = { blue: '#0a72e8', violet: '#5b3cc4', green: '#16803c', amber: '#a15c00', rose: '#c2255c', ink: '#1c1b19' };
-const BASE = new URL('../card.html', location.href);
+const BASE = new URL('/card/', location.origin);
 const urlOf = (slug) => `${BASE.origin}${BASE.pathname}?u=${slug}`;
 
 let me, uid, saved = null, savedSlug = '', accent = 'blue', mount, userDoc = {}, dirty = false;
@@ -23,7 +23,7 @@ let me, uid, saved = null, savedSlug = '', accent = 'blue', mount, userDoc = {},
     $('nc-fields').innerHTML = FIELDS.map(([k, label, type, full]) => `<div class="form-group${full ? ' full' : ''}"><label for="nc-${k}">${esc(label)}</label>`
         + (type === 'textarea' ? `<textarea id="nc-${k}" rows="2" maxlength="${LIMITS[k]}"></textarea>` : `<input id="nc-${k}" type="${type}" maxlength="${LIMITS[k]}">`) + '</div>').join('');
     $('nc-accents').innerHTML = ACCENTS.map(([k, l]) => `<button type="button" class="nc-ac" data-ac="${k}" style="background:${ACC_BG[k]}" aria-label="${esc(l)}" title="${esc(l)}"></button>`).join('');
-    $('nc-base').textContent = `${BASE.host}${BASE.pathname.replace(/[^/]*$/, '')}card.html?u=`;
+    $('nc-base').textContent = `${BASE.host}/card/?u=`;
 
     let existing = null;
     if (userDoc.cardSlug) { try { const s = await getDoc(doc(db, 'cards', userDoc.cardSlug)); if (s.exists()) { existing = s.data(); savedSlug = userDoc.cardSlug; } } catch (e) { console.warn(e); } }

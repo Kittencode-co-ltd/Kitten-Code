@@ -5,7 +5,7 @@
  * - Auto document numbers:   QT-2569-001, INV-2569-001, RC-2569-001
  * - Safe save:               a new document can never overwrite an existing one
  *                            with the same number; editing keeps status/createdAt
- * - Edit mode:               document-record.html hands a saved document to the
+ * - Edit mode:               document-record hands a saved document to the
  *                            editor via localStorage 'kc_edit_doc'
  */
 (function () {

@@ -1,0 +1,214 @@
+[
+  {
+    "route": "/back-office/announcements",
+    "sourcePath": "back-office/announcements.html"
+  },
+  {
+    "route": "/back-office/attendance",
+    "sourcePath": "back-office/attendance.html"
+  },
+  {
+    "route": "/back-office/back-office",
+    "sourcePath": "back-office/back-office.html"
+  },
+  {
+    "route": "/back-office/calendar",
+    "sourcePath": "back-office/calendar.html"
+  },
+  {
+    "route": "/back-office/certificate",
+    "sourcePath": "back-office/certificate.html"
+  },
+  {
+    "route": "/back-office/company",
+    "sourcePath": "back-office/company.html"
+  },
+  {
+    "route": "/back-office/contract",
+    "sourcePath": "back-office/contract.html"
+  },
+  {
+    "route": "/back-office/dashboard",
+    "sourcePath": "back-office/dashboard.html"
+  },
+  {
+    "route": "/back-office/delivery",
+    "sourcePath": "back-office/delivery.html"
+  },
+  {
+    "route": "/back-office/document-record",
+    "sourcePath": "back-office/document-record.html"
+  },
+  {
+    "route": "/back-office/document-viewer",
+    "sourcePath": "back-office/document-viewer.html"
+  },
+  {
+    "route": "/back-office/equipment",
+    "sourcePath": "back-office/equipment.html"
+  },
+  {
+    "route": "/back-office/finance",
+    "sourcePath": "back-office/finance.html"
+  },
+  {
+    "route": "/back-office/financial",
+    "sourcePath": "back-office/financial.html"
+  },
+  {
+    "route": "/back-office/handbook",
+    "sourcePath": "back-office/handbook.html"
+  },
+  {
+    "route": "/back-office/ims",
+    "sourcePath": "back-office/ims.html"
+  },
+  {
+    "route": "/back-office/invoice",
+    "sourcePath": "back-office/invoice.html"
+  },
+  {
+    "route": "/back-office/letter",
+    "sourcePath": "back-office/letter.html"
+  },
+  {
+    "route": "/back-office/login",
+    "sourcePath": "back-office/login.html"
+  },
+  {
+    "route": "/back-office/namecard",
+    "sourcePath": "back-office/namecard.html"
+  },
+  {
+    "route": "/back-office/profile",
+    "sourcePath": "back-office/profile.html"
+  },
+  {
+    "route": "/back-office/qr-gen",
+    "sourcePath": "back-office/qr-gen.html"
+  },
+  {
+    "route": "/back-office/quotation",
+    "sourcePath": "back-office/quotation.html"
+  },
+  {
+    "route": "/back-office/receipt",
+    "sourcePath": "back-office/receipt.html"
+  },
+  {
+    "route": "/back-office/today",
+    "sourcePath": "back-office/today.html"
+  },
+  {
+    "route": "/back-office/user",
+    "sourcePath": "back-office/user.html"
+  },
+  {
+    "route": "/back-office/voucher",
+    "sourcePath": "back-office/voucher.html"
+  },
+  {
+    "route": "/card",
+    "sourcePath": "card.html"
+  },
+  {
+    "route": "/",
+    "sourcePath": "index.html"
+  },
+  {
+    "route": "/services/service-ai-training",
+    "sourcePath": "services/service-ai-training.html"
+  },
+  {
+    "route": "/services/service-chatbot",
+    "sourcePath": "services/service-chatbot.html"
+  },
+  {
+    "route": "/services/service-consult",
+    "sourcePath": "services/service-consult.html"
+  },
+  {
+    "route": "/services/service-data-analysis",
+    "sourcePath": "services/service-data-analysis.html"
+  },
+  {
+    "route": "/services/service-erp",
+    "sourcePath": "services/service-erp.html"
+  },
+  {
+    "route": "/services/service-mobile-app",
+    "sourcePath": "services/service-mobile-app.html"
+  },
+  {
+    "route": "/services/service-multimedia-production",
+    "sourcePath": "services/service-multimedia-production.html"
+  },
+  {
+    "route": "/services/service-rnd",
+    "sourcePath": "services/service-rnd.html"
+  },
+  {
+    "route": "/services/service-system-analysis",
+    "sourcePath": "services/service-system-analysis.html"
+  },
+  {
+    "route": "/services/service-web-app",
+    "sourcePath": "services/service-web-app.html"
+  },
+  {
+    "route": "/services/service-workshops",
+    "sourcePath": "services/service-workshops.html"
+  },
+  {
+    "route": "/team-profile/drop_member/profile-cmo",
+    "sourcePath": "team-profile/drop_member/profile-cmo.html"
+  },
+  {
+    "route": "/team-profile/drop_member/profile-co-cto",
+    "sourcePath": "team-profile/drop_member/profile-co-cto.html"
+  },
+  {
+    "route": "/team-profile/drop_member/profile-dev-beam",
+    "sourcePath": "team-profile/drop_member/profile-dev-beam.html"
+  },
+  {
+    "route": "/team-profile/drop_member/profile-editor",
+    "sourcePath": "team-profile/drop_member/profile-editor.html"
+  },
+  {
+    "route": "/team-profile/profile-advisor-1",
+    "sourcePath": "team-profile/profile-advisor-1.html"
+  },
+  {
+    "route": "/team-profile/profile-advisor-2",
+    "sourcePath": "team-profile/profile-advisor-2.html"
+  },
+  {
+    "route": "/team-profile/profile-ceo",
+    "sourcePath": "team-profile/profile-ceo.html"
+  },
+  {
+    "route": "/team-profile/profile-co-rd-neem",
+    "sourcePath": "team-profile/profile-co-rd-neem.html"
+  },
+  {
+    "route": "/team-profile/profile-dev-jui",
+    "sourcePath": "team-profile/profile-dev-jui.html"
+  },
+  {
+    "route": "/team-profile/profile-dev",
+    "sourcePath": "team-profile/profile-dev.html"
+  },
+  {
+    "route": "/team-profile/profile-hr-beam",
+    "sourcePath": "team-profile/profile-hr-beam.html"
+  },
+  {
+    "route": "/team-profile/profile-rd-aim",
+    "sourcePath": "team-profile/profile-rd-aim.html"
+  },
+  {
+    "route": "/trust",
+    "sourcePath": "trust.html"
+  }
+]

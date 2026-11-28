@@ -1,7 +1,7 @@
         import { app, auth, db, onAuthStateChanged, createUserWithEmailAndPassword, signOut, collection, doc, setDoc, addDoc, getDocs, query, limit, limitToLast, startAfter, endBefore, orderBy, deleteDoc, serverTimestamp, updateDoc, getDoc } from '../core/firebase-config.js';
         import { resolveTeamAvatar } from '../core/team-avatars.js';
 
-        // ── Username → email index (public lookup used by login.html) ──
+        // ── Username → email index (public lookup used by login) ──
         // Stored at usernames/{lowercased username} = { uid, email } so the
         // login page can resolve a username without reading the users collection.
         const usernameKey = (name) => String(name || '').trim().toLowerCase();

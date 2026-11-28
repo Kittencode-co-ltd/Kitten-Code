@@ -16,7 +16,7 @@ export function displayName(u, email) {
 export function requireUser() {
     return new Promise((resolve) => {
         onAuthStateChanged(auth, async (user) => {
-            if (!user) { window.location.replace('login.html'); return; }
+            if (!user) { window.location.replace('login'); return; }
             let u = {};
             try { const s = await getDoc(doc(db, 'users', user.uid)); u = s.exists() ? s.data() : {}; } catch (e) { console.warn(e); }
             resolve({ uid: user.uid, name: displayName(u, user.email), isAdmin: u.role === 'admin' });

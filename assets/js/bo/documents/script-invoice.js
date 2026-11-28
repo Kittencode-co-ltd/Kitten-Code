@@ -768,5 +768,5 @@ window.convertToReceipt = async function() {
         items: state.items.map(item => ({ desc: item.desc, qty: item.qty, price: item.price }))
     };
     localStorage.setItem('kc_convert_data', JSON.stringify(payload));
-    window.location.href = 'receipt.html';
+    window.location.href = 'receipt';
 };

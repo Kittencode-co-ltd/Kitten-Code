@@ -5,7 +5,9 @@ import pages from '../../content/legacy-pages.json';
 
 type PageData = { sourcePath: string; html: string };
 const pageMap = pages as Record<string, PageData>;
-export const dynamic = 'force-dynamic';
+export function generateStaticParams() {
+  return Object.keys(pageMap).filter((route) => !route.startsWith('/back-office/')).map((route) => ({ slug: route === '/' ? [] : route.slice(1).split('/') }));
+}
 
 function normalizeRoute(slug?: string[]) {
   return slug?.length ? `/${slug.join('/')}` : '/';
@@ -23,6 +25,7 @@ function readAttrs(source: string) {
 
 function sourceParts(html: string) {
   const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? '';
+  const htmlLang = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i)?.[1] ?? 'th';
   const bodyMatch = html.match(/<body\b([^>]*)>([\s\S]*?)<\/body>/i);
   const bodyAttrs = bodyMatch ? readAttrs(bodyMatch[1]) : {};
   const scripts: LegacyScript[] = [];
@@ -37,12 +40,20 @@ function sourceParts(html: string) {
       return /type\s*=\s*["'](?:application\/(?:ld\+json|json)|application\/manifest\+json)["']/i.test(attrText) ? tag : '';
     });
   const links = [...head.matchAll(/<link\b[^>]*>/gi)].map((match) => readAttrs(match[0].replace(/^<link\s*/i, '').replace(/\s*\/?\s*>$/, '')));
+  const metas = [...head.matchAll(/<meta\b[^>]*>/gi)].map((match) => readAttrs(match[0].replace(/^<meta\s*/i, '').replace(/\s*\/?\s*>$/, '')))
+    .filter((attrs) => {
+      const name = typeof attrs.name === 'string' ? attrs.name.toLowerCase() : '';
+      const property = typeof attrs.property === 'string' ? attrs.property.toLowerCase() : '';
+      const equiv = typeof attrs['http-equiv'] === 'string' ? attrs['http-equiv'].toLowerCase() : '';
+      return !attrs.charset && name !== 'viewport' && name !== 'description' && name !== 'robots' && name !== 'referrer'
+        && !['og:title', 'og:description', 'og:url'].includes(property) && equiv !== 'content-security-policy';
+    });
   const inlineStyles = [...head.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi)].map((match) => match[1]);
   const jsonLd = [...head.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
     .filter((match) => /type\s*=\s*["']application\/ld\+json["']/i.test(match[1]))
     .map((match) => match[2]);
   const firstImage = bodyHtml.match(/<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i)?.[1];
-  return { bodyHtml, bodyAttrs, scripts, links, inlineStyles, jsonLd, firstImage };
+  return { bodyHtml, bodyAttrs, scripts, links, metas, inlineStyles, jsonLd, firstImage, htmlLang };
 }
 
 function titleOf(html: string) {
@@ -97,11 +108,16 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
         if (cross !== undefined) props.crossOrigin = cross === true ? '' : cross;
         return <link {...props} />;
       })}
+      {parts.metas.map((attrs, index) => {
+        const props: Record<string, unknown> = {};
+        for (const [key, value] of Object.entries(attrs)) props[key === 'http-equiv' ? 'httpEquiv' : key] = value;
+        return <meta key={`meta-${index}`} {...(props as React.MetaHTMLAttributes<HTMLMetaElement>)} />;
+      })}
       {parts.inlineStyles.map((css, index) => <style key={`style-${index}`} dangerouslySetInnerHTML={{ __html: css }} />)}
       {parts.jsonLd.map((json, index) => <script key={`jsonld-${index}`} type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />)}
       {route === '/' && <link rel="preload" as="image" href="/assets/img/hero-bg.jpg" fetchPriority="high" />}
       {route !== '/' && parts.firstImage && !/^(?:data:|https?:\/\/)/i.test(parts.firstImage) && <link rel="preload" as="image" href={parts.firstImage} fetchPriority="high" />}
-      <LegacyPage bodyHtml={parts.bodyHtml} bodyAttrs={parts.bodyAttrs} scripts={parts.scripts} />
+      <LegacyPage bodyHtml={parts.bodyHtml} bodyAttrs={parts.bodyAttrs} scripts={parts.scripts} htmlLang={parts.htmlLang} />
     </>
   );
 }

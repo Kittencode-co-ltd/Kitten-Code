@@ -89,7 +89,7 @@ class FinancialDashboard {
 
         onAuthStateChanged(auth, user => {
             if (!user) {
-                window.location.replace('login.html');
+                window.location.replace('login');
                 return;
             }
             this._currentUser = user;

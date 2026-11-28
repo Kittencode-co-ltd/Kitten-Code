@@ -628,5 +628,5 @@ window.convertToInvoice = async function() {
         items: state.items.map(item => ({ desc: item.desc, qty: item.qty, price: item.price }))
     };
     localStorage.setItem('kc_convert_data', JSON.stringify(payload));
-    window.location.href = 'invoice.html';
+    window.location.href = 'invoice';
 };

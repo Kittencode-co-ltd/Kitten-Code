@@ -207,7 +207,7 @@ function switchTab(tabId, btn) {
 
 function createNewDocument() {
     const targetInfo = TYPE_INFO[currentFilter] || TYPE_INFO.quotations;
-    goTo(targetInfo.hash, targetInfo.editor + '.html');
+    goTo(targetInfo.hash, targetInfo.editor);
 }
 
 function statusInfo(d) {
@@ -337,10 +337,10 @@ async function changeStatus(colName, id, select) {
 
 // Open a page of the back office: switch the hub menu when inside its iframe.
 function goTo(hash, file) {
-    if (window.parent !== window && window.parent.location.pathname.endsWith('back-office.html')) {
+    if (window.parent !== window && window.parent.location.pathname.replace(/\/$/, '').endsWith('/back-office/back-office')) {
         window.parent.location.hash = hash;
     } else {
-        window.location.href = file;
+        window.location.href = file.startsWith('/') ? file : `/back-office/${file}/`;
     }
 }
 
@@ -355,7 +355,7 @@ async function editDocument(colName, id) {
         const data = await fetchFresh(colName, id);
         if (!data.docNo) data.docNo = id;
         localStorage.setItem('kc_edit_doc', JSON.stringify({ col: colName, data }));
-        goTo(TYPE_INFO[colName].hash, TYPE_INFO[colName].editor + '.html');
+        goTo(TYPE_INFO[colName].hash, TYPE_INFO[colName].editor);
     } catch (e) {
         toast(e.message, false);
     }
@@ -387,7 +387,7 @@ async function continueDocument(colName, id) {
                 whtRate: Number(d.whtRate) || 0,
                 items: (d.items || []).map(it => ({ desc: it.desc, qty: it.qty, unit: it.unit || 'รายการ', price: it.price }))
             }));
-            goTo('#voucher', 'voucher.html');
+            goTo('#voucher', 'voucher');
         } catch (e) {
             toast(e.message, false);
         }
@@ -414,7 +414,7 @@ async function continueDocument(colName, id) {
         };
         localStorage.setItem('kc_convert_data', JSON.stringify(payload));
         const target = TYPE_INFO[next.to];
-        goTo(target.hash, target.editor + '.html');
+        goTo(target.hash, target.editor);
     } catch (e) {
         toast(e.message, false);
     }
@@ -434,7 +434,7 @@ async function printDocument(colName, id) {
             contracts: 'contract'
         };
         localStorage.setItem('kc_view_doc', JSON.stringify({ type: typeMap[colName] || colName, data: { ...data } }));
-        window.location.href = 'document-viewer.html';
+        window.location.href = 'document-viewer';
     } catch (e) {
         console.error('Error loading document for view:', e);
         toast('เปิดเอกสารไม่สำเร็จ: ' + e.message, false);

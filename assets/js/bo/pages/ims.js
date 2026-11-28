@@ -200,7 +200,7 @@ function ackedBy(p, uid) { return acks.some(a => a.policyId === p.id && a.uid ==
     $('rec-modal').addEventListener('mousedown', (e) => { if (e.target.id === 'rec-modal') closeModal('rec-modal'); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal('rec-modal'); });
     $('rec-del').addEventListener('click', remove);
-    $('btn-order').addEventListener('click', (e) => { e.preventDefault(); try { window.parent.location.hash = '#letter'; } catch (x) { location.href = 'letter.html'; } });
+    $('btn-order').addEventListener('click', (e) => { e.preventDefault(); try { window.parent.location.hash = '#letter'; } catch (x) { location.href = 'letter'; } });
     await show(tab);
 })();
 

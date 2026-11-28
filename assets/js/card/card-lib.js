@@ -1,4 +1,4 @@
-// Digital business card: shared renderer used by the public page (card.html) and the back-office editor preview.
+// Digital business card: shared renderer used by the public page (card) and the back-office editor preview.
 // Everything that goes into the DOM is escaped; every link is validated (http/https/tel/mailto only).
 export const COMPANY = {
     th: 'บริษัท คิทเท่น โค้ด จำกัด', en: 'KITTEN CODE Co.,Ltd',

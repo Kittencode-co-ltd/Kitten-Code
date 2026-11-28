@@ -5,9 +5,9 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<'
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 function go(hash) {
-    const inShell = window.parent !== window && window.parent.location.pathname.endsWith('back-office.html');
+    const inShell = window.parent !== window && window.parent.location.pathname.replace(/\/$/, '').endsWith('/back-office/back-office');
     if (inShell) window.parent.location.hash = '#' + hash;
-    else window.location.href = { calendar: 'calendar.html', financial: 'financial.html', 'document-record': 'document-record.html' }[hash] || hash + '.html';
+    else window.location.href = `/back-office/${({ calendar: 'calendar', financial: 'financial', 'document-record': 'document-record' })[hash] || hash}/`;
 }
 document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-go]');
@@ -23,7 +23,7 @@ const PENDING = [
 ];
 
 onAuthStateChanged(auth, async (user) => {
-    if (!user) { window.location.replace('login.html'); return; }
+    if (!user) { window.location.replace('login'); return; }
     let name = '', isAdmin = false;
     try {
         const snap = await getDoc(doc(db, 'users', user.uid));
