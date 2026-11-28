@@ -107,52 +107,71 @@
       '<div class="header-tools">' + langButtons() +
       '<button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Toggle dark mode">' +
       '<i class="bi bi-moon-fill theme-icon-dark"></i><i class="bi bi-sun-fill theme-icon-light"></i></button>' +
-      '<button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Menu"></button>' +
+      '<button type="button" class="mobile-nav-toggle d-xl-none" aria-label="Menu" aria-expanded="false" aria-controls="navmenu">' +
+      '<span></span><span></span><span></span></button>' +
       '</div>' +
       '</div></header>';
   }
 
-  function serviceLink(s) {
-    return '<li><i class="bi bi-chevron-right"></i> <a href="' + ROOT + 'services/service-' + s[1] + '.html" data-i18n="services.list.' +
-      s[0] + '.title">' + FALLBACK.services[s[0]] + '</a></li>';
-  }
-
   function footerHtml() {
     var useful = NAV.map(function (n) {
-      return '<li><i class="bi bi-chevron-right"></i> <a href="' + section(n[1]) + '" data-i18n="nav.' + n[0] + '">' + FALLBACK.nav[n[0]] + '</a></li>';
-    }).join('')
-    useful += '<li><i class="bi bi-chevron-right"></i> <a href="' + ROOT + 'trust.html" data-i18n="footer.trust">Trust &amp; data care</a></li>';
+      return '<li><a href="' + section(n[1]) + '" data-i18n="nav.' + n[0] + '">' + FALLBACK.nav[n[0]] + '</a></li>';
+    }).join('');
+    useful += '<li><a href="' + ROOT + 'trust.html" data-i18n="footer.trust">Trust &amp; data care</a></li>';
+    var services = SERVICES.map(function (s) {
+      return '<li><a href="' + ROOT + 'services/service-' + s[1] + '.html" data-i18n="services.list.' + s[0] + '.title">' +
+        FALLBACK.services[s[0]] + '</a></li>';
+    }).join('');
+    var mail = 'mailto:kittencode.co.ltd@gmail.com?subject=Project%20inquiry';
 
     return '' +
-      '<footer id="footer" class="footer dark-background"><div class="container footer-top"><div class="row gy-4">' +
+      '<footer id="footer" class="footer kc-footer dark-background">' +
 
-      '<div class="col-lg-3 col-md-6 footer-about">' +
-      '<a href="' + ROOT + 'index.html" class="logo d-flex align-items-center"><span class="sitename">KITTEN CODE</span></a>' +
-      '<div class="footer-contact pt-3">' +
-      '<p>347/11 M.3 THAPHO</p><p>PHITSANULOK 65000</p>' +
-      '<p class="mt-3"><strong data-i18n="footer.phone">Phone</strong>: <a href="tel:+66808850555">+66 8 0885 0555</a></p>' +
-      '<p><strong data-i18n="footer.email">Email</strong>: <a href="mailto:kittencode.co.ltd@gmail.com">kittencode.co.ltd@gmail.com</a></p>' +
-      '</div>' +
-      '<div class="social-links d-flex pt-3">' +
+      // 1. Invitation to get in touch
+      '<div class="container"><div class="kc-foot-cta">' +
+      '<div><h2 data-i18n="footer.cta_title">Have an idea in mind? Let’s talk.</h2>' +
+      '<p data-i18n="footer.cta_text">Tell us what you want to build. The first scoping call and budget estimate are free.</p></div>' +
+      '<a class="btn-kc kc-foot-cta-btn" href="' + mail + '"><i class="bi bi-envelope"></i> <span data-i18n="hero.cta_email">Email us</span></a>' +
+      '</div></div>' +
+
+      // 2. Brand, links, services, contact
+      '<div class="container"><div class="kc-foot-grid">' +
+
+      '<div class="kc-foot-col kc-foot-brand" style="--i:0">' +
+      '<a href="' + ROOT + 'index.html" class="kc-foot-logo">KITTEN CODE</a>' +
+      '<p data-i18n="footer.tagline">A registered digital agency from Phitsanulok, Thailand, building web, apps, AI and media.</p>' +
+      '<div class="kc-foot-social">' +
       '<a href="https://www.facebook.com/people/Kitten-Code/61578657051567/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>' +
       '<a href="https://www.instagram.com/kitten.code/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>' +
+      '<a href="https://www.tiktok.com/@kittencode.co.ltd" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>' +
+      '<a href="' + mail + '" aria-label="Email"><i class="bi bi-envelope"></i></a>' +
       '</div></div>' +
 
-      '<div class="col-lg-2 col-md-3 footer-links"><h4 data-i18n="footer.useful_links">Useful Links</h4><ul>' + useful + '</ul></div>' +
+      '<div class="kc-foot-col" style="--i:1"><h4 data-i18n="footer.useful_links">Useful Links</h4><ul class="kc-foot-links">' + useful + '</ul></div>' +
 
-      '<div class="col-lg-2 col-md-3 footer-links"><h4 data-i18n="footer.our_services">Our Services</h4><ul>' +
-      SERVICES.slice(0, 6).map(serviceLink).join('') + '</ul></div>' +
+      '<div class="kc-foot-col kc-foot-services" style="--i:2"><h4 data-i18n="footer.our_services">Our Services</h4><ul class="kc-foot-links">' + services + '</ul></div>' +
 
-      '<div class="col-lg-3 col-md-6 footer-links"><h4 class="d-none d-lg-block">&nbsp;</h4><ul>' +
-      SERVICES.slice(6).map(serviceLink).join('') + '</ul></div>' +
-
-      '<div class="col-lg-2 col-md-6 footer-links"><h4 data-i18n="footer.admin">Admin</h4><ul id="adminLinks">' +
-      adminLinks(false) + '</ul></div>' +
+      '<div class="kc-foot-col" style="--i:3"><h4 data-i18n="nav.contact">Contact</h4><ul class="kc-foot-contact">' +
+      '<li><i class="bi bi-geo-alt"></i><span>347/11 M.3 Tha Pho,<br>Phitsanulok 65000, Thailand</span></li>' +
+      '<li><i class="bi bi-telephone"></i><a href="tel:+66808850555">+66 8 0885 0555</a></li>' +
+      '<li><i class="bi bi-envelope"></i><a href="mailto:kittencode.co.ltd@gmail.com">kittencode.co.ltd@gmail.com</a></li>' +
+      '</ul></div>' +
 
       '</div></div>' +
-      '<div class="container copyright text-center mt-4"><p>© <span data-i18n="footer.copyright">Copyright</span> ' +
-      '<strong class="px-1 sitename">KITTEN CODE Co., Ltd.</strong></p>' +
-      '<p class="footer-legal">บริษัท คิทเท่น โค้ด จำกัด · <span data-i18n="legal.reg">Juristic person registration no.</span> 0655569001411</p></div>' +
+
+      // 3. Legal line and admin
+      '<div class="container"><div class="kc-foot-bottom">' +
+      '<p>© <span class="kc-year">' + new Date().getFullYear() + '</span> <strong>KITTEN CODE Co., Ltd.</strong> ' +
+      '<span data-i18n="footer.rights">All rights reserved.</span><br>' +
+      '<span class="footer-legal">บริษัท คิทเท่น โค้ด จำกัด · <span data-i18n="legal.reg">Juristic person registration no.</span> 0655569001411</span></p>' +
+      '<ul id="adminLinks" class="kc-foot-admin" aria-label="Admin">' + adminLinks(false) + '</ul>' +
+      '</div></div>' +
+
+      // 4. Large wordmark, drawn in as the footer scrolls into view
+      '<div class="kc-foot-mark" aria-hidden="true">' +
+      'KITTEN CODE'.split('').map(function (c, i) { return '<span style="--i:' + i + '">' + (c === ' ' ? '&nbsp;' : c) + '</span>'; }).join('') +
+      '</div>' +
+
       '</footer>' +
       '<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Back to top">' +
       '<svg class="scroll-top-ring" viewBox="0 0 52 52" aria-hidden="true"><circle class="track" cx="26" cy="26" r="23"></circle>' +
@@ -163,10 +182,10 @@
 
   function adminLinks(signedIn) {
     if (signedIn) {
-      return '<li><i class="bi bi-chevron-right"></i> <a href="' + ROOT + 'back-office/back-office.html" data-i18n="footer.back_office">Back Office</a></li>' +
-        '<li><i class="bi bi-chevron-right"></i> <a href="#" data-kc-logout data-i18n="footer.logout">Logout</a></li>';
+      return '<li><a href="' + ROOT + 'back-office/back-office.html" data-i18n="footer.back_office">Back Office</a></li>' +
+        '<li><a href="#" data-kc-logout data-i18n="footer.logout">Logout</a></li>';
     }
-    return '<li><i class="bi bi-chevron-right"></i> <a href="' + ROOT + 'back-office/login.html" data-i18n="footer.login">Login</a></li>';
+    return '<li><a href="' + ROOT + 'back-office/login.html" data-i18n="footer.login">Login</a></li>';
   }
 
   function replace(el, html) {

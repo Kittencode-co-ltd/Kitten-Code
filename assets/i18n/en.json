@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "KITTEN CODE Co.,Ltd",
-    "description": "Expert web development, mobile apps, multimedia, and AI consulting services."
+    "title": "KITTEN CODE Co.,Ltd. — Web, Mobile App, AI & Multimedia Agency in Thailand",
+    "description": "KITTEN CODE is a registered digital agency in Phitsanulok, Thailand: custom web and mobile apps, chatbots, ERP/CRM/POS, data analytics, AI training and multimedia production."
   },
   "nav": {
     "home": "Home",
@@ -23,27 +23,44 @@
     "cta_email": "Email us"
   },
   "about": {
+    "fact1": "Our first projects",
+    "fact2": "Registered as a company",
+    "fact3_value": "Phitsanulok",
+    "fact3": "Based in Thailand",
     "heading": "About us",
     "description": "Since 2019, our team of experts has been at the forefront of digital development, delivering precision solutions for our clients. In 2026, we officially evolved into a registered Full-Stack Tech Partner to further amplify our capabilities. Our expertise now spans from high-performance web and mobile application development to professional multimedia production. Furthermore, we empower organizations through specialized AI keynotes and consultancy, ensuring our partners stay ahead of the curve. We don't just build platforms; we bring your boldest ideas to life using world-class technology.",
-    "mission_heading": "Our Mission",
-    "mission_text": "\"To drive business growth through high-performance digital solutions and AI-powered innovations.\"",
-    "why_choose_us": "Why Choose Us?",
-    "bullet1": "All-in-One Tech Partner: From Web & App development to Media & AI. We cover it all.",
-    "bullet2": "AI-Driven Success: We integrate cutting-edge AI to keep your business ahead of the curve.",
-    "bullet3": "Proven Precision: Expertise since 2019, delivering results that actually work."
+    "mission_heading": "Our Mission"
   },
   "stats": {
-    "projects": "Projects",
-    "development": "Development",
-    "multimedia": "Multimedia & Production",
-    "team": "Team",
     "years": "Years on the digital journey (since 2019)",
     "copyrights": "Registered software copyrights",
     "programs": "National programmes and stages we were selected for",
-    "capital": "Million baht registered capital",
-    "note": "Only figures we can show proof for. Details are in Awards & Credentials below."
+    "capital": "Million baht registered capital"
   },
   "services": {
+    "consult_tags": {
+      "business": "Business consulting",
+      "tech": "Technology consulting",
+      "research": "Research consulting",
+      "retainer": "Company advisor (retainer)"
+    },
+    "media_tags": {
+      "ads": "Online ad campaigns",
+      "production": "Media production",
+      "filming": "Filming",
+      "photo": "Photography",
+      "promo": "Promo videos",
+      "corporate": "Corporate videos",
+      "motion": "Motion graphics",
+      "social": "Social media content",
+      "post": "Editing & post-production"
+    },
+    "read_more": "Read more",
+    "read_less": "Show less",
+    "cta": {
+      "title": "Not sure which one fits?",
+      "text": "Tell us your idea. The first scoping call and budget estimate are free."
+    },
     "heading": "Services",
     "featured_subheading": "Featured Services",
     "check_subheading": "Check Our Services",
@@ -54,11 +71,11 @@
       },
       "multimedia": {
         "title": "Multimedia",
-        "description": "We deliver comprehensive multimedia and production services to enhance corporate branding and marketing communication. Our services include corporate videos, commercial advertisements, motion graphics, digital media content, and multimedia design for campaigns and brand development, with an emphasis on quality, creativity, and audience engagement."
+        "description": "We deliver end-to-end media production to strengthen your brand and marketing: filming, photography, promotional and corporate videos, commercials, motion graphics, social media content and online ad campaigns, with an emphasis on quality, creativity and audience engagement."
       },
       "consult": {
         "title": "Consult",
-        "description": "We provide technology and AI consulting to help organizations strategically adapt to the digital era. Our offerings include AI training programs and hands on workshops for organizations and educational institutions, advisory services on AI and technology integration in business operations, and strategic planning for system development aligned with long-term business objectives."
+        "description": "We provide business, technology and research consulting to help organisations grow and adapt to the digital era, from one-off advice to an ongoing role as your company's advisor. We also run AI training and hands-on workshops for organisations and schools, and plan system development around your long-term goals."
       }
     },
     "list": {
@@ -149,10 +166,13 @@
       },
       "multimedia_production": {
         "title": "Multimedia & Production",
-        "description": "We provide video editing and media production to help tell your brand’s story through clear and engaging visual content.",
+        "description": "We produce media end to end, from planning and filming to photography, editing and running online ads, to tell your brand's story through clear and engaging visual content.",
         "price": "Starting price 15,000 THB",
         "features": [
-          "Corporate video production & editing",
+          "Video shoots and on-location filming",
+          "Product, event and corporate photography",
+          "Promotional and corporate video production & editing",
+          "Online ad campaigns: creative, setup and optimisation",
           "Motion graphics & 2D animation",
           "Commercial & social media content",
           "Brand identity visual assets",
@@ -161,14 +181,16 @@
       },
       "consult": {
         "title": "Consult",
-        "description": "We offer technology and information system consulting, including AI integration strategies, to enhance organizational capability and competitiveness.",
+        "description": "We advise on business, technology and research, from a one-off session to an ongoing role as your company's advisor, including AI integration strategy, to strengthen your organisation's capability and competitiveness.",
         "price": "Starting price 10,000 THB",
         "features": [
+          "Business consulting: strategy, business models and growth planning",
           "Technology strategy & roadmap planning",
           "AI & digital transformation advisory",
+          "Research consulting: research design, data and innovation projects",
           "IT infrastructure assessment",
           "Vendor & technology selection guidance",
-          "Ongoing advisory retainer packages"
+          "Ongoing company advisor on retainer"
         ]
       },
       "workshops": {
@@ -194,14 +216,8 @@
           "Regulatory compliance consultation",
           "Scale-up guidance for production"
         ]
-      },
-      "cloud": {
-        "title": "Cloud",
-        "description": "Coming Soon.",
-        "price": ""
       }
     },
-    "more_detail": "More Detail →",
     "detail": {
       "nav_label": "Our Services",
       "what_we_offer": "What We Offer",
@@ -209,20 +225,29 @@
       "contact_cta_desc": "Ready to start your project? Contact us today for a custom quote."
     }
   },
-  "partners": {
-    "heading": "Partners",
-    "subheading": "CHECK OUR PARTNERS"
-  },
   "portfolio": {
     "heading": "Portfolio",
     "subheading": "CHECK OUR PORTFOLIO",
     "filters": {
       "all": "All",
       "product": "Product",
-      "media": "Media",
       "certificates": "Certificates"
     },
-    "load_more": "Load More"
+    "load_more": "Load More",
+    "items": {
+      "commerce": "Commercial registration certificate",
+      "company_reg": "Certificate of company registration",
+      "copyright_fufu": "FUFU Pet Care software copyright",
+      "dbd": "DBD Registered trustmark",
+      "copyright_ai": "Copyright: AI model for pet skin disease screening",
+      "nvidia": "NVIDIA Academy: AI for All, from Basics to GenAI Practice",
+      "gemini": "Gemini Certified Educator, Google for Education",
+      "ted": "TED Youth Startup Ignite Forum 2026 certificate",
+      "fufu": "FUFU Pet Care app",
+      "kitt_edge": "Kitt-EDGE",
+      "yanil_jel": "YANIL JEL",
+      "td_pet": "TD Pet Clinic website"
+    }
   },
   "team": {
     "heading": "Team",
@@ -269,19 +294,22 @@
     "subheading": "Kitten Code",
     "address_title": "Address",
     "call_title": "Call Us",
-    "email_title": "Email Us"
+    "email_title": "Email Us",
+    "email_hint": "Project briefs, quotes and questions",
+    "follow_title": "Follow us",
+    "map_link": "Open in Google Maps"
   },
   "footer": {
     "useful_links": "Useful Links",
     "our_services": "Our Services",
-    "admin": "Admin",
     "logout": "Logout",
     "login": "Login",
-    "copyright": "Copyright",
     "back_office": "Back Office",
-    "phone": "Phone",
-    "email": "Email",
-    "trust": "Trust & data care"
+    "trust": "Trust & data care",
+    "cta_title": "Have an idea in mind? Let’s talk.",
+    "cta_text": "Tell us what you want to build. The first scoping call and budget estimate are free.",
+    "tagline": "A registered digital agency from Phitsanulok, Thailand, building web, apps, AI and media.",
+    "rights": "All rights reserved."
   },
   "images": {
     "hero_bg": "High-tech hero background image",
@@ -431,15 +459,19 @@
       "desc": "Stay with you after launch to support and keep improving."
     }
   },
+  "products": {
+    "heading": "Our Products",
+    "subheading": "Built and run by our own team"
+  },
   "fufu": {
-    "kicker": "Our own product",
     "slogan": "Because they are family",
     "intro": "We don't only build for clients. FUFU Pet Care is a pet-care app we designed, built and run ourselves, from the AI model to the app and the clinic portal.",
     "f1": "AI skin and coat screening from a photo, with 4 urgency levels",
     "f2": "FUFU AI Vet: ask about your pet any time, 24 hours a day",
     "f3": "A health record for each pet: vaccines, deworming, weight and reminders",
     "f4": "Cases referred to partner clinics with photos and history, through the FUFU Partner Portal",
-    "proof": "accuracy of the skin screening model, tested on 6,215 vet-confirmed images",
+    "proof_label": "AI model",
+    "proof": "Accuracy of the skin screening model",
     "disclaimer": "Preliminary screening only, not a diagnosis. A veterinarian makes the final call.",
     "cta_app": "Open the web app",
     "alt_scan": "FUFU app: choosing a pet and body area to scan",
@@ -448,8 +480,7 @@
   },
   "tech": {
     "heading": "Technology",
-    "subheading": "Platforms and tools we build with",
-    "note": "Trademarks belong to their owners. Shown to describe the tools we use, not a partnership."
+    "subheading": "Platforms and tools we build with"
   },
   "credentials": {
     "heading": "Awards & Credentials",
@@ -472,15 +503,9 @@
       "completion": "(certificate of completion)"
     },
     "verify": "Verify",
-    "iso_note": "ISO 56001: we were selected to join the programme. This is not an ISO certification.",
     "trust_cta": "How we look after your work and data"
   },
   "rec": {
-    "nia": {
-      "highlight": "1 of 25 organisations",
-      "title": "Selected for the Innovation Management Standard ISO 56001:2024 programme by NIA and TNI",
-      "date": "May 2026"
-    },
     "depa": {
       "highlight": "1 of 19 digital startups",
       "title": "depa Digital Startup Fund",
@@ -520,7 +545,7 @@
     },
     "t4": {
       "date": "May 2026",
-      "text": "Incorporated as KITTEN CODE Co.,Ltd. and selected 1 of 25 organisations for the ISO 56001 programme"
+      "text": "Incorporated as KITTEN CODE Co.,Ltd."
     },
     "t5": {
       "date": "Jul 2026",
@@ -536,7 +561,6 @@
     }
   },
   "legal": {
-    "title": "Company",
     "reg": "Juristic person registration no.",
     "date": "Registered 6 May 2026"
   },
@@ -585,7 +609,7 @@
       "ip": "Intellectual property",
       "ip_value": "4 software copyright notifications with the Department of Intellectual Property",
       "mgmt": "Management system",
-      "mgmt_value": "Building an integrated management system along ISO 9001, ISO/IEC 27001, ISO 14001 and ISO 56001 lines. Selected for the NIA × TNI ISO 56001:2024 programme; not yet certified.",
+      "mgmt_value": "Building an integrated management system along ISO 9001, ISO/IEC 27001, ISO 14001 and ISO 56001 lines; not yet certified.",
       "contact": "Contact"
     },
     "note": "Need an NDA or a specific security requirement for your project? Tell us at the scoping call and we will agree it in writing.",

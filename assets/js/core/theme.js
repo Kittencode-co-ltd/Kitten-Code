@@ -36,8 +36,8 @@
 
   /**
    * Toggle between dark and light.
-   * Where the browser supports View Transitions, the new theme grows out of the button as a circle;
-   * elsewhere (or with "reduce motion") colours simply cross-fade.
+   * Where the browser supports View Transitions, the new theme sweeps across the screen;
+   * elsewhere colours cross-fade, and with "reduce motion" it switches at once.
    */
   function toggle(e) {
     var root = document.documentElement;
@@ -66,33 +66,12 @@
       return;
     }
 
-    var r = btn ? btn.getBoundingClientRect() : { left: window.innerWidth, top: 0, width: 0, height: 0 };
-    var x = r.left + r.width / 2;
-    var y = r.top + r.height / 2;
-    var radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-    var small = 'circle(0px at ' + x + 'px ' + y + 'px)';
-    var full = 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)';
-    var goingDark = next === DARK;
-
-    // Light → dark: darkness spreads out from the button.
-    // Dark → light: the darkness shrinks back into the button, like switching a lamp on.
+    // A soft-edged sweep across the screen (CSS: html.vt-theme in main.css).
+    // Going dark it comes in from the right, going light from the left.
     root.classList.add('vt-theme');
-    root.classList.toggle('vt-theme-in', !goingDark);
+    root.classList.toggle('vt-theme-in', next === LIGHT);
     var transition = document.startViewTransition(function () { applyTheme(next); });
-    var reveal = null;
-    transition.ready.then(function () {
-      reveal = root.animate(
-        { clipPath: goingDark ? [small, full] : [full, small] },
-        {
-          duration: goingDark ? 850 : 750,
-          easing: goingDark ? 'cubic-bezier(0.22, 1, 0.36, 1)' : 'cubic-bezier(0.64, 0, 0.78, 0)',
-          fill: 'both',
-          pseudoElement: goingDark ? '::view-transition-new(root)' : '::view-transition-old(root)'
-        }
-      );
-    });
     transition.finished.finally(function () {
-      if (reveal) reveal.cancel(); // don't leave the clip-path animation hanging around for the next switch
       root.classList.remove('vt-theme', 'vt-theme-in');
     });
   }

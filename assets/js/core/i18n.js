@@ -26,7 +26,7 @@
   ];
   var CODES = LANGS.map(function (l) { return l.code; });
   var STORAGE_KEY = 'appLang';
-  var CACHE_VERSION = 'v6'; // bump whenever assets/i18n/*.json changes
+  var CACHE_VERSION = 'v21'; // bump whenever assets/i18n/*.json changes
 
   function store(kind, key, value) {
     try { (kind === 'local' ? localStorage : sessionStorage).setItem(key, value); } catch (e) { }
@@ -108,15 +108,26 @@
     });
 
     // Page title: a page can name its own key with <body data-i18n-title="...">
-    var titleKey = document.body.getAttribute('data-i18n-title');
-    var title = titleKey ? t(titleKey) : t('meta.title');
-    if (typeof title === 'string' && title) {
-      document.title = titleKey ? title + ' — KITTEN CODE' : title;
-    }
-
-    var desc = t('meta.description');
+    // English keeps the hand-written SEO title and description from the page's <head> (scripts/seo.py);
+    // other languages swap in a translated title, and the home page a translated description.
+    var original = document.documentElement.getAttribute('data-seo-title');
+    if (original === null) document.documentElement.setAttribute('data-seo-title', original = document.title);
     var metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc && typeof desc === 'string' && desc) metaDesc.setAttribute('content', desc);
+    if (metaDesc && !metaDesc.hasAttribute('data-seo-desc')) metaDesc.setAttribute('data-seo-desc', metaDesc.getAttribute('content') || '');
+
+    var titleKey = document.body.getAttribute('data-i18n-title');
+    if (api.lang === 'en') {
+      document.title = original;
+      if (metaDesc) metaDesc.setAttribute('content', metaDesc.getAttribute('data-seo-desc'));
+    } else {
+      var title = titleKey ? t(titleKey) : t('meta.title');
+      var prefix = document.body.getAttribute('data-i18n-title-prefix');
+      if (typeof title === 'string' && title) {
+        document.title = titleKey ? (prefix ? prefix + ' — ' : '') + title + ' — KITTEN CODE' : title;
+      }
+      var desc = t('meta.description');
+      if (!titleKey && metaDesc && typeof desc === 'string' && desc) metaDesc.setAttribute('content', desc);
+    }
 
     if (typeof AOS !== 'undefined' && typeof AOS.refresh === 'function') AOS.refresh();
   }

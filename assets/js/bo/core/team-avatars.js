@@ -51,7 +51,7 @@ export const TEAM_MEMBERS = [
         firstNames: ['yanisa', 'ญาณิศา'],
         lastNames: ['kantaping', 'kanthaping', 'กันทะปิง'],
         emails: ['yanisakantaping@gmail.com'],
-        avatar: '../assets/img/team/rd-aim.png'
+        avatar: '../assets/img/team/rd-aim.jpg'
     },
     {
         id: 'chanon',
@@ -59,7 +59,7 @@ export const TEAM_MEMBERS = [
         firstNames: ['chanon', 'ชานนท์'],
         lastNames: ['seubsai-on', 'seubsaion', 'สืบสายอ่อน'],
         emails: ['chanon6103@gmail.com'],
-        avatar: '../assets/img/team/co-rd-neem.png'
+        avatar: '../assets/img/team/co-rd-neem.jpg'
     },
     {
         id: 'patcharee',
@@ -67,7 +67,7 @@ export const TEAM_MEMBERS = [
         firstNames: ['patcharee', 'พัชรี'],
         lastNames: ['hongthong', 'หงษ์ทอง'],
         emails: ['pathon@kku.ac.th'],
-        avatar: '../assets/img/team/advisor-1.png'
+        avatar: '../assets/img/team/advisor-1.jpg'
     }
 ];
 

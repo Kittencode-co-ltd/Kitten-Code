@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "KITTEN CODE Co.,Ltd",
-    "description": "专业的网站开发、移动应用、多媒体制作与 AI 咨询服务。"
+    "title": "KITTEN CODE Co.,Ltd. — 泰国网站、移动应用、AI 与多媒体开发公司",
+    "description": "KITTEN CODE 是位于泰国彭世洛的注册数字公司，提供定制网站与移动应用、聊天机器人、ERP/CRM/POS、数据分析、AI 培训和多媒体制作。"
   },
   "nav": {
     "home": "首页",
@@ -23,27 +23,44 @@
     "cta_email": "发邮件咨询"
   },
   "about": {
+    "fact1": "开始承接第一个项目",
+    "fact2": "注册成立公司",
+    "fact3_value": "彭世洛",
+    "fact3": "立足泰国",
     "heading": "关于我们",
     "description": "自 2019 年起，我们的专家团队始终走在数字开发的前沿，为客户提供精准的解决方案。2026 年，我们正式注册成为全栈技术合作伙伴（Full-Stack Tech Partner），进一步提升自身能力。如今，我们的专业领域涵盖高性能网站与移动应用开发，以及专业的多媒体制作。此外，我们还通过专业的 AI 主题演讲与咨询为企业赋能，确保合作伙伴始终保持领先。我们不只是搭建平台，更以世界级的技术将您最大胆的想法变为现实。",
-    "mission_heading": "我们的使命",
-    "mission_text": "“通过高性能的数字解决方案和 AI 驱动的创新，推动企业增长。”",
-    "why_choose_us": "为什么选择我们？",
-    "bullet1": "一站式技术伙伴：从网站与应用开发到媒体与 AI，全面覆盖。",
-    "bullet2": "AI 驱动的成功：我们融合前沿 AI 技术，让您的业务保持领先。",
-    "bullet3": "久经验证的精准：自 2019 年积累的专业经验，交付真正有效的成果。"
+    "mission_heading": "我们的使命"
   },
   "stats": {
-    "projects": "项目",
-    "development": "开发",
-    "multimedia": "多媒体与制作",
-    "team": "团队",
     "years": "年数字化历程（始于 2019 年）",
     "copyrights": "项软件著作权登记",
     "programs": "个国家级项目与舞台入选",
-    "capital": "百万泰铢注册资本",
-    "note": "仅展示有据可查的数字，详情见下方“奖项与认证”。"
+    "capital": "百万泰铢注册资本"
   },
   "services": {
+    "consult_tags": {
+      "business": "商业咨询",
+      "tech": "技术咨询",
+      "research": "研究咨询",
+      "retainer": "企业常年顾问"
+    },
+    "media_tags": {
+      "ads": "线上广告投放",
+      "production": "媒体制作",
+      "filming": "拍摄",
+      "photo": "静态摄影",
+      "promo": "宣传视频",
+      "corporate": "企业视频",
+      "motion": "动态图形",
+      "social": "社交媒体内容",
+      "post": "剪辑与后期制作"
+    },
+    "read_more": "展开",
+    "read_less": "收起",
+    "cta": {
+      "title": "不确定哪项服务适合您？",
+      "text": "告诉我们您的想法，首次需求沟通与初步预算评估免费。"
+    },
     "heading": "服务",
     "featured_subheading": "精选服务",
     "check_subheading": "了解我们的服务",
@@ -54,11 +71,11 @@
       },
       "multimedia": {
         "title": "多媒体",
-        "description": "我们提供全方位的多媒体与制作服务，助力提升企业品牌形象与营销传播。服务包括企业宣传片、商业广告、动态图形、数字媒体内容，以及用于营销活动和品牌建设的多媒体设计，注重品质、创意与受众互动。"
+        "description": "我们提供一站式媒体制作，助力品牌与营销：拍摄、摄影、宣传与企业视频、广告片、动态图形、社交媒体内容及线上广告投放，注重品质、创意与受众互动。"
       },
       "consult": {
         "title": "咨询",
-        "description": "我们提供技术与 AI 咨询，帮助企业有策略地适应数字时代。服务包括面向企业和教育机构的 AI 培训课程与实操工作坊、AI 与技术融入业务运营的咨询服务，以及与长期业务目标一致的系统开发战略规划。"
+        "description": "我们提供商业、技术与研究咨询，帮助组织在数字时代成长与转型，从单次咨询到担任企业常年顾问皆可。我们也为企业与教育机构开设 AI 培训与实操工作坊，并围绕长期业务目标规划系统开发。"
       }
     },
     "list": {
@@ -149,26 +166,31 @@
       },
       "multimedia_production": {
         "title": "多媒体与制作",
-        "description": "我们提供视频剪辑与媒体制作服务，通过清晰且吸引人的视觉内容讲述您的品牌故事。",
+        "description": "我们提供一站式媒体制作，从策划、拍摄、静态摄影、剪辑到线上广告投放，用清晰而吸引人的视觉内容讲述您的品牌故事。",
         "price": "起价 15,000 泰铢",
         "features": [
-          "企业视频拍摄与剪辑",
+          "视频拍摄与外景拍摄",
+          "产品、活动与企业摄影",
+          "宣传视频与企业视频的制作与剪辑",
+          "线上广告投放：创意制作、投放设置与效果优化",
           "动态图形与 2D 动画",
-          "广告与社交媒体内容",
-          "品牌形象视觉素材",
+          "商业与社交媒体内容",
+          "品牌视觉素材",
           "后期调色与音频处理"
         ]
       },
       "consult": {
         "title": "咨询",
-        "description": "我们提供技术与信息系统咨询，包括 AI 集成策略，以提升企业的能力与竞争力。",
+        "description": "我们提供商业、技术与研究方面的咨询服务，从单次咨询到担任企业常年顾问，并涵盖 AI 导入策略，帮助提升组织能力与竞争力。",
         "price": "起价 10,000 泰铢",
         "features": [
+          "商业咨询：战略、商业模式与增长规划",
           "技术战略与路线图规划",
           "AI 与数字化转型咨询",
+          "研究咨询：研究设计、数据与创新项目",
           "IT 基础设施评估",
-          "供应商与技术选型指导",
-          "长期顾问服务套餐"
+          "供应商与技术选型建议",
+          "企业常年顾问服务"
         ]
       },
       "workshops": {
@@ -194,14 +216,8 @@
           "法规合规咨询",
           "量产放大指导"
         ]
-      },
-      "cloud": {
-        "title": "云服务",
-        "description": "即将推出。",
-        "price": ""
       }
     },
-    "more_detail": "查看详情 →",
     "detail": {
       "nav_label": "我们的服务",
       "what_we_offer": "服务内容",
@@ -209,20 +225,29 @@
       "contact_cta_desc": "准备好开始您的项目了吗？立即联系我们获取定制报价。"
     }
   },
-  "partners": {
-    "heading": "合作伙伴",
-    "subheading": "我们的合作伙伴"
-  },
   "portfolio": {
     "heading": "作品",
     "subheading": "我们的作品",
     "filters": {
       "all": "全部",
       "product": "产品",
-      "media": "媒体",
       "certificates": "证书"
     },
-    "load_more": "加载更多"
+    "load_more": "加载更多",
+    "items": {
+      "commerce": "商业登记证",
+      "company_reg": "公司注册证明",
+      "copyright_fufu": "FUFU Pet Care 软件著作权",
+      "dbd": "DBD Registered 认证标志",
+      "copyright_ai": "著作权：宠物皮肤病筛查 AI 模型",
+      "nvidia": "NVIDIA Academy：AI for All，从基础到 GenAI 实践",
+      "gemini": "Google for Education Gemini 认证教育者",
+      "ted": "TED Youth Startup Ignite Forum 2026 证书",
+      "fufu": "FUFU Pet Care 应用",
+      "kitt_edge": "Kitt-EDGE",
+      "yanil_jel": "YANIL JEL",
+      "td_pet": "TD Pet Clinic 网站"
+    }
   },
   "team": {
     "heading": "团队",
@@ -269,19 +294,22 @@
     "subheading": "Kitten Code",
     "address_title": "地址",
     "call_title": "致电我们",
-    "email_title": "发送邮件"
+    "email_title": "发送邮件",
+    "email_hint": "项目需求、报价与咨询",
+    "follow_title": "关注我们",
+    "map_link": "在 Google 地图中打开"
   },
   "footer": {
     "useful_links": "快速链接",
     "our_services": "我们的服务",
-    "admin": "管理",
     "logout": "退出登录",
     "login": "登录",
     "back_office": "后台系统",
-    "phone": "电话",
-    "email": "邮箱",
-    "copyright": "版权所有",
-    "trust": "信任与数据保护"
+    "trust": "信任与数据保护",
+    "cta_title": "心中有想法？聊聊吧。",
+    "cta_text": "告诉我们您想打造什么。首次需求沟通与初步预算评估免费。",
+    "tagline": "来自泰国彭世洛的注册数字公司，提供网站、应用、AI 与媒体服务。",
+    "rights": "版权所有。"
   },
   "images": {
     "hero_bg": "高科技风格的首页背景图",
@@ -431,15 +459,19 @@
       "desc": "上线后持续陪伴，提供支持并不断改进。"
     }
   },
+  "products": {
+    "heading": "我们的产品",
+    "subheading": "由我们团队自主打造与运营"
+  },
   "fufu": {
-    "kicker": "我们自己的产品",
     "slogan": "因为它们是家人",
     "intro": "我们不只为客户开发。FUFU Pet Care 是我们自主设计、开发并运营的宠物健康 App，从 AI 模型、App 到诊所端系统都由我们完成。",
     "f1": "通过照片用 AI 筛查皮肤与毛发问题，并给出 4 级紧急程度",
     "f2": "FUFU AI Vet：24 小时随时咨询宠物问题",
     "f3": "每只宠物独立的健康档案：疫苗、驱虫、体重与提醒",
     "f4": "通过 FUFU Partner Portal，将病例连同照片和病史转介给合作诊所",
-    "proof": "皮肤病筛查模型的准确率，基于 6,215 张经兽医确认的图片测试",
+    "proof_label": "AI 模型",
+    "proof": "皮肤病筛查模型的准确率",
     "disclaimer": "仅为初步筛查，不能替代诊断，最终由兽医判断。",
     "cta_app": "打开网页版",
     "alt_scan": "FUFU App：选择宠物和扫描部位",
@@ -448,8 +480,7 @@
   },
   "tech": {
     "heading": "技术",
-    "subheading": "我们使用的平台与工具",
-    "note": "商标归各自所有者所有，此处仅用于说明我们使用的工具，并不代表合作关系。"
+    "subheading": "我们使用的平台与工具"
   },
   "credentials": {
     "heading": "奖项与认证",
@@ -472,15 +503,9 @@
       "completion": "（课程结业证书）"
     },
     "verify": "查证",
-    "iso_note": "ISO 56001：我们入选了该项目，并非获得 ISO 认证。",
     "trust_cta": "了解我们如何保护您的项目与数据"
   },
   "rec": {
-    "nia": {
-      "highlight": "全国 25 家入选机构之一",
-      "title": "入选 NIA 与 TNI 联合开展的创新管理标准 ISO 56001:2024 项目",
-      "date": "2026 年 5 月"
-    },
     "depa": {
       "highlight": "19 家数字初创企业之一",
       "title": "depa Digital Startup Fund",
@@ -520,7 +545,7 @@
     },
     "t4": {
       "date": "2026 年 5 月",
-      "text": "KITTEN CODE Co.,Ltd. 正式成立，并入选 ISO 56001 项目（25 家之一）"
+      "text": "KITTEN CODE Co.,Ltd. 正式成立"
     },
     "t5": {
       "date": "2026 年 7 月",
@@ -536,7 +561,6 @@
     }
   },
   "legal": {
-    "title": "公司信息",
     "reg": "法人注册号",
     "date": "注册日期 2026 年 5 月 6 日"
   },
@@ -585,7 +609,7 @@
       "ip": "知识产权",
       "ip_value": "在泰国知识产权厅完成 4 项计算机程序著作权备案",
       "mgmt": "管理体系",
-      "mgmt_value": "正在按照 ISO 9001、ISO/IEC 27001、ISO 14001 与 ISO 56001 的思路建立整合管理体系。已入选 NIA 与 TNI 的 ISO 56001:2024 项目，尚未获得认证。",
+      "mgmt_value": "正在按照 ISO 9001、ISO/IEC 27001、ISO 14001 与 ISO 56001 的思路建立整合管理体系，尚未获得认证。",
       "contact": "联系方式"
     },
     "note": "您的项目需要签署保密协议（NDA）或有特定安全要求吗？请在需求沟通时告诉我们，我们会以书面形式约定。",
