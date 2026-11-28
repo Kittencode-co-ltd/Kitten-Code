@@ -1,17 +1,14 @@
-# kitten-code.com (Vercel) serves the repository root as a static site.
-# Allowlist: upload only the public site, the same set .github/workflows/deploy.yml copies.
-# Everything else (docs, Firebase rules, design prototypes, scripts) stays private.
-# When you add a new top-level page or folder to the site, add it here too.
-/*
-!/index.html
-!/trust.html
-!/card.html
-!/assets
-!/back-office
-!/services
-!/team-profile
-!/sitemap.xml
-!/robots.txt
-# package files are kept so Vercel's project detection does not change; it already doesn't serve them
-!/package.json
-!/package-lock.json
+# Keep the Next.js app and runtime assets in the deployment context.
+node_modules
+.git
+.next
+out
+coverage
+.firebase
+chrome-profile
+chrome-profile-scan
+edge-profile
+design-preview
+.superdesign/tmp
+scripts/migrate-users-to-uid.js
+scripts/service-account.json

@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Next.js build
 
 on:
   push:
@@ -7,74 +7,30 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # ── Inject Firebase config from GitHub Secrets ──────────
-      # Secrets are NEVER echoed or logged. The 'add-mask' command
-      # ensures any accidental leak is masked in GitHub logs.
-      - name: Mask secrets
-        run: |
-          echo "::add-mask::${{ secrets.FIREBASE_API_KEY }}"
-          echo "::add-mask::${{ secrets.FIREBASE_APP_ID }}"
-          echo "::add-mask::${{ secrets.FIREBASE_MESSAGING_SENDER_ID }}"
-
-      - name: Generate __ENV__.js
-        run: |
-          cat > assets/js/__ENV__.js << 'ENVEOF'
-          window.__ENV__ = {
-            FIREBASE_API_KEY:             "PLACEHOLDER_API_KEY",
-            FIREBASE_AUTH_DOMAIN:         "PLACEHOLDER_AUTH_DOMAIN",
-            FIREBASE_PROJECT_ID:          "PLACEHOLDER_PROJECT_ID",
-            FIREBASE_STORAGE_BUCKET:      "PLACEHOLDER_STORAGE_BUCKET",
-            FIREBASE_MESSAGING_SENDER_ID: "PLACEHOLDER_SENDER_ID",
-            FIREBASE_APP_ID:              "PLACEHOLDER_APP_ID"
-          };
-          ENVEOF
-          # Replace placeholders with actual secrets (values never appear in logs)
-          sed -i "s|PLACEHOLDER_API_KEY|${{ secrets.FIREBASE_API_KEY }}|g"                   assets/js/__ENV__.js
-          sed -i "s|PLACEHOLDER_AUTH_DOMAIN|${{ secrets.FIREBASE_AUTH_DOMAIN }}|g"           assets/js/__ENV__.js
-          sed -i "s|PLACEHOLDER_PROJECT_ID|${{ secrets.FIREBASE_PROJECT_ID }}|g"             assets/js/__ENV__.js
-          sed -i "s|PLACEHOLDER_STORAGE_BUCKET|${{ secrets.FIREBASE_STORAGE_BUCKET }}|g"     assets/js/__ENV__.js
-          sed -i "s|PLACEHOLDER_SENDER_ID|${{ secrets.FIREBASE_MESSAGING_SENDER_ID }}|g"     assets/js/__ENV__.js
-          sed -i "s|PLACEHOLDER_APP_ID|${{ secrets.FIREBASE_APP_ID }}|g"                     assets/js/__ENV__.js
-
-      # ── Upload & Deploy ─────────────────────────────────────
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-
-      - name: Build deploy structure
-        run: |
-          mkdir public
-          cp -r assets public/
-          cp -r back-office public/
-          cp -r team-profile public/
-          cp -r services public/
-          cp index.html public/
-          cp card.html public/
-          cp trust.html public/
-          cp sitemap.xml robots.txt public/
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          path: "./public" # deploy only the scoped structure
+          node-version: 22
+          cache: npm
 
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js app
+        run: npm run build
+        env:
+          NEXT_PUBLIC_FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+          NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ secrets.FIREBASE_AUTH_DOMAIN }}
+          NEXT_PUBLIC_FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: ${{ secrets.FIREBASE_STORAGE_BUCKET }}
+          NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.FIREBASE_MESSAGING_SENDER_ID }}
+          NEXT_PUBLIC_FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+

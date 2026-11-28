@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /back-office/
 Disallow: /design-preview/
+Disallow: /team-profile/drop_member/
 Disallow: /.superdesign/
 
 Sitemap: https://kitten-code.com/sitemap.xml
