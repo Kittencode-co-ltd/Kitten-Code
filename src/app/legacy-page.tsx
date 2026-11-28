@@ -32,6 +32,7 @@ export default function LegacyPage({
 
     let cancelled = false;
     const mounted: HTMLScriptElement[] = [];
+    const pendingAsync: Promise<void>[] = [];
     const run = async () => {
       for (const spec of scripts) {
         if (cancelled) break;
@@ -43,7 +44,7 @@ export default function LegacyPage({
         }
         const type = spec.attrs.type;
         if (typeof type === 'string') script.type = type;
-        if (spec.attrs.async === true) script.async = true;
+        script.async = spec.attrs.async === true;
         if (typeof spec.attrs.src === 'string') {
           script.src = spec.attrs.src;
           mounted.push(script);
@@ -52,7 +53,7 @@ export default function LegacyPage({
             script.addEventListener('error', () => resolve(), { once: true });
           });
           body.appendChild(script);
-          if (script.async) void loaded;
+          if (script.async) pendingAsync.push(loaded);
           else await loaded;
         } else {
           script.textContent = spec.code;
@@ -62,10 +63,16 @@ export default function LegacyPage({
             await new Promise<void>((resolve) => {
               script.addEventListener('load', () => resolve(), { once: true });
               script.addEventListener('error', () => resolve(), { once: true });
-              window.setTimeout(resolve, 0);
             });
           }
         }
+      }
+
+      await Promise.all(pendingAsync);
+      if (!cancelled) {
+        // Legacy scripts attach these listeners after Next has already fired the native events.
+        document.dispatchEvent(new Event('DOMContentLoaded', { bubbles: true }));
+        window.dispatchEvent(new Event('load'));
       }
     };
 

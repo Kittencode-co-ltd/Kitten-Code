@@ -65,7 +65,7 @@ body.bo-login {
   background: conic-gradient(from var(--ang), transparent 0 62%, var(--kc-accent) 82%, var(--kc-violet) 92%, transparent 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
-  opacity: 0; transition: opacity 0.5s; animation: login-spin 3.6s linear infinite;
+  opacity: 0; transition: opacity 0.5s; animation: none;
 }
 .login-card:focus-within::before, .login-card.busy::before, body.is-ok .login-card::before { opacity: 1; }
 .login-card:hover { box-shadow: var(--kc-float-lg), 0 0 0 1px color-mix(in srgb, var(--kc-accent) 18%, transparent); }
@@ -74,8 +74,8 @@ body.bo-login {
 .login-logo::before { content: ""; position: absolute; inset: 0; border-radius: 50%; padding: 1.5px;
   background: conic-gradient(from var(--ang), transparent 0 55%, var(--kc-accent) 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-  animation: login-spin 5s linear infinite; }
-.login-logo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--kc-accent); opacity: 0; animation: login-pulse 3.2s ease-out 1s infinite; }
+  animation: none; }
+.login-logo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--kc-accent); opacity: 0; animation: none; }
 
 .login-brand > :not(.login-logo), .login-field, .login-check, .login-submit, .login-foot {
   animation: login-rise 0.75s var(--ease-out) backwards; animation-delay: calc(var(--n, 0) * 70ms + 260ms);
