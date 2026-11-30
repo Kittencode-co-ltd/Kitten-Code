@@ -70,6 +70,10 @@
                 <i class="bi bi-camera-reels"></i>
                 <span data-i18n-th="ยืม-คืนอุปกรณ์" data-i18n-en="Equipment">ยืม-คืนอุปกรณ์</span>
             </a>
+            <a href="#resume" class="menu-item" data-title="CV / Resume" data-title-en="CV / Resume">
+                <i class="bi bi-person-lines-fill"></i>
+                <span data-i18n-th="CV / Resume" data-i18n-en="CV / Resume">CV / Resume</span>
+            </a>
             <a href="#company" class="menu-item" data-title="ประกาศและคู่มือ" data-title-en="Announcements & Handbook">
                 <i class="bi bi-megaphone"></i>
                 <span data-i18n-th="ประกาศ / คู่มือ" data-i18n-en="News & Handbook">ประกาศ / คู่มือ</span>
@@ -195,7 +199,7 @@
         </a>
 
         <button type="button" class="bo-tab-item" id="bottomMenuBtn" data-tab-index="4"
-            data-routes="#attendance,#equipment,#company,#ims,#user,#qr,#namecard,#profile" onclick="toggleMobileDrawer()">
+            data-routes="#attendance,#equipment,#company,#ims,#user,#qr,#namecard,#resume,#profile" onclick="toggleMobileDrawer()">
             <i class="bi bi-grid"></i>
             <span class="bo-tab-label" data-i18n-th="เมนู" data-i18n-en="Menu">เมนู</span>
         </button>
@@ -368,7 +372,7 @@
                     // Don't leave documents, drafts or edit hand-offs behind on a shared computer.
                     try {
                         Object.keys(localStorage).forEach(k => {
-                            if (/^(kc_edit_doc|kc_view_doc|kc_convert_|draft_)/.test(k)) localStorage.removeItem(k);
+                            if (/^(kc_edit_doc|kc_view_doc|kc_convert_|draft_|kc_resume_draft_|kc_card_draft_)/.test(k)) localStorage.removeItem(k);
                         });
                     } catch (_) { /* storage blocked */ }
                     await signOut(auth);
@@ -409,7 +413,8 @@
             '#certificate': 'certificate.html',
             '#letter': 'letter.html',
             '#qr': 'qr-gen.html',
-            '#namecard': 'namecard.html'
+            '#namecard': 'namecard.html',
+            '#resume': 'resume.html'
         };
 
         const routeTitles = {
@@ -432,6 +437,7 @@
             '#user': 'จัดการผู้ใช้',
             '#qr': 'สร้าง QR Code',
             '#namecard': 'นามบัตรอิเล็กทรอนิกส์',
+            '#resume': 'CV / Resume',
             '#profile': 'โปรไฟล์ของฉัน'
         };
 
@@ -455,6 +461,7 @@
             '#user': 'User Management',
             '#qr': 'QR Code Generator',
             '#namecard': 'Digital Business Card',
+            '#resume': 'CV / Resume',
             '#profile': 'My Profile'
         };
 

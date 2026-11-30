@@ -23,7 +23,9 @@
 .kc-lang { min-width: 2.2rem; height: 1.8rem; padding: 0 .7rem; border: 0; border-radius: 99px; background: var(--surf2); color: var(--mut); font: 600 .74rem/1 inherit; cursor: pointer; box-shadow: inset 0 1px 2px rgba(28,27,25,.10); transition: color .2s, transform .3s cubic-bezier(.34,1.4,.64,1); }
 .kc-lang:hover { color: var(--txt); } .kc-lang:active { transform: scale(.94); }
 
-.kc-avatar { width: 4.6rem; height: 4.6rem; margin: 1.2rem auto 0; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--a); font-size: 1.7rem; font-weight: 700; box-shadow: inset 0 1px 2px rgba(28,27,25,.10); animation: kc-pop .6s cubic-bezier(.34,1.4,.64,1) .1s backwards; }
+.kc-avatar { width: 5rem; height: 5rem; margin: 1.2rem auto 0; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--a); font-size: 1.7rem; font-weight: 700; box-shadow: inset 0 1px 2px rgba(28,27,25,.10); animation: kc-pop .6s cubic-bezier(.34,1.4,.64,1) .1s backwards; }
+.kc-photo { overflow: hidden; background: var(--surf2); font-size: 0; }
+.kc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .kc-id { text-align: center; padding: .9rem 1.4rem 0; }
 .kc-id h1 { margin: 0; font-size: 1.3rem; letter-spacing: -.01em; line-height: 1.3; overflow-wrap: anywhere; }
 .kc-pos { margin: .2rem 0 0; font-weight: 600; color: var(--a); font-size: .9rem; }

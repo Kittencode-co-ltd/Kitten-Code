@@ -32,9 +32,8 @@
 #nc-dirty { color: var(--kc-amber); font-size: 0.8rem; opacity: 0; transition: opacity 0.3s; } #nc-dirty.on { opacity: 1; }
 
 .nc-share { display: grid; gap: 0.8rem; }
-.nc-state { font-size: 0.82rem; display: flex; align-items: center; gap: 0.5rem; }
-.nc-state::before { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--kc-muted); }
-.nc-state.live { color: var(--kc-green); } .nc-state.live::before { background: var(--kc-green); }
+.nc-state { font-size: 0.82rem; }
+.nc-state.live { color: var(--kc-green); }
 .nc-link { display: flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.3rem 0.3rem 0.7rem; border-radius: var(--kc-pill); background: var(--kc-bg); box-shadow: var(--kc-groove); }
 .nc-link input { flex: 1; min-width: 0; border: 0; background: transparent; box-shadow: none; font-size: 0.78rem; color: var(--kc-muted); padding: 0.3rem 0; }
 .nc-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -48,3 +47,9 @@
   .nc-side { position: static; order: 0; } .nc-form { order: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .nc-sec, .nc-trow, .nc-ac.on::after { animation: none; } }
+
+.nc-photo { display: flex; align-items: center; gap: 0.9rem; }
+.nc-thumb { flex: 0 0 4.4rem; width: 4.4rem; height: 4.4rem; border-radius: 50%; background: var(--kc-bg); box-shadow: var(--kc-groove); overflow: hidden; display: grid; place-items: center; color: var(--kc-muted); font-size: 1.5rem; }
+.nc-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.nc-photo small { display: block; color: var(--kc-muted); font-size: 0.76rem; margin-top: 0.3rem; }
+.nc-photo .tm-actions { margin-top: 0.2rem; }

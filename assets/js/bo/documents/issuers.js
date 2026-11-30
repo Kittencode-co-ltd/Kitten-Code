@@ -53,8 +53,15 @@
             }
             if (onChange) onChange(i);
         };
-        sel.addEventListener('change', () => apply(true));
-        apply(false);
+        // A saved document keeps the issuer (and number series, VAT) it was created with.
+        let prev = sel.value;
+        const lock = () => { const on = !!(window.KCDoc && window.KCDoc.isEditing()); sel.disabled = on; sel.title = on ? 'เอกสารที่บันทึกแล้วเปลี่ยนนามผู้ออกไม่ได้ — สร้างเอกสารใหม่แทน' : ''; };
+        sel.addEventListener('change', () => {
+            if (window.KCDoc && window.KCDoc.isEditing()) { sel.value = prev; lock(); return; }
+            prev = sel.value; apply(true);
+        });
+        apply(false); lock();
+        document.addEventListener('click', () => { if (window.KCDoc) lock(); }, true);
     }
 
     window.KCIssuers = { ISSUERS, get, detailsHtml, bind, ADDRESS };

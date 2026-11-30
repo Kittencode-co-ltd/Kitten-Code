@@ -15,11 +15,13 @@ firebase deploy --only firestore:rules --project kitten-code
 | คอลเลกชัน | ใช้ทำอะไร | สิทธิ์ |
 |---|---|---|
 | `deliveries` | ใบส่งของ | พนักงานอ่าน/สร้าง/แก้ได้, ลบเฉพาะแอดมิน (เหมือนใบเสร็จ) |
+| `resumes` | CV / Resume ส่วนตัว | เจ้าของแก้ของตัวเอง, แอดมินอ่านได้, คนอื่นอ่านไม่ได้ |
 | `cards` | นามบัตรอิเล็กทรอนิกส์ | เจ้าของแก้ของตัวเอง, ใครมีลิงก์เปิดอ่านได้ถ้าเผยแพร่, ลิสต์ได้เฉพาะแอดมิน |
 | `ims_*` (10 ทะเบียน) + `ims_acks` | ระบบคุณภาพ ISO | พนักงานอ่าน, แอดมินแก้, รับทราบนโยบายได้เฉพาะของตัวเอง |
 
 ทดสอบกฎ (ต้องมี Java 11+): `npx firebase emulators:exec --only firestore --project demo-kitten "node scripts/firestore-rules.test.mjs"`
-คาดว่า **83 passed, 0 failed**
+คาดว่า **98 passed, 0 failed**
+(ออกจากระบบแล้วฉบับร่างของ CV/นามบัตร/เอกสารจะถูกล้างจากเบราว์เซอร์อัตโนมัติ)
 
 ## 2) สิ่งที่เปลี่ยนในเว็บ (ขึ้นอัตโนมัติเมื่อ push)
 - **ออกเอกสารในนามบริษัทหรือพาณิชย์** (ใบเสนอราคา / ใบแจ้งหนี้ / ใบเสร็จ / ใบส่งของ): ช่อง "ออกเอกสารในนาม" ในฟอร์ม
@@ -28,6 +30,9 @@ firebase deploy --only firestore:rules --project kitten-code
 - **ใบส่งของ** (ใหม่): `back-office/delivery.html`, `assets/js/bo/documents/script-delivery.js`, `delivery-template.js`
 - **นามบัตรอิเล็กทรอนิกส์**: `card.html` (หน้าสาธารณะที่รากเว็บ), `back-office/namecard.html`, `assets/js/card/card-lib.js`, `assets/css/card.css`
   — `.github/workflows/deploy.yml` ถูกแก้ให้คัดลอก `card.html` ขึ้นเว็บด้วย
+- **ต่อยอดใบส่งของ**: ปุ่ม "ออกใบส่งของ" ในหน้าใบแจ้งหนี้และในทะเบียนเอกสาร (พาลูกค้า รายการ และนามผู้ออกไปให้)
+- **CV / Resume**: `back-office/resume.html`, `assets/js/bo/pages/resume.js`, `assets/js/bo/documents/resume-template.js`, `assets/css/bo/pages/resume.css` (3 แบบ: ทางการ / วิชาการ / สวยงาม, พิมพ์เป็น PDF)
+- **นามบัตร (อัปเดต)**: รูปโปรไฟล์ (เก็บเป็นรูปเล็กในเอกสารเอง ไม่ใช้ Storage), เบอร์สำรอง, LinkedIn/TikTok/YouTube/Portfolio, ปิด/เปิดโลโก้
 - **ระบบคุณภาพ ISO**: `back-office/ims.html`, `assets/js/bo/pages/ims.js`, `ims-seed.js` (หน้า "ภาพรวม" + ทะเบียน 10 รายการ)
 - ปรับหน้าล็อกอิน (แอนิเมชัน) และเมนูใน `back-office/back-office.html`
 
@@ -38,4 +43,6 @@ firebase deploy --only firestore:rules --project kitten-code
 
 ## ระหว่างรอ deploy ใช้งานอะไรได้
 - ใบเสนอราคา/ใบแจ้งหนี้/ใบเสร็จ ในนามพาณิชย์: **ใช้ได้เลย** (ใช้กฎเดิมที่มีอยู่)
+- นามบัตร: ฉบับร่างเก็บในเครื่องอัตโนมัติ ไม่หายแม้บันทึกเข้าระบบไม่ได้
+- CV: แก้และพิมพ์ได้เลย ฉบับร่างเก็บในเครื่อง (บันทึกเข้าระบบได้หลัง deploy กฎ)
 - ใบส่งของ: กรอกและ **พิมพ์ได้ปกติ**, บันทึกเข้าระบบไม่ได้ → ใช้ปุ่ม "ดาวน์โหลดสำรอง (.json)" เก็บไว้ แล้ว "เปิดไฟล์สำรอง" มาแก้/พิมพ์ซ้ำได้

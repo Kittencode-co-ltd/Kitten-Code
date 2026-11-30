@@ -40,6 +40,17 @@ function renderItemsForm() {
         </div>`).join('');
 }
 
+function applyConvertData() {
+    let data; try { data = JSON.parse(localStorage.getItem('kc_convert_delivery') || 'null'); } catch (e) { data = null; }
+    if (!data) return false;
+    localStorage.removeItem('kc_convert_delivery');
+    setInputValue('issuer', data.issuer || 'company'); setInputValue('doc-ref', data.sourceDocNo);
+    setInputValue('cust-name', data.custName); setInputValue('cust-addr', data.custAddr); setInputValue('cust-tel', data.custTel);
+    if (Array.isArray(data.items) && data.items.length) state.items = data.items.map((it, i) => ({ id: generateId() + i, desc: it.desc || '', qty: Number(it.qty) || 0, unit: '' }));
+    setTimeout(() => showSaveToast(`นำข้อมูลจากใบแจ้งหนี้ ${data.sourceDocNo || ''} มาแล้ว — ตรวจหน่วยและวันที่ส่ง`), 400);
+    return true;
+}
+
 function collect() {
     return {
         issuer: getInputValue('issuer') || 'company', docNo: getInputValue('doc-no'), docDate: getInputValue('doc-date'), docRef: getInputValue('doc-ref'),
@@ -61,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const date = document.getElementById('in-doc-date');
     if (date && !date.value) { const t = new Date(); date.value = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; }
     document.querySelectorAll('.form-panel input, .form-panel textarea, .form-panel select').forEach((el) => { el.addEventListener('input', buildPreview); el.addEventListener('change', buildPreview); });
-    if (!window.KCDoc.applyEditData('delivery', state, setInputValue)) restoreDraft();
+    if (!window.KCDoc.applyEditData('delivery', state, setInputValue) && !applyConvertData()) restoreDraft();
     renderItemsForm();
     window.KCDoc.ensureDocNo('delivery');
     KCIssuers.bind('delivery', buildPreview);

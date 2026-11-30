@@ -2,20 +2,22 @@
 // users/{uid}.cardSlug remembers which card is mine (staff cannot list the cards collection).
 import { db, auth, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, serverTimestamp } from '../core/firebase-config.js';
 import { requireUser, esc, toast } from '../core/session.js';
-import { mountCard, vcard, makeQr, ACCENTS, COMPANY, SLUG_RE } from '../../card/card-lib.js';
+import { mountCard, vcard, makeQr, resizeToJpeg, validPhoto, ACCENTS, COMPANY, SLUG_RE } from '../../card/card-lib.js';
 
 const $ = (id) => document.getElementById(id);
 const FIELDS = [
     ['name', 'ชื่อ–นามสกุล *', 'text', 1], ['nameEn', 'ชื่อ (ภาษาอังกฤษ)', 'text'], ['position', 'ตำแหน่ง', 'text'], ['positionEn', 'ตำแหน่ง (ภาษาอังกฤษ)', 'text'],
-    ['tagline', 'ข้อความแนะนำตัวสั้นๆ', 'textarea', 1], ['phone', 'เบอร์โทร', 'tel'], ['email', 'อีเมล', 'email'], ['line', 'LINE ID', 'text'],
-    ['website', 'เว็บไซต์', 'text'], ['facebook', 'Facebook (ลิงก์หรือชื่อเพจ)', 'text'], ['instagram', 'Instagram (@ชื่อ)', 'text'], ['address', 'ที่อยู่', 'text', 1]
+    ['tagline', 'ข้อความแนะนำตัวสั้นๆ', 'textarea', 1], ['phone', 'เบอร์โทร', 'tel'], ['phone2', 'เบอร์โทรสำรอง', 'tel'], ['email', 'อีเมล', 'email'], ['line', 'LINE ID', 'text'],
+    ['website', 'เว็บไซต์', 'text'], ['portfolio', 'ลิงก์ผลงาน (Portfolio)', 'text'], ['linkedin', 'LinkedIn (ลิงก์)', 'text'], ['facebook', 'Facebook (ลิงก์หรือชื่อเพจ)', 'text'],
+    ['instagram', 'Instagram (@ชื่อ)', 'text'], ['tiktok', 'TikTok (@ชื่อ)', 'text'], ['youtube', 'YouTube (@ชื่อช่อง หรือลิงก์)', 'text'], ['address', 'ที่อยู่', 'text', 1]
 ];
-const LIMITS = { name: 80, nameEn: 80, position: 80, positionEn: 80, tagline: 200, phone: 30, email: 100, line: 50, website: 200, facebook: 200, instagram: 200, address: 200 };
+const LIMITS = { name: 80, nameEn: 80, position: 80, positionEn: 80, tagline: 200, phone: 30, phone2: 30, linkedin: 200, portfolio: 200, tiktok: 200, youtube: 200, email: 100, line: 50, website: 200, facebook: 200, instagram: 200, address: 200 };
 const ACC_BG = { blue: '#0a72e8', violet: '#5b3cc4', green: '#16803c', amber: '#a15c00', rose: '#c2255c', ink: '#1c1b19' };
 const BASE = new URL('../card.html', location.href);
 const urlOf = (slug) => `${BASE.origin}${BASE.pathname}?u=${slug}`;
 
-let me, uid, saved = null, savedSlug = '', accent = 'blue', mount, userDoc = {}, dirty = false;
+const draftKey = () => `kc_card_draft_${uid}`;
+let draftTimer = 0, photo = '', me, uid, saved = null, savedSlug = '', accent = 'blue', mount, userDoc = {}, dirty = false;
 
 (async function init() {
     me = await requireUser(); uid = auth.currentUser.uid;
@@ -29,12 +31,18 @@ let me, uid, saved = null, savedSlug = '', accent = 'blue', mount, userDoc = {},
     if (userDoc.cardSlug) { try { const s = await getDoc(doc(db, 'cards', userDoc.cardSlug)); if (s.exists()) { existing = s.data(); savedSlug = userDoc.cardSlug; } } catch (e) { console.warn(e); } }
     const d = existing || prefill();
     fill(d); $('nc-slug').value = savedSlug || suggestSlug(); saved = existing;
+    // An unsaved draft from this browser wins (saving may have failed, e.g. rules not deployed yet)
+    try { const dr = JSON.parse(localStorage.getItem(draftKey()) || 'null'); const remoteMs = existing && existing.updatedAt && typeof existing.updatedAt.toMillis === 'function' ? existing.updatedAt.toMillis() : 0;
+        if (dr && remoteMs > (dr.savedAt || 0)) { localStorage.removeItem(draftKey()); setTimeout(() => toast('ใช้ฉบับที่บันทึกในระบบ เพราะใหม่กว่าฉบับร่างในเครื่อง'), 600); }
+        else if (dr && dr.data) { fill(dr.data); $('nc-slug').value = dr.slug || $('nc-slug').value; dirty = true; setTimeout(() => toast('เปิดฉบับร่างที่ยังไม่ได้บันทึก'), 600); } } catch (e) { /* ignore */ }
     mount = mountCard($('nc-card'), read(), { url: () => urlOf($('nc-slug').value || 'your-name'), preview: true, onToast: toast });
     themeSync(); refresh();
 
-    $('nc-form').addEventListener('input', (e) => { if (e.target.id === 'nc-slug') e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''); dirty = true; refresh(); });
-    $('nc-accents').addEventListener('click', (e) => { const b = e.target.closest('[data-ac]'); if (!b) return; accent = b.dataset.ac; dirty = true; refresh(); });
+    $('nc-form').addEventListener('input', (e) => { if (e.target.id === 'nc-slug') e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''); dirty = true; refresh(); keepDraft(); });
+    $('nc-accents').addEventListener('click', (e) => { const b = e.target.closest('[data-ac]'); if (!b) return; accent = b.dataset.ac; dirty = true; refresh(); keepDraft(); });
     $('nc-form').addEventListener('submit', (e) => { e.preventDefault(); save(); });
+    $('nc-photo-file').addEventListener('change', async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { photo = await resizeToJpeg(f); dirty = true; paintPhoto(); refresh(); keepDraft(); } catch (err) { toast(err.message, false); } });
+    $('nc-photo-rm').addEventListener('click', () => { photo = ''; dirty = true; paintPhoto(); refresh(); keepDraft(); });
     $('nc-copy').addEventListener('click', copy);
     $('nc-share-btn').addEventListener('click', share);
     $('nc-vcf').addEventListener('click', () => { const d = read(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([vcard(d)], { type: 'text/vcard;charset=utf-8' })); a.download = (d.nameEn || $('nc-slug').value || 'contact') + '.vcf'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); });
@@ -48,8 +56,10 @@ function prefill() {
     return { name, position: u.position || '', phone: u.phone || '', email: u.email || auth.currentUser.email || '', address: COMPANY.address, tagline: '', published: false, accent: 'blue' };
 }
 function suggestSlug() { const s = String(userDoc.username || '').toLowerCase().replace(/[^a-z0-9-]/g, ''); return s.length >= 3 ? s.slice(0, 30) : ''; }
-function fill(d) { FIELDS.forEach(([k]) => { $('nc-' + k).value = d[k] || ''; }); $('nc-published').checked = !!d.published; accent = d.accent || 'blue'; }
-function read() { const d = {}; FIELDS.forEach(([k]) => { d[k] = $('nc-' + k).value.trim(); }); d.published = $('nc-published').checked; d.accent = accent; return d; }
+function fill(d) { FIELDS.forEach(([k]) => { $('nc-' + k).value = d[k] || ''; }); $('nc-published').checked = !!d.published; accent = d.accent || 'blue'; photo = validPhoto(d.photo) ? d.photo : ''; $('nc-showLogo').checked = d.showLogo !== false; paintPhoto(); }
+function paintPhoto() { $('nc-thumb').innerHTML = photo ? `<img src="${photo}" alt="">` : '<i class="bi bi-person"></i>'; $('nc-photo-rm').hidden = !photo; }
+function read() { const d = {}; FIELDS.forEach(([k]) => { d[k] = $('nc-' + k).value.trim(); }); d.published = $('nc-published').checked; d.accent = accent; d.photo = photo; d.showLogo = $('nc-showLogo').checked; return d; }
+function keepDraft() { clearTimeout(draftTimer); draftTimer = setTimeout(() => { try { localStorage.setItem(draftKey(), JSON.stringify({ data: read(), slug: $('nc-slug').value, savedAt: Date.now() })); } catch (e) { /* storage blocked */ } }, 500); }
 function themeSync() { $('nc-card').classList.toggle('kc-dark', document.documentElement.dataset.theme === 'dark'); }
 
 function refresh() {
@@ -75,10 +85,10 @@ async function save() {
         await setDoc(doc(db, 'cards', slug), { ...d, uid, updatedAt: serverTimestamp() });
         if (savedSlug && savedSlug !== slug) { try { await deleteDoc(doc(db, 'cards', savedSlug)); } catch (e) { console.warn(e); } }
         if (userDoc.cardSlug !== slug) { await updateDoc(doc(db, 'users', uid), { cardSlug: slug }); userDoc.cardSlug = slug; }
-        saved = d; savedSlug = slug; dirty = false; toast(d.published ? 'บันทึกและเผยแพร่แล้ว' : 'บันทึกแล้ว (ยังไม่เผยแพร่)'); refresh(); if (me.isAdmin) loadTeam();
+        saved = d; savedSlug = slug; dirty = false; try { localStorage.removeItem(draftKey()); } catch (e) { /* ignore */ } toast(d.published ? 'บันทึกและเผยแพร่แล้ว' : 'บันทึกแล้ว (ยังไม่เผยแพร่)'); refresh(); if (me.isAdmin) loadTeam();
     } catch (err) {
         console.error(err);
-        toast(err.code === 'permission-denied' ? 'ใช้ชื่อลิงก์นี้ไม่ได้ (อาจมีคนใช้แล้ว) ลองชื่ออื่น' : 'บันทึกไม่สำเร็จ: ' + err.message, false);
+        toast(err.code === 'permission-denied' ? 'บันทึกไม่ได้: ชื่อลิงก์นี้อาจมีคนใช้แล้ว หรือกฎ Firestore ยังไม่ได้ deploy — ฉบับร่างเก็บในเครื่องไว้แล้ว' : 'บันทึกไม่สำเร็จ: ' + err.message, false);
     } finally { btn.disabled = false; }
 }
 async function copy() { try { await navigator.clipboard.writeText($('nc-url').value); toast('คัดลอกลิงก์แล้ว'); } catch (e) { $('nc-url').select(); toast('เลือกลิงก์แล้ว กด Ctrl/Cmd+C'); } }

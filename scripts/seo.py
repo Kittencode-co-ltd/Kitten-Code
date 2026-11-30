@@ -77,7 +77,7 @@ ORG = {
         "Web application development", "Mobile app development", "Chatbot development",
         "ERP, CRM and POS systems", "System analysis", "Data analysis and prediction",
         "AI training", "Business consulting", "Technology consulting", "Research consulting",
-        "Multimedia production", "Photography", "Video production", "Online advertising", "Food R&D",
+        "Multimedia production", "Photography", "Computer assembly", "Computer and phone repair", "Video production", "Online advertising", "Food R&D",
     ],
 }
 ORG_REF = {"@type": "Organization", "@id": ORG_ID, "name": "KITTEN CODE Co.,Ltd.", "url": BASE}
@@ -106,6 +106,12 @@ SERVICES = [
      "Media production in Thailand: filming, photography, promotional and corporate videos, motion graphics, social content and online ad campaigns. Starting price 15,000 THB.", 15000),
     ("services/service-rnd.html", "Research & Development", "Food Research and Development",
      "Food science and formulation R&D for food, drinks and bakery products, focused on quality and stability. Starting price 30,000 THB.", 30000),
+    ("services/service-pc-build.html", "Custom PC Building", "Computer Assembly",
+     "Custom desktop PCs built in Phitsanulok, Thailand: spec planning, parts, assembly, OS setup and testing before handover.", None),
+    ("services/service-phone-repair.html", "Phone Repair", "Mobile Phone Repair",
+     "Smartphone repair in Phitsanulok, Thailand: screens, batteries, charging ports and software problems, with the cost agreed first.", None),
+    ("services/service-pc-repair.html", "Computer Repair", "Computer Repair",
+     "Desktop and laptop repair in Phitsanulok, Thailand: hardware faults, slowdowns, viruses, OS reinstall and data transfer.", None),
 ]
 
 # ---- Team (names and roles as published on the home page; contact details deliberately left out)
@@ -173,9 +179,20 @@ def head_block(title, desc, url, graph, og_type="website", image=OG_IMAGE, robot
     return "\n".join("  " + l if not l.startswith("{") else l for l in lines)
 
 
+LEGAL = [
+    ("privacy.html", "Privacy Policy — KITTEN CODE",
+     "How KITTEN CODE Co.,Ltd. collects, uses and protects personal data under Thailand's PDPA, and how to use your rights."),
+    ("terms.html", "Terms & Conditions — KITTEN CODE",
+     "Terms for using kitten-code.com and working with KITTEN CODE Co.,Ltd.: quotations, payment, delivered work, repairs and liability."),
+    ("cookies.html", "Cookie Policy — KITTEN CODE",
+     "What kitten-code.com saves in your browser, why, and how to choose. No advertising or tracking cookies."),
+]
+
+
 def links_block(prefix):
     """Plain links for crawlers without JavaScript. Hidden from people (layout.js draws the real menu)."""
     items = [("Home", "index.html"), ("Trust & Data Care", "trust.html")]
+    items += [(t.split(" — ")[0], p) for p, t, _ in LEGAL]
     items += [(name, path) for path, name, *_ in SERVICES]
     items += [(f"{name} — {role}", path) for path, name, role, _ in TEAM]
     lis = "\n".join(f'      <li><a href="{prefix}{p}">{esc(n)}</a></li>' for n, p in items)
@@ -239,6 +256,16 @@ def main():
         crumbs(("Home", BASE), ("Trust & Data Care", url)),
     ]))
     urls.append((url, "0.6"))
+
+    # Privacy, terms, cookies
+    for rel, title, desc in LEGAL:
+        url = BASE + rel
+        write_page(rel, head_block(title, desc, url, [
+            ORG_REF,
+            {"@type": "WebPage", "url": url, "name": title, "description": desc, "about": {"@id": ORG_ID}},
+            crumbs(("Home", BASE), (title.split(" — ")[0], url)),
+        ]))
+        urls.append((url, "0.3"))
 
     # Services
     for rel, name, stype, desc, price in SERVICES:

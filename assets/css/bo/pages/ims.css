@@ -43,8 +43,7 @@
 .ov-t:hover { transform: translateX(3px); background: var(--kc-surface-2); }
 .ov-t > i:first-child { flex: 0 0 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--kc-muted); }
 .ov-t.l1 > i:first-child { background: var(--kc-amber); }
-.ov-t.l2 > i:first-child { background: var(--kc-red); box-shadow: 0 0 0 0 var(--kc-red); animation: ov-beat 2s ease-out infinite; }
-@keyframes ov-beat { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--kc-red) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+.ov-t.l2 > i:first-child { background: var(--kc-red); }
 .ov-t span { flex: 1; min-width: 0; }
 .ov-t b { font-variant-numeric: tabular-nums; }
 .ov-t .bi { color: var(--kc-muted); font-size: 0.75rem; }

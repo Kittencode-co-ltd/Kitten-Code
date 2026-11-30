@@ -2,6 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://kitten-code.com/</loc><priority>1.0</priority></url>
   <url><loc>https://kitten-code.com/trust.html</loc><priority>0.6</priority></url>
+  <url><loc>https://kitten-code.com/privacy.html</loc><priority>0.3</priority></url>
+  <url><loc>https://kitten-code.com/terms.html</loc><priority>0.3</priority></url>
+  <url><loc>https://kitten-code.com/cookies.html</loc><priority>0.3</priority></url>
   <url><loc>https://kitten-code.com/services/service-web-app.html</loc><priority>0.8</priority></url>
   <url><loc>https://kitten-code.com/services/service-mobile-app.html</loc><priority>0.8</priority></url>
   <url><loc>https://kitten-code.com/services/service-chatbot.html</loc><priority>0.8</priority></url>
@@ -13,6 +16,9 @@
   <url><loc>https://kitten-code.com/services/service-workshops.html</loc><priority>0.8</priority></url>
   <url><loc>https://kitten-code.com/services/service-multimedia-production.html</loc><priority>0.8</priority></url>
   <url><loc>https://kitten-code.com/services/service-rnd.html</loc><priority>0.8</priority></url>
+  <url><loc>https://kitten-code.com/services/service-pc-build.html</loc><priority>0.8</priority></url>
+  <url><loc>https://kitten-code.com/services/service-phone-repair.html</loc><priority>0.8</priority></url>
+  <url><loc>https://kitten-code.com/services/service-pc-repair.html</loc><priority>0.8</priority></url>
   <url><loc>https://kitten-code.com/team-profile/profile-ceo.html</loc><priority>0.5</priority></url>
   <url><loc>https://kitten-code.com/team-profile/profile-dev.html</loc><priority>0.5</priority></url>
   <url><loc>https://kitten-code.com/team-profile/profile-dev-jui.html</loc><priority>0.5</priority></url>

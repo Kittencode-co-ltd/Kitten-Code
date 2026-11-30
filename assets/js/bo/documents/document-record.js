@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const issuerSel = document.getElementById('doc-issuer');
     if (issuerSel) issuerSel.addEventListener('change', () => { issuerFilter = issuerSel.value; renderDocuments(); });
     const tbody = document.getElementById('doc-tbody');
-    const actions = { print: printDocument, edit: editDocument, continue: continueDocument, ledger: openLedger, delete: deleteDocument };
+    const actions = { print: printDocument, edit: editDocument, continue: continueDocument, deliver: deliverFromInvoice, ledger: openLedger, delete: deleteDocument };
     tbody.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-action]');
         if (btn) actions[btn.dataset.action](btn.dataset.col, btn.dataset.id);
@@ -293,6 +293,7 @@ function renderDocuments() {
             `<button class="row-btn" data-action="print" ${key} title="ดู / พิมพ์"><i class="fas fa-print"></i></button>`,
             info.editor ? `<button class="row-btn" data-action="edit" ${key} title="แก้ไข"><i class="fas fa-pen"></i></button>` : '',
             next ? `<button class="row-btn row-btn-text" data-action="continue" ${key}>${next.label} <i class="fas fa-arrow-right"></i></button>` : '',
+            d.collectionName === 'invoices' ? `<button class="row-btn row-btn-text" data-action="deliver" ${key}>ใบส่งของ</button>` : '',
             canLedger
                 ? (d.ledgerTxnId
                     ? `<span class="ledger-done" title="บันทึกบัญชีแล้ว"><i class="fas fa-check"></i> ลงบัญชีแล้ว</span>`
@@ -418,6 +419,17 @@ async function continueDocument(colName, id) {
     } catch (e) {
         toast(e.message, false);
     }
+}
+
+async function deliverFromInvoice(colName, id) {
+    try {
+        const d = await fetchFresh(colName, id);
+        localStorage.setItem('kc_convert_delivery', JSON.stringify({
+            sourceDocNo: d.docNo || id, issuer: d.issuer || 'company', custName: d.custName || '', custAddr: d.custAddr || '', custTel: d.custTel || '',
+            items: (d.items || []).map(it => ({ desc: it.desc, qty: it.qty }))
+        }));
+        goTo('#delivery', 'delivery.html');
+    } catch (e) { toast(e.message, false); }
 }
 
 async function printDocument(colName, id) {

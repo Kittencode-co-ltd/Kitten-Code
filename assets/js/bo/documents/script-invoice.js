@@ -770,3 +770,13 @@ window.convertToReceipt = async function() {
     localStorage.setItem('kc_convert_data', JSON.stringify(payload));
     window.location.href = 'receipt.html';
 };
+
+// Hand the invoice's customer and items to a new delivery note (quantities only, no prices).
+window.convertToDelivery = function () {
+    localStorage.setItem('kc_convert_delivery', JSON.stringify({
+        sourceDocNo: getInputValue('doc-no'), issuer: getInputValue('issuer') || 'company',
+        custName: getInputValue('cust-name'), custAddr: getInputValue('cust-addr'), custTel: getInputValue('cust-tel'),
+        items: state.items.map(item => ({ desc: item.desc, qty: item.qty }))
+    }));
+    window.location.href = 'delivery.html';
+};

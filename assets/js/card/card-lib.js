@@ -22,10 +22,30 @@ export function webUrl(v) {
 const handleUrl = (v, base) => { v = String(v || '').trim(); if (!v) return ''; return /^@?[\w.]{1,40}$/.test(v) ? base + v.replace(/^@/, '') : webUrl(v); };
 export const igUrl = (v) => handleUrl(v, 'https://instagram.com/');
 export const fbUrl = (v) => handleUrl(v, 'https://facebook.com/');
+export const tiktokUrl = (v) => handleUrl(v, 'https://www.tiktok.com/@');
+export const ytUrl = (v) => { v = String(v || '').trim(); if (!v) return ''; return /^@?[\w.-]{1,40}$/.test(v) ? 'https://www.youtube.com/@' + v.replace(/^@/, '') : webUrl(v); };
 export const lineUrl = (v) => { v = String(v || '').trim(); if (!v) return ''; if (/^https?:/i.test(v)) return webUrl(v); return v.startsWith('@') ? 'https://line.me/R/ti/p/' + encodeURIComponent(v) : 'https://line.me/ti/p/~' + encodeURIComponent(v); };
 export const telHref = (v) => { const n = String(v || '').replace(/[^\d+]/g, ''); return n ? 'tel:' + n : ''; };
 const mailHref = (v) => /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(String(v || '').trim()) ? 'mailto:' + v.trim() : '';
 const short = (u) => u.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
+export const validPhoto = (v) => typeof v === 'string' && v.length < 70000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v);
+/** Centre-crops an image file to w×h and returns a small JPEG data URL (stored on the card / CV itself, no file storage needed). */
+export function resizeToJpeg(file, w = 360, h = 360, quality = 0.82) {
+    return new Promise((resolve, reject) => {
+        const img = new Image(), url = URL.createObjectURL(file);
+        img.onload = () => {
+            const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+            g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+            const r = Math.max(w / img.width, h / img.height), dw = img.width * r, dh = img.height * r;
+            g.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh); URL.revokeObjectURL(url);
+            let q = quality, out = c.toDataURL('image/jpeg', q);
+            while (out.length > 60000 && q > 0.4) { q -= 0.1; out = c.toDataURL('image/jpeg', q); }
+            out.length > 60000 ? reject(new Error('รูปใหญ่เกินไป')) : resolve(out);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('อ่านรูปไม่ได้')); };
+        img.src = url;
+    });
+}
 export const SLUG_RE = /^[a-z0-9][a-z0-9-]{2,29}$/;
 
 function names(d, lang) { const en = lang === 'en'; return { name: (en && d.nameEn) || d.name || d.nameEn || '', pos: (en && d.positionEn) || d.position || d.positionEn || '' }; }
@@ -33,17 +53,17 @@ function initial(n) { const s = [...String(n).trim()].filter(c => !/[เแโ�
 
 export function cardHtml(d, lang = 'th') {
     const t = T[lang], { name, pos } = names(d, lang);
-    const phone = telHref(d.phone), mail = mailHref(d.email), line = lineUrl(d.line), web = webUrl(d.website), fb = fbUrl(d.facebook), ig = igUrl(d.instagram);
+    const phone = telHref(d.phone), phone2 = telHref(d.phone2), li = webUrl(d.linkedin), tt = tiktokUrl(d.tiktok), yt = ytUrl(d.youtube), pf = webUrl(d.portfolio), mail = mailHref(d.email), line = lineUrl(d.line), web = webUrl(d.website), fb = fbUrl(d.facebook), ig = igUrl(d.instagram);
     const act = (href, icon, label, ext) => href ? `<a class="kc-act" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}><i class="bi ${icon}"></i><span>${esc(label)}</span></a>` : '';
     const row = (href, icon, text, ext) => text ? `<li style="--i:%I%"><${href ? 'a' : 'div'} class="kc-row"${href ? ` href="${esc(href)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}` : ''}><i class="bi ${icon}"></i><span>${esc(text)}</span></${href ? 'a' : 'div'}></li>` : '';
-    const rows = [row(phone, 'bi-telephone', d.phone), row(mail, 'bi-envelope', d.email), row(line, 'bi-chat-dots', d.line && 'LINE: ' + d.line, 1), row(web, 'bi-globe2', web && short(web), 1),
-    row(fb, 'bi-facebook', fb && short(fb), 1), row(ig, 'bi-instagram', ig && '@' + short(ig).replace(/^instagram\.com\//, '').split(/[/?]/)[0], 1), row('', 'bi-geo-alt', d.address)].filter(Boolean).map((r, i) => r.replace('%I%', i)).join('');
+    const rows = [row(phone, 'bi-telephone', d.phone), row(phone2, 'bi-telephone', d.phone2), row(mail, 'bi-envelope', d.email), row(line, 'bi-chat-dots', d.line && 'LINE: ' + d.line, 1), row(web, 'bi-globe2', web && short(web), 1),
+    row(pf, 'bi-briefcase', pf && short(pf), 1), row(li, 'bi-linkedin', li && short(li), 1), row(fb, 'bi-facebook', fb && short(fb), 1), row(tt, 'bi-tiktok', tt && '@' + short(tt).replace(/^tiktok\.com\/@?/, '').split(/[/?]/)[0], 1), row(yt, 'bi-youtube', yt && short(yt), 1), row(ig, 'bi-instagram', ig && '@' + short(ig).replace(/^instagram\.com\//, '').split(/[/?]/)[0], 1), row('', 'bi-geo-alt', d.address)].filter(Boolean).map((r, i) => r.replace('%I%', i)).join('');
     const co = lang === 'en' ? COMPANY.en : COMPANY.th;
     return `<div class="kc-flip">
     <section class="kc-face kc-front">
-        <div class="kc-top"><div class="kc-brand"><img src="${esc(LOGO)}" alt=""><span>KITTEN CODE</span></div>
+        <div class="kc-top">${d.showLogo === false ? '<span></span>' : `<div class="kc-brand"><img src="${esc(LOGO)}" alt=""><span>KITTEN CODE</span></div>`}
             <button type="button" class="kc-lang" data-kc="lang" aria-label="Language">${esc(t.lang)}</button></div>
-        <div class="kc-avatar" aria-hidden="true"><span>${esc(initial(name))}</span></div>
+        ${validPhoto(d.photo) ? `<div class="kc-avatar kc-photo"><img src="${d.photo}" alt=""></div>` : `<div class="kc-avatar" aria-hidden="true">${esc(initial(name))}</div>`}
         <div class="kc-id"><h1>${esc(name || '—')}</h1>${pos ? `<p class="kc-pos">${esc(pos)}</p>` : ''}<p class="kc-co">${esc(co)}</p>${d.tagline ? `<p class="kc-tag">${esc(d.tagline)}</p>` : ''}</div>
         <div class="kc-acts">${act(phone, 'bi-telephone-fill', t.call)}${act(line, 'bi-chat-dots-fill', t.line, 1)}${act(mail, 'bi-envelope-fill', t.mail)}${act(web, 'bi-globe2', t.web, 1)}</div>
         ${rows ? `<ul class="kc-list">${rows}</ul>` : ''}
@@ -66,12 +86,19 @@ export function vcard(d, lang = 'th') {
     const L = ['BEGIN:VCARD', 'VERSION:3.0', `N:${e(last)};${e(first)};;;`, `FN:${e(name)}`, `ORG:${e(lang === 'en' ? COMPANY.en : COMPANY.th)}`];
     if (pos) L.push(`TITLE:${e(pos)}`);
     if (telHref(d.phone)) L.push(`TEL;TYPE=CELL:${String(d.phone).replace(/[^\d+]/g, '')}`);
+    if (telHref(d.phone2)) L.push(`TEL;TYPE=WORK:${String(d.phone2).replace(/[^\d+]/g, '')}`);
     if (mailHref(d.email)) L.push(`EMAIL;TYPE=INTERNET:${d.email.trim()}`);
     if (web) L.push(`URL:${web}`); if (line) L.push(`URL;TYPE=LINE:${line}`);
     if (fbUrl(d.facebook)) L.push(`URL;TYPE=Facebook:${fbUrl(d.facebook)}`); if (igUrl(d.instagram)) L.push(`URL;TYPE=Instagram:${igUrl(d.instagram)}`);
+    if (webUrl(d.linkedin)) L.push(`URL;TYPE=LinkedIn:${webUrl(d.linkedin)}`); if (webUrl(d.portfolio)) L.push(`URL;TYPE=Portfolio:${webUrl(d.portfolio)}`);
+    if (tiktokUrl(d.tiktok)) L.push(`URL;TYPE=TikTok:${tiktokUrl(d.tiktok)}`); if (ytUrl(d.youtube)) L.push(`URL;TYPE=YouTube:${ytUrl(d.youtube)}`);
+    if (validPhoto(d.photo)) L.push('PHOTO;ENCODING=b;TYPE=JPEG:' + d.photo.split(',')[1]);
     if (d.address) L.push(`ADR;TYPE=WORK:;;${e(d.address)};;;;`);
     if (d.tagline) L.push(`NOTE:${e(d.tagline)}`);
-    L.push('END:VCARD'); return L.join('\r\n') + '\r\n';
+    L.push('END:VCARD');
+    // vCard 3.0: fold lines longer than 75 characters (continuation lines start with one space)
+    const fold = (l) => { if (l.length <= 75) return l; const o = [l.slice(0, 75)]; for (let i = 75; i < l.length; i += 74) o.push(' ' + l.slice(i, i + 74)); return o.join('\r\n'); };
+    return L.map(fold).join('\r\n') + '\r\n';
 }
 
 function download(text, file, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = file; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }

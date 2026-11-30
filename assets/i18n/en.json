@@ -216,6 +216,43 @@
           "Regulatory compliance consultation",
           "Scale-up guidance for production"
         ]
+      },
+      "pc_build": {
+        "title": "Custom PC Building",
+        "description": "We spec and assemble desktop computers to fit your work and budget, from office machines to workstations for design, video and AI, and test them before handover.",
+        "price": "Price on request",
+        "features": [
+          "Spec planning to fit your work and budget",
+          "Parts sourcing and compatibility check",
+          "Clean assembly and cable management",
+          "OS and driver installation",
+          "Stability test before handover"
+        ]
+      },
+      "phone_repair": {
+        "title": "Phone Repair",
+        "description": "We diagnose and repair smartphones, from screens and batteries to charging ports and software problems, and tell you the cost before we start.",
+        "price": "Price on request",
+        "features": [
+          "Screen and battery replacement",
+          "Charging port, speaker and microphone repair",
+          "Software, update and freezing fixes",
+          "Data backup before repair where possible",
+          "Quote agreed before any work starts"
+        ]
+      },
+      "pc_repair": {
+        "title": "Computer Repair",
+        "description": "We fix desktop and laptop problems, from hardware faults and slowdowns to viruses and moving your data, and explain the fix in plain language.",
+        "price": "Price on request",
+        "features": [
+          "Hardware diagnosis and part replacement",
+          "Cleaning, thermal paste and speed-up",
+          "Virus and malware removal",
+          "OS reinstall and software setup",
+          "Data backup and transfer",
+          "Quote agreed before any work starts"
+        ]
       }
     },
     "detail": {
@@ -309,7 +346,8 @@
     "cta_title": "Have an idea in mind? Let’s talk.",
     "cta_text": "Tell us what you want to build. The first scoping call and budget estimate are free.",
     "tagline": "A registered digital agency from Phitsanulok, Thailand, building web, apps, AI and media.",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "cookie_settings": "Cookie settings"
   },
   "images": {
     "hero_bg": "High-tech hero background image",
@@ -614,5 +652,53 @@
     },
     "note": "Need an NDA or a specific security requirement for your project? Tell us at the scoping call and we will agree it in writing.",
     "back": "See awards & credentials"
+  },
+  "search": {
+    "open": "Search",
+    "title": "Search this site",
+    "placeholder": "Search services, pages, contact…",
+    "empty": "Nothing found. Try another word, or email us.",
+    "suggest": "Popular",
+    "close": "Close",
+    "hint": "Press / to search"
+  },
+  "music": {
+    "title": "Kitten Code Theme Song",
+    "play": "Play music",
+    "pause": "Pause music"
+  },
+  "game": {
+    "open": "Mini game",
+    "title": "Bug Hunt",
+    "hint": "Catch the bugs, dodge the fire. Move with your mouse, finger or arrow keys.",
+    "start": "Start",
+    "again": "Play again",
+    "score": "Score",
+    "best": "Best",
+    "over": "Game over",
+    "close": "Close",
+    "lives": "Lives"
+  },
+  "policy": {
+    "privacy_title": "Privacy Policy",
+    "terms_title": "Terms & Conditions",
+    "cookies_title": "Cookie Policy",
+    "lang_note": "This document is available in Thai and English. If they differ, the Thai version prevails."
+  },
+  "consent": {
+    "title": "Cookies on this site",
+    "text": "We only save what the site needs, like your language and light or dark mode. No advertising or tracking. You can also let us remember the theme song and your game score, and play our YouTube video on the page.",
+    "accept": "Allow all",
+    "necessary": "Necessary only",
+    "settings": "Choose",
+    "save": "Save choices",
+    "necessary_title": "Necessary",
+    "necessary_desc": "Language, colour mode and this choice. Always on.",
+    "pref_title": "Preferences",
+    "pref_desc": "Remember the theme song and your best game score.",
+    "media_title": "External media",
+    "media_desc": "Play our YouTube video on the page. YouTube may set cookies.",
+    "always_on": "Always on",
+    "policy": "Cookie Policy"
   }
 }

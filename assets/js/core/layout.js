@@ -34,7 +34,8 @@
     ['web_app', 'web-app'], ['mobile_app', 'mobile-app'], ['chatbot', 'chatbot'],
     ['ai_training', 'ai-training'], ['erp', 'erp'], ['system_analysis', 'system-analysis'],
     ['data_analysis', 'data-analysis'], ['multimedia_production', 'multimedia-production'],
-    ['consult', 'consult'], ['workshops', 'workshops'], ['rnd', 'rnd']
+    ['consult', 'consult'], ['workshops', 'workshops'], ['rnd', 'rnd'],
+    ['pc_build', 'pc-build'], ['phone_repair', 'phone-repair'], ['pc_repair', 'pc-repair']
   ];
 
   var FALLBACK = {
@@ -43,7 +44,8 @@
       web_app: 'Web Application', mobile_app: 'Mobile Application', chatbot: 'Chatbot Development',
       ai_training: 'AI Training', erp: 'ERP / CRM / POS System', system_analysis: 'System Analysis',
       data_analysis: 'Data Analysis &amp; Prediction', multimedia_production: 'Multimedia &amp; Production',
-      consult: 'Consult', workshops: 'Workshops', rnd: 'Research &amp; Development'
+      consult: 'Consult', workshops: 'Workshops', rnd: 'Research &amp; Development',
+      pc_build: 'Custom PC Building', phone_repair: 'Phone Repair', pc_repair: 'Computer Repair'
     }
   };
 
@@ -164,7 +166,15 @@
       '<p>© <span class="kc-year">' + new Date().getFullYear() + '</span> <strong>KITTEN CODE Co., Ltd.</strong> ' +
       '<span data-i18n="footer.rights">All rights reserved.</span><br>' +
       '<span class="footer-legal">บริษัท คิทเท่น โค้ด จำกัด · <span data-i18n="legal.reg">Juristic person registration no.</span> 0655569001411</span></p>' +
+      '<div class="kc-foot-end">' +
+      '<ul class="kc-foot-legal">' +
+      '<li><a href="' + ROOT + 'privacy.html" data-i18n="policy.privacy_title">Privacy Policy</a></li>' +
+      '<li><a href="' + ROOT + 'terms.html" data-i18n="policy.terms_title">Terms &amp; Conditions</a></li>' +
+      '<li><a href="' + ROOT + 'cookies.html" data-i18n="policy.cookies_title">Cookie Policy</a></li>' +
+      '<li><button type="button" class="kc-link-btn" data-open-consent data-i18n="footer.cookie_settings">Cookie settings</button></li>' +
+      '</ul>' +
       '<ul id="adminLinks" class="kc-foot-admin" aria-label="Admin">' + adminLinks(false) + '</ul>' +
+      '</div>' +
       '</div></div>' +
 
       // 4. Large wordmark, drawn in as the footer scrolls into view
@@ -199,6 +209,14 @@
 
   var footerSlot = document.querySelector('[data-kc-footer]');
   if (footerSlot) replace(footerSlot, footerHtml());
+
+  // Search, theme song and mini game live in their own file
+  if (headerSlot || footerSlot) {
+    var extras = document.createElement('script');
+    extras.src = ROOT + 'assets/js/core/extras.js';
+    extras.defer = true;
+    document.body.appendChild(extras);
+  }
 
   /* ---------- Language dropdown ---------- */
   (function () {

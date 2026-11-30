@@ -44,8 +44,15 @@
                         <span class="nc-sw-t"><b>เผยแพร่นามบัตร</b><small id="nc-pub-note">ปิดอยู่ — มีแค่คุณที่เห็น</small></span></label>
                     <p class="nc-warn"><i class="bi bi-info-circle"></i> เมื่อเผยแพร่ ใครมีลิงก์ก็เห็นข้อมูลที่กรอกด้านล่างได้ทั้งหมด ใส่เฉพาะข้อมูลที่ยินดีให้ลูกค้าเห็น (เบอร์งาน อีเมลงาน)</p>
                 </section>
-                <section class="tm-card nc-sec" style="--i:1"><h2>ข้อมูลบนนามบัตร</h2><div class="tm-form" id="nc-fields"></div></section>
-                <section class="tm-card nc-sec" style="--i:2"><h2>ลิงก์ และสีนามบัตร</h2>
+                <section class="tm-card nc-sec" style="--i:1"><h2>รูปโปรไฟล์และโลโก้</h2>
+                    <div class="nc-photo"><div class="nc-thumb" id="nc-thumb"><i class="bi bi-person"></i></div>
+                        <div><div class="tm-actions"><label class="btn tm-btn-sm" style="cursor:pointer">อัปโหลดรูป<input type="file" id="nc-photo-file" accept="image/*" hidden></label><button type="button" class="btn tm-btn-sm" id="nc-photo-rm" hidden>ลบรูป</button></div>
+                            <small>ตัดเป็นสี่เหลี่ยมจัตุรัสให้อัตโนมัติ และย่อขนาดในเครื่องก่อนบันทึก รูปจะติดไปกับไฟล์รายชื่อ (.vcf) ด้วย</small></div></div>
+                    <label class="nc-switch" style="margin-top:0.9rem"><input type="checkbox" id="nc-showLogo" checked><span class="nc-track"><i></i></span>
+                        <span class="nc-sw-t"><b>แสดงโลโก้บริษัทบนการ์ด</b><small>โลโก้ KITTEN CODE ที่มุมซ้ายบน</small></span></label>
+                </section>
+                <section class="tm-card nc-sec" style="--i:2"><h2>ข้อมูลบนนามบัตร</h2><div class="tm-form" id="nc-fields"></div></section>
+                <section class="tm-card nc-sec" style="--i:3"><h2>ลิงก์ และสีนามบัตร</h2>
                     <div class="tm-form">
                         <div class="form-group full"><label for="nc-slug">ชื่อลิงก์ (a–z, 0–9, - อย่างน้อย 3 ตัว)</label>
                             <div class="nc-slug"><span id="nc-base"></span><input id="nc-slug" maxlength="30" spellcheck="false" autocapitalize="none"></div></div>

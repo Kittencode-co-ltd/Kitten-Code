@@ -280,7 +280,8 @@ service cloud.firestore {
     // The owner decides what goes on the card — it is public once published.
     function validCard(d) {
       return d.keys().hasOnly(['uid', 'published', 'name', 'nameEn', 'position', 'positionEn', 'tagline', 'phone', 'email',
-                               'line', 'website', 'facebook', 'instagram', 'address', 'accent', 'updatedAt'])
+                               'line', 'website', 'facebook', 'instagram', 'address', 'accent', 'updatedAt',
+                               'photo', 'phone2', 'linkedin', 'tiktok', 'youtube', 'portfolio', 'showLogo'])
              && d.uid is string && d.published is bool
              && d.name is string && d.name.size() > 0 && d.name.size() <= 80
              && d.get('nameEn', '') is string && d.get('nameEn', '').size() <= 80
@@ -294,6 +295,13 @@ service cloud.firestore {
              && d.get('facebook', '') is string && d.get('facebook', '').size() <= 200
              && d.get('instagram', '') is string && d.get('instagram', '').size() <= 200
              && d.get('address', '') is string && d.get('address', '').size() <= 200
+             && d.get('photo', '') is string && d.get('photo', '').size() <= 70000
+             && d.get('phone2', '') is string && d.get('phone2', '').size() <= 30
+             && d.get('linkedin', '') is string && d.get('linkedin', '').size() <= 200
+             && d.get('tiktok', '') is string && d.get('tiktok', '').size() <= 200
+             && d.get('youtube', '') is string && d.get('youtube', '').size() <= 200
+             && d.get('portfolio', '') is string && d.get('portfolio', '').size() <= 200
+             && d.get('showLogo', true) is bool
              && d.get('accent', 'blue') in ['blue', 'ink', 'violet', 'green', 'amber', 'rose'];
     }
     match /cards/{slug} {
@@ -304,6 +312,41 @@ service cloud.firestore {
       allow update: if isStaff() && (resource.data.uid == request.auth.uid || isAdmin())
                        && validCard(request.resource.data) && request.resource.data.uid == resource.data.uid;
       allow delete: if isStaff() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+
+    // ── Personal CV / resume (one per person; the owner edits it, admins can read) ──
+    function validResume(d) {
+      return d.keys().hasOnly(['uid', 'template', 'lang', 'accent', 'photo', 'showPhoto', 'showPersonal', 'name', 'position', 'phone', 'email',
+                               'address', 'website', 'linkedin', 'birthDate', 'nationality', 'summary', 'education', 'experience', 'projects',
+                               'skills', 'languages', 'certs', 'awards', 'publications', 'grants', 'teaching', 'references',
+                               'positions', 'department', 'membership', 'ip', 'interests', 'updatedAt'])
+             && d.uid is string
+             && d.get('template', 'formal') in ['formal', 'academic', 'modern']
+             && d.get('lang', 'th') in ['th', 'en']
+             && d.get('photo', '') is string && d.get('photo', '').size() <= 70000
+             && d.get('name', '') is string && d.get('name', '').size() <= 120
+             && d.get('summary', '') is string && d.get('summary', '').size() <= 3000
+             && d.get('education', []) is list && d.get('education', []).size() <= 100
+             && d.get('experience', []) is list && d.get('experience', []).size() <= 100
+             && d.get('projects', []) is list && d.get('projects', []).size() <= 100
+             && d.get('skills', []) is list && d.get('skills', []).size() <= 100
+             && d.get('languages', []) is list && d.get('languages', []).size() <= 100
+             && d.get('certs', []) is list && d.get('certs', []).size() <= 100
+             && d.get('awards', []) is list && d.get('awards', []).size() <= 100
+             && d.get('publications', []) is list && d.get('publications', []).size() <= 100
+             && d.get('grants', []) is list && d.get('grants', []).size() <= 100
+             && d.get('teaching', []) is list && d.get('teaching', []).size() <= 100
+             && d.get('references', []) is list && d.get('references', []).size() <= 100
+             && d.get('positions', []) is list && d.get('positions', []).size() <= 100
+             && d.get('department', []) is list && d.get('department', []).size() <= 100
+             && d.get('membership', []) is list && d.get('membership', []).size() <= 100
+             && d.get('ip', []) is list && d.get('ip', []).size() <= 100
+             && d.get('interests', []) is list && d.get('interests', []).size() <= 100;
+    }
+    match /resumes/{uid} {
+      allow read:   if isStaff() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if isStaff() && request.auth.uid == uid && request.resource.data.uid == uid && validResume(request.resource.data);
+      allow delete: if isStaff() && request.auth.uid == uid;
     }
 
     // Read-only from the app; the company identity now lives in assets/js/bo/pages/company-info.js.

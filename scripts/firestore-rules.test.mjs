@@ -123,6 +123,23 @@ await t('staff cannot delete a delivery note', () => assertFails(deleteDoc(doc(s
 await t('admin deletes a delivery note', () => assertSucceeds(deleteDoc(doc(admin, 'deliveries/DN-2569-001'))));
 await t('anon cannot read delivery notes', () => assertFails(getDoc(doc(anon, 'deliveries/DN-2569-001'))));
 
+console.log('CV / resume');
+const cv = { uid: 'staff', template: 'formal', lang: 'th', name: 'ทดสอบ', education: [{ school: 'x' }], updatedAt: serverTimestamp() };
+await t('staff saves own CV', () => assertSucceeds(setDoc(doc(staff, 'resumes/staff'), cv)));
+await t('CV accepts academic sections', () => assertSucceeds(setDoc(doc(staff, 'resumes/staff'), { ...cv, positions: [{ text: 'x' }], ip: Array.from({ length: 40 }, () => ({ kind: 'Copyright', text: 'x' })), interests: [{ text: 'AI' }] })));
+await t('staff reads own CV', () => assertSucceeds(getDoc(doc(staff, 'resumes/staff'))));
+await t("staff cannot read someone else's CV", () => assertFails(getDoc(doc(staff2, 'resumes/staff'))));
+await t('admin reads any CV', () => assertSucceeds(getDoc(doc(admin, 'resumes/staff'))));
+await t('admin cannot write someone else CV', () => assertFails(setDoc(doc(admin, 'resumes/staff'), cv)));
+await t('staff cannot write another persons CV', () => assertFails(setDoc(doc(staff2, 'resumes/staff'), cv)));
+await t('anon cannot read a CV', () => assertFails(getDoc(doc(anon, 'resumes/staff'))));
+await t('CV with unknown field is refused', () => assertFails(setDoc(doc(staff, 'resumes/staff'), { ...cv, role: 'admin' })));
+await t('CV with an oversized photo is refused', () => assertFails(setDoc(doc(staff, 'resumes/staff'), { ...cv, photo: 'x'.repeat(80000) })));
+await t('CV accepts 100 entries in a section', () => assertSucceeds(setDoc(doc(staff, 'resumes/staff'), { ...cv, publications: Array.from({ length: 100 }, () => ({ text: 'x' })) })));
+await t('CV with too many entries is refused', () => assertFails(setDoc(doc(staff, 'resumes/staff'), { ...cv, experience: Array.from({ length: 101 }, () => ({ role: 'x' })) })));
+await t('CV with an unknown template is refused', () => assertFails(setDoc(doc(staff, 'resumes/staff'), { ...cv, template: 'evil' })));
+await t('staff deletes own CV', () => assertSucceeds(deleteDoc(doc(staff, 'resumes/staff'))));
+
 console.log('Business cards');
 const card = { uid: 'staff', published: true, name: 'ทดสอบ', position: 'dev', accent: 'blue', updatedAt: serverTimestamp() };
 await t('staff creates own card', () => assertSucceeds(setDoc(doc(staff, 'cards/somchai'), card)));
@@ -137,6 +154,8 @@ await t('bad link name is refused', () => assertFails(setDoc(doc(staff, 'cards/A
 await t('unknown field is refused', () => assertFails(setDoc(doc(staff, 'cards/extra-one'), { ...card, role: 'admin' })));
 await t('oversized field is refused', () => assertFails(setDoc(doc(staff, 'cards/big-one'), { ...card, tagline: 'x'.repeat(300) })));
 await t('anon cannot write a card', () => assertFails(setDoc(doc(anon, 'cards/anon-one'), card)));
+await t('card accepts photo and extra links', () => assertSucceeds(setDoc(doc(staff, 'cards/somchai'), { ...card, photo: 'data:image/jpeg;base64,AAAA', phone2: '0812345678', linkedin: 'x', tiktok: '@x', youtube: '@x', portfolio: 'x.com', showLogo: false })));
+await t('card with oversized photo is refused', () => assertFails(setDoc(doc(staff, 'cards/somchai'), { ...card, photo: 'x'.repeat(80000) })));
 await t('admin can unpublish anyone', () => assertSucceeds(updateDoc(doc(admin, 'cards/somchai'), { published: false })));
 
 console.log(`\n${pass} passed, ${fail} failed`);
