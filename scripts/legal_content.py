@@ -27,7 +27,7 @@ COOKIES = [
     ('kittencode-theme', 'necessary', 'จำโหมดสว่างหรือโหมดมืด', 'Remembers light or dark mode', 'จนกว่าจะล้างข้อมูลเบราว์เซอร์', 'Until you clear your browser data'),
     ('i18n_*', 'necessary', 'เก็บข้อความแปลไว้ชั่วคราวให้หน้าเว็บโหลดเร็วขึ้น', 'Keeps translations for a moment so pages load faster', 'จนกว่าจะปิดแท็บ', 'Until you close the tab'),
     ('kc-music, kc-music-time', 'preferences', 'จำว่าคุณเปิดเพลงไว้หรือไม่ และเล่นต่อจากจุดเดิมเมื่อเปลี่ยนหน้า', 'Remembers whether the theme song is on and resumes it on the next page', 'จนกว่าจะล้างข้อมูลเบราว์เซอร์ / จนกว่าจะปิดแท็บ', 'Until you clear your browser data / until you close the tab'),
-    ('kc-bughunt-best', 'preferences', 'จำคะแนนสูงสุดของเกมจับบั๊ก', 'Remembers your best Bug Hunt score', 'จนกว่าจะล้างข้อมูลเบราว์เซอร์', 'Until you clear your browser data'),
+    ('kc-bughunt-best, kc-snake-best', 'preferences', 'จำคะแนนสูงสุดของเกมจับบั๊กและเกมงู', 'Remembers your best Bug Hunt and Snake scores', 'จนกว่าจะล้างข้อมูลเบราว์เซอร์', 'Until you clear your browser data'),
     ('YouTube', 'media', 'เมื่อคุณเปิดวิดีโอแนะนำบริษัท YouTube (Google) อาจตั้งคุกกี้ของตนเอง', 'When you open our intro video, YouTube (Google) may set its own cookies', 'ตามนโยบายของ Google', 'Set by Google'),
     ('firebase:*', 'necessary', 'เฉพาะพนักงานที่เข้าสู่ระบบหลังบ้าน: รักษาสถานะการเข้าสู่ระบบ', 'Staff who sign in to the back office only: keeps them signed in', 'จนกว่าจะออกจากระบบ', 'Until they sign out'),
 ]

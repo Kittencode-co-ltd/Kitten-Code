@@ -2071,138 +2071,9 @@ section,
 /*--------------------------------------------------------------
 # Portfolio Section
 --------------------------------------------------------------*/
-.portfolio .portfolio-filters {
-  padding: 0;
-  margin: 0 auto 20px auto;
-  list-style: none;
-  text-align: center;
-}
-
-.portfolio .portfolio-filters li {
-  cursor: pointer;
-  display: inline-block;
-  padding: 0;
-  font-size: 18px;
-  font-weight: 500;
-  margin: 0 10px;
-  line-height: 1;
-  margin-bottom: 5px;
-  transition: all 0.3s ease-in-out;
-}
-
-.portfolio .portfolio-filters li:hover,
-.portfolio .portfolio-filters li.filter-active {
-  color: var(--accent-color);
-}
-
-.portfolio .portfolio-filters li:first-child {
-  margin-left: 0;
-}
-
-.portfolio .portfolio-filters li:last-child {
-  margin-right: 0;
-}
-
-@media (max-width: 575px) {
-  .portfolio .portfolio-filters li {
-    font-size: 14px;
-    margin: 0 5px;
-  }
-}
-
-.portfolio .portfolio-content {
-  position: relative;
-  overflow: hidden;
-}
-
-.portfolio .portfolio-content img {
-  transition: 0.3s;
-}
-
-.portfolio .portfolio-content .portfolio-info {
-  opacity: 0;
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  transition: all ease-in-out 0.3s;
-  background: rgba(0, 0, 0, 0.6);
-  padding: 15px;
-}
-
-.portfolio .portfolio-content .portfolio-info h4 {
-  font-size: 14px;
-  padding: 5px 10px;
-  font-weight: 400;
-  color: #ffffff;
-  display: inline-block;
-  background-color: var(--accent-color);
-}
-
-.portfolio .portfolio-content .portfolio-info p {
-  position: absolute;
-  bottom: 10px;
-  text-align: center;
-  display: inline-block;
-  left: 0;
-  right: 0;
-  font-size: 16px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.portfolio .portfolio-content .portfolio-info .preview-link,
-.portfolio .portfolio-content .portfolio-info .details-link {
-  position: absolute;
-  left: calc(50% - 40px);
-  font-size: 26px;
-  top: calc(50% - 14px);
-  color: #fff;
-  transition: 0.3s;
-  line-height: 1.2;
-}
-
-.portfolio .portfolio-content .portfolio-info .preview-link:hover,
-.portfolio .portfolio-content .portfolio-info .details-link:hover {
-  color: var(--accent-color);
-}
-
-.portfolio .portfolio-content .portfolio-info .details-link {
-  left: 50%;
-  font-size: 34px;
-  line-height: 0;
-}
-
-.portfolio .portfolio-content:hover .portfolio-info {
-  opacity: 1;
-}
-
-.portfolio .portfolio-content:hover img {
-  transform: scale(1.1);
-}
-
 /*--------------------------------------------------------------
 # Team Section
 --------------------------------------------------------------*/
-.portfolio .portfolio-load-more {
-  display: inline-block;
-  padding: 10px 36px;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--accent-color);
-  background: transparent;
-  border: 2px solid var(--accent-color);
-  border-radius: 50px;
-  cursor: pointer;
-  transition: background-color 0.3s, color 0.3s;
-}
-
-.portfolio .portfolio-load-more:hover {
-  background-color: var(--accent-color);
-  color: var(--contrast-color);
-}
-
 .team .member {
   height: 100%;
   display: flex;
@@ -2684,7 +2555,6 @@ section,
 .team .member,
 .contact .info-item,
 .contact .php-email-form,
-.portfolio .portfolio-content .portfolio-info,
 .features .nav-link,
 .portfolio-details .portfolio-info,
 .service-details .services-list {
@@ -2783,11 +2653,6 @@ section,
 [data-theme="dark"] .contact .php-email-form {
   box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
   border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-/* ── Portfolio section ────────────────────────────────────── */
-[data-theme="dark"] .portfolio .portfolio-content .portfolio-info {
-  background: rgba(15, 17, 23, 0.85);
 }
 
 /* ── Features / Payment nav-links ─────────────────────────── */
@@ -8183,43 +8048,6 @@ h1, h2, h3, h4, h5, h6, p, li, dt, dd, a, span, strong, button {
   display: none;
 }
 
-.kc-xo button {
-  border: 1px solid color-mix(in srgb, var(--default-color), transparent 84%);
-  border-radius: 12px;
-  background: var(--surface-color);
-  font-family: "Inter", var(--heading-font);
-  font-size: 2.4rem;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, transform 0.2s;
-}
-
-.kc-xo button:not(:disabled):hover {
-  border-color: var(--accent-color);
-  transform: translateY(-2px);
-}
-
-.kc-xo button.is-x {
-  color: var(--accent-color);
-  animation: kcPop 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-
-.kc-xo button.is-o {
-  color: var(--heading-color);
-  animation: kcPop 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-
-.kc-xo button.is-win {
-  background: color-mix(in srgb, var(--accent-color), transparent 86%);
-  border-color: var(--accent-color);
-}
-
-.kc-xo button:disabled {
-  cursor: default;
-  opacity: 1;
-}
-
 .kc-game canvas[hidden] {
   display: none;
 }
@@ -9994,4 +9822,1035 @@ html[lang="th"] .kc-sources-label {
 .kc-answer .kc-msg-nudge {
   margin-top: 12px;
   color: color-mix(in srgb, var(--default-color), transparent 25%);
+}
+
+/*--------------------------------------------------------------
+# Portfolio (pf-*)
+# Filter bar with a sliding marker and live counts; cards unveil
+# with a wipe as they scroll in; a viewfinder frame on hover.
+--------------------------------------------------------------*/
+.portfolio .portfolio-filters {
+  position: relative;
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 34px;
+  padding: 5px;
+  gap: 2px;
+  list-style: none;
+  border-radius: 999px;
+  background: var(--surface-color);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+  box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.35);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.portfolio .portfolio-filters::-webkit-scrollbar {
+  display: none;
+}
+
+/* the marker slides to the active filter (JS sets --x and --w) */
+.portfolio .portfolio-filters::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  width: var(--w, 0);
+  border-radius: 999px;
+  background: var(--accent-color);
+  transform: translateX(var(--x, 0));
+  transition: transform 0.5s cubic-bezier(0.3, 1.25, 0.5, 1), width 0.5s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+
+.portfolio .portfolio-filters li {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: color-mix(in srgb, var(--default-color), transparent 25%);
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.3s;
+}
+
+.portfolio .portfolio-filters li:hover {
+  color: var(--heading-color);
+}
+
+.portfolio .portfolio-filters li:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent-color), transparent 40%);
+  outline-offset: 2px;
+}
+
+.portfolio .portfolio-filters li.filter-active {
+  color: #fff;
+}
+
+.pf-count {
+  min-width: 22px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: color-mix(in srgb, var(--default-color), transparent 90%);
+  transition: background 0.3s, color 0.3s;
+}
+
+.pf-count:empty {
+  display: none;
+}
+
+.portfolio .portfolio-filters li.filter-active .pf-count {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* the card */
+.pf-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: var(--surface-color);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s, border-color 0.4s;
+}
+
+.pf-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--accent-color), transparent 55%);
+  box-shadow: 0 24px 44px -26px color-mix(in srgb, var(--accent-color), transparent 35%);
+}
+
+.pf-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--default-color), transparent 94%);
+}
+
+.pf-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.5s;
+}
+
+.pf-card:hover .pf-media img {
+  transform: scale(1.06);
+}
+
+/* a dark veil and a light sweep on hover */
+.pf-media::before,
+.pf-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pf-media::before {
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 45%, rgba(10, 14, 20, 0.45));
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.pf-media::after {
+  z-index: 2;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%);
+  transform: translateX(-110%);
+}
+
+.pf-card:hover .pf-media::before {
+  opacity: 1;
+}
+
+.pf-card:hover .pf-media::after {
+  transform: translateX(110%);
+  transition: transform 0.9s ease;
+}
+
+/* viewfinder corners close in on hover */
+.pf-corners i {
+  position: absolute;
+  z-index: 3;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #fff;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pf-corners i:nth-child(1) { top: 14px; left: 14px; border-right: 0; border-bottom: 0; border-top-left-radius: 6px; transform: translate(-10px, -10px); }
+.pf-corners i:nth-child(2) { top: 14px; right: 14px; border-left: 0; border-bottom: 0; border-top-right-radius: 6px; transform: translate(10px, -10px); }
+.pf-corners i:nth-child(3) { bottom: 14px; left: 14px; border-right: 0; border-top: 0; border-bottom-left-radius: 6px; transform: translate(-10px, 10px); }
+.pf-corners i:nth-child(4) { bottom: 14px; right: 14px; border-left: 0; border-top: 0; border-bottom-right-radius: 6px; transform: translate(10px, 10px); }
+
+.pf-card:hover .pf-corners i,
+.pf-media:focus-visible .pf-corners i {
+  opacity: 1;
+  transform: none;
+}
+
+.pf-zoom {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-color);
+  color: #fff;
+  font-size: 1.1rem;
+  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  transition: opacity 0.3s, transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.pf-card:hover .pf-zoom,
+.pf-media:focus-visible .pf-zoom {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.pf-media:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: -3px;
+}
+
+.pf-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px 18px;
+}
+
+.pf-tag {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent-color);
+}
+
+html[lang="th"] .pf-tag {
+  letter-spacing: 0.2px;
+}
+
+.pf-info h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--heading-color);
+  transition: color 0.3s;
+}
+
+.pf-card:hover .pf-info h4 {
+  color: var(--accent-color);
+}
+
+/* unveil: a wipe from the bottom as each card scrolls in (main.js adds .pf-in) */
+.pf-js .pf-card {
+  clip-path: inset(100% 0 0 0 round 18px);
+  transition: clip-path 0.9s cubic-bezier(0.65, 0, 0.35, 1), transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s, border-color 0.4s;
+  transition-delay: calc(var(--i, 0) * 0.1s), 0s, 0s, 0s;
+}
+
+.pf-js .pf-card .pf-media img {
+  transform: scale(1.15);
+}
+
+.pf-js .pf-in .pf-card {
+  clip-path: inset(0 0 0 0 round 18px);
+}
+
+.pf-js .pf-in .pf-card .pf-media img {
+  transform: none;
+  transition: transform 1.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pf-js .pf-in .pf-card:hover .pf-media img {
+  transform: scale(1.06);
+  transition-duration: 0.8s;
+}
+
+/* load more */
+.portfolio .portfolio-load-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px 11px 24px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 82%);
+  background: var(--surface-color);
+  color: var(--heading-color);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.portfolio .portfolio-load-more .pf-more-n {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-color), transparent 88%);
+  color: var(--accent-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.portfolio .portfolio-load-more .pf-more-n:empty {
+  display: none;
+}
+
+.portfolio .portfolio-load-more .bi {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-color);
+  color: #fff;
+  transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.portfolio .portfolio-load-more:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+.portfolio .portfolio-load-more:hover .bi {
+  transform: translateY(3px);
+}
+
+@media (max-width: 575px) {
+  .portfolio .portfolio-filters li {
+    padding: 8px 13px;
+    font-size: 0.86rem;
+  }
+}
+
+@media (hover: none) {
+  .pf-zoom {
+    opacity: 1;
+    width: 40px;
+    height: 40px;
+    font-size: 0.95rem;
+    left: auto;
+    top: auto;
+    right: 12px;
+    bottom: 12px;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-js .pf-card {
+    clip-path: none;
+  }
+
+  .pf-js .pf-card .pf-media img,
+  .pf-card,
+  .pf-media::after,
+  .portfolio .portfolio-filters::before {
+    transition: none;
+    transform: none;
+  }
+}
+
+/*--------------------------------------------------------------
+# Mini games: plain and hand-made. Text tabs with an underline,
+# plain numbers, drawn ✕ / ○, a quiet 3-2-1, no badges or glow.
+--------------------------------------------------------------*/
+.kc-game {
+  width: 340px;
+  padding: 14px 16px 16px;
+  border-radius: 16px;
+}
+
+.kc-game-head {
+  margin-bottom: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+}
+
+.kc-game-tabs {
+  flex: 1;
+  gap: 18px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.kc-game-tabs button {
+  position: relative;
+  height: 36px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--default-color), transparent 40%);
+}
+
+.kc-game-tabs button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent-color);
+  transform: scaleX(0);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.kc-game-tabs button:hover {
+  color: var(--heading-color);
+}
+
+.kc-game-tabs button.is-active {
+  background: none;
+  box-shadow: none;
+  color: var(--heading-color);
+}
+
+.kc-game-tabs button.is-active::after {
+  transform: scaleX(1);
+}
+
+.kc-game-head .kc-game-close {
+  margin-left: auto;
+  font-size: 0.9rem;
+}
+
+.kc-game-head .kc-game-close:hover {
+  color: var(--heading-color);
+}
+
+.kc-game > .kc-game-stats {
+  align-items: baseline;
+  gap: 16px;
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+}
+
+.kc-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--default-color), transparent 35%);
+}
+
+.kc-stat[hidden] {
+  display: none;
+}
+
+.kc-stat b {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.kc-game > .kc-game-stats .kc-lives {
+  margin-left: auto;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  color: #e5322d;
+}
+
+/* XO level: three words, the chosen one underlined */
+.kc-level {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+}
+
+.kc-level[hidden] {
+  display: none;
+}
+
+.kc-level button {
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--default-color), transparent 40%);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.kc-level button:hover {
+  color: var(--heading-color);
+}
+
+.kc-level button.is-active {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
+}
+
+.kc-game.is-xo > .kc-game-stats {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.kc-game-stage {
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+  background: color-mix(in srgb, var(--default-color), transparent 97%);
+}
+
+/* title card */
+.kc-game-cover {
+  gap: 6px;
+  background: color-mix(in srgb, var(--surface-color), transparent 8%);
+  animation: kcGameFade 0.25s ease both;
+}
+
+.kc-game-big {
+  font-family: var(--heading-font);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.kc-game-hint {
+  margin: 0;
+  max-width: 240px;
+  font-size: 0.82rem;
+}
+
+.kc-game-record {
+  margin: 2px 0 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  color: color-mix(in srgb, var(--default-color), transparent 35%);
+}
+
+.kc-game-record:empty {
+  display: none;
+}
+
+.kc-game-record.is-new {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+/* 3, 2, 1, go */
+.kc-game-count {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--heading-font);
+  font-size: 3.4rem;
+  font-weight: 700;
+  color: var(--heading-color);
+  pointer-events: none;
+}
+
+.kc-game-count[hidden] {
+  display: none;
+}
+
+.kc-game-count.is-pop {
+  animation: kcGameCount 0.5s ease-out both;
+}
+
+/* XO board with drawn marks */
+.kc-xo {
+  gap: 0;
+  padding: 22px;
+}
+
+.kc-xo.is-thinking {
+  cursor: progress;
+}
+
+/* a plain # grid: lines between cells, not boxes */
+.kc-xo button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.kc-xo button:nth-child(-n+6) {
+  border-bottom: 2px solid color-mix(in srgb, var(--default-color), transparent 80%);
+}
+
+.kc-xo button:not(:nth-child(3n)) {
+  border-right: 2px solid color-mix(in srgb, var(--default-color), transparent 80%);
+}
+
+.kc-xo button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--accent-color), transparent 94%);
+}
+
+.kc-xo button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.kc-xo svg {
+  width: 58%;
+  height: 58%;
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.kc-xo .is-x svg {
+  stroke: var(--accent-color);
+}
+
+.kc-xo .is-o svg {
+  stroke: var(--heading-color);
+}
+
+.kc-xo svg path,
+.kc-xo svg circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.kc-xo .is-new svg path,
+.kc-xo .is-new svg circle {
+  animation: kcGameDraw 0.3s ease-out both;
+}
+
+.kc-xo .is-new svg path + path {
+  animation-delay: 0.12s;
+}
+
+.kc-xo button.is-win {
+  background: color-mix(in srgb, var(--accent-color), transparent 88%);
+}
+
+.kc-pad button {
+  height: 100%;
+  font-size: 1rem;
+  background: var(--surface-color);
+  touch-action: manipulation;
+}
+
+@keyframes kcGameDraw {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  1% { opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes kcGameCount {
+  from { opacity: 0; transform: translateY(6px); }
+  30% { opacity: 1; transform: none; }
+  to { opacity: 0; }
+}
+
+@keyframes kcGameFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 575px) {
+  .kc-game {
+    width: auto;
+    padding: 12px 14px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-game-cover,
+  .kc-game-count.is-pop,
+  .kc-xo .is-new svg path,
+  .kc-xo .is-new svg circle,
+  .kc-game-tabs button::after {
+    animation: none;
+    transition: none;
+  }
+}
+
+/*--------------------------------------------------------------
+# Mini games as a small device: the score bar and the play area
+# form one dark screen (in both site themes), numbers read like an
+# arcade counter, and the controls are shown as keycaps.
+--------------------------------------------------------------*/
+.kc-game {
+  --kc-screen: #10151b;
+  --kc-screen-line: rgba(255, 255, 255, 0.08);
+  --kc-screen-ink: #e8edf2;
+}
+
+.kc-game > .kc-game-stats {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 12px 12px 0 0;
+  background: var(--kc-screen);
+  border: 1px solid #222a33;
+  border-bottom: 1px solid var(--kc-screen-line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.kc-game .kc-stat {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.kc-game .kc-stat b {
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  color: var(--kc-screen-ink);
+}
+
+.kc-game .kc-stat-best b {
+  color: var(--accent-color);
+}
+
+.kc-game > .kc-game-stats .kc-lives {
+  color: #ff5a4f;
+}
+
+.kc-game .kc-level button {
+  font-family: var(--default-font);
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.kc-game .kc-level button:hover {
+  color: var(--kc-screen-ink);
+}
+
+.kc-game .kc-level button.is-active {
+  color: var(--accent-color);
+}
+
+.kc-game .kc-game-stage {
+  border-radius: 0 0 12px 12px;
+  background: var(--kc-screen);
+  border: 1px solid #222a33;
+  border-top: 0;
+}
+
+/* title card on the screen */
+.kc-game .kc-game-cover {
+  background: rgba(16, 21, 27, 0.9);
+}
+
+.kc-game .kc-game-big {
+  color: #fff;
+}
+
+.kc-game .kc-game-hint {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.kc-game .kc-game-record {
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 1px;
+}
+
+.kc-game .kc-game-record.is-new {
+  color: var(--accent-color);
+}
+
+.kc-game-keys {
+  display: flex;
+  gap: 5px;
+  margin: 0 0 12px;
+}
+
+.kc-game-keys:empty {
+  display: none;
+}
+
+.kc-game-keys kbd,
+.kc-game .kc-pad button {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom-width: 3px;
+}
+
+.kc-game-keys kbd {
+  min-width: 28px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--kc-screen-ink);
+  font-size: 0.85rem;
+  box-shadow: none;
+}
+
+.kc-game .kc-game-count {
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* XO on the screen */
+.kc-game .kc-xo button:nth-child(-n+6) {
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+}
+
+.kc-game .kc-xo button:not(:nth-child(3n)) {
+  border-right-color: rgba(255, 255, 255, 0.16);
+}
+
+.kc-game .kc-xo button:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.kc-game .kc-xo .is-o svg {
+  stroke: var(--kc-screen-ink);
+}
+
+.kc-game .kc-xo button.is-win {
+  background: color-mix(in srgb, var(--accent-color), transparent 80%);
+}
+
+/* the touch pad as keycaps on the device body */
+.kc-game .kc-pad button {
+  border-color: color-mix(in srgb, var(--default-color), transparent 80%);
+  background: var(--surface-color);
+  color: var(--heading-color);
+}
+
+.kc-game .kc-pad button:active {
+  border-bottom-width: 1px;
+  transform: translateY(2px);
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #fff;
+}
+
+@media (hover: none) {
+  .kc-game-keys {
+    display: none;
+  }
+}
+
+/* letter-spacing only on the numbers: spaced-out Thai, Chinese or Japanese labels break apart */
+.kc-game > .kc-game-stats,
+.kc-game .kc-game-record {
+  letter-spacing: 0;
+}
+
+.kc-game .kc-stat-label {
+  font-family: var(--default-font);
+  font-size: 0.72rem;
+}
+
+/* Balance: equal tabs, and a score bar of equal cells (label over number) */
+.kc-game-tabs {
+  gap: 0;
+}
+
+.kc-game-tabs button {
+  flex: 1;
+  justify-content: center;
+  text-align: center;
+}
+
+.kc-game > .kc-game-stats {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0;
+  padding: 10px 0 9px;
+}
+
+.kc-game.is-xo > .kc-game-stats {
+  flex-wrap: nowrap;
+}
+
+.kc-game .kc-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0 8px;
+  min-width: 0;
+}
+
+.kc-game .kc-stat:not([hidden]) ~ .kc-stat:not([hidden]) {
+  border-left: 1px solid var(--kc-screen-line);
+}
+
+.kc-game .kc-stat-label {
+  font-size: 0.66rem;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.kc-game .kc-stat b {
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.kc-game > .kc-game-stats .kc-lives {
+  margin: 0;
+  font-family: var(--default-font);
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  color: #ff5a4f;
+}
+
+/* XO level on the title card, centred above Start */
+.kc-game .kc-level,
+.kc-game.is-xo .kc-level {
+  order: 0;
+  flex: none;
+  justify-content: center;
+  gap: 18px;
+  margin: 4px 0 14px;
+}
+
+.kc-game .kc-level button {
+  font-size: 0.85rem;
+  padding: 2px 0 3px;
+}
+
+@media (max-width: 575px) {
+  .kc-game .kc-stat-label {
+    display: block;
+  }
+}
+
+/* The game screen follows the site theme: a light screen on the light
+   site, a dark one in dark mode. Numbers use the site's heading font. */
+.kc-game {
+  --kc-screen: color-mix(in srgb, var(--default-color), transparent 96%);
+  --kc-screen-line: color-mix(in srgb, var(--default-color), transparent 88%);
+  --kc-screen-ink: var(--heading-color);
+  --kc-screen-soft: color-mix(in srgb, var(--default-color), transparent 40%);
+  --kc-screen-cover: color-mix(in srgb, var(--surface-color), transparent 8%);
+}
+
+[data-theme="dark"] .kc-game {
+  --kc-screen: #10151b;
+  --kc-screen-line: rgba(255, 255, 255, 0.08);
+  --kc-screen-ink: #e8edf2;
+  --kc-screen-soft: rgba(255, 255, 255, 0.5);
+  --kc-screen-cover: rgba(16, 21, 27, 0.9);
+}
+
+.kc-game > .kc-game-stats,
+.kc-game .kc-game-stage {
+  border-color: var(--kc-screen-line);
+}
+
+.kc-game .kc-stat-label,
+.kc-game .kc-stat {
+  color: var(--kc-screen-soft);
+}
+
+.kc-game .kc-stat b,
+.kc-game .kc-game-count {
+  font-family: var(--heading-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--kc-screen-ink);
+}
+
+.kc-game .kc-stat-best b {
+  color: var(--accent-color);
+}
+
+.kc-game .kc-level button {
+  color: var(--kc-screen-soft);
+}
+
+.kc-game .kc-level button:hover {
+  color: var(--kc-screen-ink);
+}
+
+.kc-game .kc-level button.is-active {
+  color: var(--accent-color);
+}
+
+.kc-game .kc-game-cover {
+  background: var(--kc-screen-cover);
+}
+
+.kc-game .kc-game-big {
+  color: var(--kc-screen-ink);
+}
+
+.kc-game .kc-game-hint,
+.kc-game .kc-game-record {
+  color: var(--kc-screen-soft);
+}
+
+.kc-game .kc-game-record {
+  font-family: var(--default-font);
+}
+
+.kc-game .kc-game-record.is-new {
+  color: var(--accent-color);
+}
+
+.kc-game-keys kbd {
+  border-color: var(--kc-screen-line);
+  border-bottom-color: color-mix(in srgb, var(--default-color), transparent 75%);
+  background: var(--surface-color);
+  color: var(--kc-screen-ink);
+}
+
+.kc-game .kc-xo button:nth-child(-n+6) {
+  border-bottom-color: var(--kc-screen-line);
+}
+
+.kc-game .kc-xo button:not(:nth-child(3n)) {
+  border-right-color: var(--kc-screen-line);
+}
+
+.kc-game .kc-xo button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--accent-color), transparent 94%);
+}
+
+.kc-game .kc-xo .is-o svg {
+  stroke: var(--kc-screen-ink);
+}
+
+/* XO's wins / losses / draws are just counts: one colour, one font */
+.kc-game.is-xo .kc-stat b,
+.kc-game.is-xo > .kc-game-stats .kc-lives {
+  font-family: var(--heading-font);
+  font-size: 1.05rem;
+  letter-spacing: 0;
+  color: var(--kc-screen-ink);
 }

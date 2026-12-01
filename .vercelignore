@@ -9,12 +9,14 @@
 !/terms.html
 !/cookies.html
 !/card.html
+!/folio.html
 !/assets
 !/back-office
 !/services
 !/team-profile
 !/sitemap.xml
 !/robots.txt
+!/llms.txt
 !/favicon.ico
 # package files are kept so Vercel's project detection does not change; it already doesn't serve them
 !/package.json

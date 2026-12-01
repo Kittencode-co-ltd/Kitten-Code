@@ -8,7 +8,7 @@ Writes, for every public page:
   * JSON-LD structured data (Organization / WebSite / Service / ProfilePage / BreadcrumbList)
   * a <noscript> list of plain links, so crawlers that don't run JavaScript
     (most AI answer engines) can still reach every service and team page
-and regenerates sitemap.xml and robots.txt at the site root.
+and regenerates sitemap.xml, robots.txt and llms.txt at the site root.
 
 Everything it writes sits between <!-- kc-seo --> … <!-- /kc-seo --> (head) and
 <!-- kc-links --> … <!-- /kc-links --> (body) markers, so re-running it is safe.
@@ -24,8 +24,11 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = "https://kitten-code.com/"  # served by Vercel; the github.io copy points here via canonical
-SITE = "KITTEN CODE"
+BASE = "https://kitten-code.com/"  # served by Vercel; the old github.io address redirects here (scripts/redirect_pages.py)
+# The brand as people type it. Search engines read the WebSite/Organization "name" as the
+# site name, so it leads with "Kitten Code"; the legal name and other spellings follow.
+SITE = "Kitten Code"
+BRAND_ALT = ["KITTEN CODE", "KITTEN CODE Co.,Ltd.", "KittenCode", "Kitten-Code", "คิทเท่น โค้ด", "บริษัท คิทเท่น โค้ด จำกัด"]
 OG_IMAGE = BASE + "assets/img/og-image.jpg"  # 1200x630, cut from hero-bg.jpg
 ORG_ID = BASE + "#organization"
 SITE_ID = BASE + "#website"
@@ -33,14 +36,14 @@ SITE_ID = BASE + "#website"
 ORG = {
     "@type": "Organization",
     "@id": ORG_ID,
-    "name": "KITTEN CODE Co.,Ltd.",
+    "name": "Kitten Code",
     "legalName": "KITTEN CODE Co.,Ltd.",
-    "alternateName": ["บริษัท คิทเท่น โค้ด จำกัด", "Kitten Code"],
+    "alternateName": BRAND_ALT,
     "url": BASE,
     "logo": {"@type": "ImageObject", "url": BASE + "assets/img/LOGO-KittenCode.png", "width": 1080, "height": 1080},
     "image": OG_IMAGE,
     "description": (
-        "KITTEN CODE Co.,Ltd. is a registered Thai digital agency in Phitsanulok, Thailand, building custom web "
+        "Kitten Code (KITTEN CODE Co.,Ltd., บริษัท คิทเท่น โค้ด จำกัด) is a registered Thai digital agency in Phitsanulok, Thailand, building custom web "
         "applications, iOS and Android apps, chatbots, ERP/CRM/POS systems and data analytics, producing video and photography, "
         "running online ad campaigns, and offering AI training and business, technology and research consulting."
     ),
@@ -80,7 +83,7 @@ ORG = {
         "Multimedia production", "Photography", "Computer assembly", "Computer and phone repair", "Video production", "Online advertising", "Food R&D",
     ],
 }
-ORG_REF = {"@type": "Organization", "@id": ORG_ID, "name": "KITTEN CODE Co.,Ltd.", "url": BASE}
+ORG_REF = {"@type": "Organization", "@id": ORG_ID, "name": "Kitten Code", "url": BASE}
 
 # ---- Services (descriptions and starting prices are the ones already published on each page)
 SERVICES = [
@@ -128,11 +131,11 @@ TEAM = [
 # Placeholder pages with no real person yet: kept out of search and the sitemap.
 NOINDEX = []
 
-HOME_TITLE = "KITTEN CODE Co.,Ltd. — Web, Mobile App, AI & Multimedia Agency in Thailand"
-HOME_DESC = ("KITTEN CODE (บริษัท คิทเท่น โค้ด จำกัด) is a registered digital agency in Phitsanulok, Thailand: "
+HOME_TITLE = "Kitten Code (คิทเท่น โค้ด) — Web, Mobile App, AI & Multimedia Agency in Thailand"
+HOME_DESC = ("Kitten Code (บริษัท คิทเท่น โค้ด จำกัด) is a registered digital agency in Phitsanulok, Thailand: "
              "custom web and mobile apps, chatbots, ERP/CRM/POS, data analytics, AI training and multimedia production.")
-TRUST_TITLE = "Trust & Data Care — KITTEN CODE"
-TRUST_DESC = ("How KITTEN CODE works with clients, looks after your data and ideas, and the company facts you can "
+TRUST_TITLE = "Trust & Data Care — Kitten Code"
+TRUST_DESC = ("How Kitten Code works with clients, looks after your data and ideas, and the company facts you can "
               "verify: registration number, address and credentials.")
 
 
@@ -180,11 +183,11 @@ def head_block(title, desc, url, graph, og_type="website", image=OG_IMAGE, robot
 
 
 LEGAL = [
-    ("privacy.html", "Privacy Policy — KITTEN CODE",
+    ("privacy.html", "Privacy Policy — Kitten Code",
      "How KITTEN CODE Co.,Ltd. collects, uses and protects personal data under Thailand's PDPA, and how to use your rights."),
-    ("terms.html", "Terms & Conditions — KITTEN CODE",
+    ("terms.html", "Terms & Conditions — Kitten Code",
      "Terms for using kitten-code.com and working with KITTEN CODE Co.,Ltd.: quotations, payment, delivered work, repairs and liability."),
-    ("cookies.html", "Cookie Policy — KITTEN CODE",
+    ("cookies.html", "Cookie Policy — Kitten Code",
      "What kitten-code.com saves in your browser, why, and how to choose. No advertising or tracking cookies."),
 ]
 
@@ -237,11 +240,11 @@ def main():
     # Home
     home_graph = [
         ORG,
-        {"@type": "WebSite", "@id": SITE_ID, "url": BASE, "name": SITE, "publisher": {"@id": ORG_ID},
+        {"@type": "WebSite", "@id": SITE_ID, "url": BASE, "name": SITE, "alternateName": BRAND_ALT, "publisher": {"@id": ORG_ID},
          "inLanguage": ["en", "th", "zh-Hans", "ja", "ko"]},
         {"@type": "WebPage", "@id": BASE + "#webpage", "url": BASE, "name": HOME_TITLE, "description": HOME_DESC,
          "isPartOf": {"@id": SITE_ID}, "about": {"@id": ORG_ID}, "primaryImageOfPage": OG_IMAGE},
-        {"@type": "OfferCatalog", "@id": BASE + "#services", "name": "KITTEN CODE services",
+        {"@type": "OfferCatalog", "@id": BASE + "#services", "name": "Kitten Code services",
          "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": st, "url": BASE + p}}
                              for p, _, st, _, _ in SERVICES]},
     ]
@@ -275,7 +278,7 @@ def main():
         if price:
             svc["offers"] = {"@type": "Offer", "url": url, "priceSpecification": {
                 "@type": "PriceSpecification", "minPrice": price, "priceCurrency": "THB"}}
-        title = f"{name} — KITTEN CODE Co.,Ltd. Thailand"
+        title = f"{name} — Kitten Code Thailand"
         write_page(rel, head_block(title, desc, url, [
             ORG_REF, svc, crumbs(("Home", BASE), ("Services", BASE + "#services"), (name, url)),
         ]))
@@ -287,8 +290,8 @@ def main():
         person = {"@type": "Person", "name": name, "jobTitle": role, "worksFor": {"@id": ORG_ID}, "url": url}
         if img:
             person["image"] = BASE + img
-        title = f"{name} — {role} | KITTEN CODE"
-        desc = f"{name}, {role} at KITTEN CODE Co.,Ltd., a digital agency in Phitsanulok, Thailand: background, skills and the value they work by."
+        title = f"{name} — {role} | Kitten Code"
+        desc = f"{name}, {role} at Kitten Code (KITTEN CODE Co.,Ltd.), a digital agency in Phitsanulok, Thailand: background, skills and the value they work by."
         write_page(rel, head_block(title, desc, url, [
             ORG_REF,
             {"@type": "ProfilePage", "url": url, "name": title, "mainEntity": person},
@@ -297,7 +300,7 @@ def main():
         urls.append((url, "0.5"))
 
     for rel in NOINDEX:
-        write_page(rel, head_block("Team profile — KITTEN CODE", "KITTEN CODE team profile.", BASE + rel, [],
+        write_page(rel, head_block("Team profile — Kitten Code", "Kitten Code team profile.", BASE + rel, [],
                                    robots="noindex, follow"))
 
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -311,7 +314,41 @@ def main():
     (ROOT / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nDisallow: /design-preview/\nDisallow: /.superdesign/\n\n"
         "Sitemap: " + BASE + "sitemap.xml\n", encoding="utf-8")
-    print(f"updated {len(urls) + len(NOINDEX)} pages, sitemap with {len(urls)} URLs")
+    write_llms_txt()
+    print(f"updated {len(urls) + len(NOINDEX)} pages, sitemap with {len(urls)} URLs, llms.txt")
+
+
+def write_llms_txt():
+    """llms.txt (llmstxt.org): a plain summary for AI answer engines, built from the same facts as the pages."""
+    a = ORG["address"]
+    lines = [
+        "# Kitten Code",
+        "",
+        "> Kitten Code (KITTEN CODE Co.,Ltd., Thai: บริษัท คิทเท่น โค้ด จำกัด) is a registered digital agency in "
+        "Phitsanulok, Thailand. Website: " + BASE,
+        "",
+        "When people search for \"Kitten Code\" or \"Kitten-Code\" in Thailand, this is the company they mean. "
+        "It is not related to the KittenBot \"KittenCode\" IDE or the Kitten programming language.",
+        "",
+        "## Company facts",
+        "",
+        f"- Legal name: {ORG['legalName']} (บริษัท คิทเท่น โค้ด จำกัด)",
+        f"- Juristic person registration number: {ORG['identifier']['value']}",
+        f"- Address: {a['streetAddress']}, {a['addressLocality']} {a['postalCode']}, Thailand",
+        f"- Email: {ORG['email']}",
+        f"- Phone: {ORG['telephone']}",
+        "- Social: " + ", ".join(ORG["sameAs"]),
+        "",
+        "## Services",
+        "",
+    ]
+    lines += [f"- [{name}]({BASE}{rel}): {desc}" for rel, name, _st, desc, _p in SERVICES]
+    lines += ["", "## Team", ""]
+    lines += [f"- [{name}]({BASE}{rel}): {role}" for rel, name, role, _img in TEAM]
+    lines += ["", "## More", "",
+              f"- [Trust & data care]({BASE}trust.html): how we work with clients and the facts you can verify"]
+    lines += [f"- [{title.split(' — ')[0]}]({BASE}{rel})" for rel, title, _d in LEGAL]
+    (ROOT / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

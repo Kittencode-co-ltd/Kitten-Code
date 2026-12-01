@@ -175,36 +175,89 @@
     };
 
     let initIsotope;
+    let filtersEl = isotopeItem.querySelector('.isotope-filters');
+    let reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Slide the marker under the active filter
+    let moveMarker = function() {
+      let active = filtersEl && filtersEl.querySelector('.filter-active');
+      if (!active) return;
+      filtersEl.style.setProperty('--x', active.offsetLeft + 'px');
+      filtersEl.style.setProperty('--w', active.offsetWidth + 'px');
+    };
+    // How many items each filter shows (hidden "Load More" items included)
+    let countFilters = function() {
+      if (!filtersEl) return;
+      filtersEl.querySelectorAll('li').forEach(function(li) {
+        let f = li.getAttribute('data-filter');
+        let n = isotopeItem.querySelectorAll('.isotope-item' + (f === '*' ? '' : f)).length;
+        let c = li.querySelector('.pf-count');
+        if (c) c.textContent = n;
+      });
+      moveMarker();
+    };
+
+    // Cards wipe in as they scroll into view
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      isotopeItem.classList.add('pf-js');
+      let seen = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) { e.target.classList.add('pf-in'); seen.unobserve(e.target); }
+        });
+      }, { threshold: 0.15 });
+      isotopeItem.querySelectorAll('.isotope-item').forEach(function(item) { seen.observe(item); });
+      isotopeItem._pfSeen = seen;
+    }
+
     imagesLoaded(isotopeItem.querySelector('.isotope-container'), function() {
       initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
         itemSelector: '.isotope-item',
         layoutMode: layout,
         filter: withHidden(filter),
-        sortBy: sort
+        sortBy: sort,
+        stagger: reduceMotion ? 0 : 40,
+        transitionDuration: reduceMotion ? 0 : '0.55s',
+        hiddenStyle: { opacity: 0, transform: 'scale(0.9) translateY(14px)' },
+        visibleStyle: { opacity: 1, transform: 'scale(1)' }
+      });
+      countFilters();
+    });
+    countFilters();
+
+    let pick = function(li) {
+      let current = isotopeItem.querySelector('.isotope-filters .filter-active');
+      if (current) current.classList.remove('filter-active');
+      li.classList.add('filter-active');
+      moveMarker();
+      if (initIsotope) initIsotope.arrange({ filter: withHidden(li.getAttribute('data-filter')) });
+      // cards brought in by a filter are already on screen: show them
+      isotopeItem.querySelectorAll('.isotope-item').forEach(function(item) { item.classList.add('pf-in'); });
+      if (typeof aosInit === 'function') {
+        aosInit();
+      }
+    };
+    isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(li) {
+      li.addEventListener('click', function() { pick(li); }, false);
+      li.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(li); }
       });
     });
-
-    isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
-      filters.addEventListener('click', function() {
-        isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
-        this.classList.add('filter-active');
-        initIsotope.arrange({
-          filter: withHidden(this.getAttribute('data-filter'))
-        });
-        if (typeof aosInit === 'function') {
-          aosInit();
-        }
-      }, false);
+    window.addEventListener('resize', moveMarker);
+    document.addEventListener('kc:langchange', function() {
+      requestAnimationFrame(function() { moveMarker(); if (initIsotope) initIsotope.layout(); });
     });
 
     let loadMoreBtn = isotopeItem.parentElement.querySelector('.portfolio-load-more');
     if (loadMoreBtn) {
+      let hiddenCount = isotopeItem.querySelectorAll('.isotope-item.portfolio-hidden').length;
+      let moreN = loadMoreBtn.querySelector('.pf-more-n');
+      if (moreN && hiddenCount) moreN.textContent = '+' + hiddenCount;
       loadMoreBtn.addEventListener('click', function() {
         isotopeItem.querySelectorAll('.isotope-item.portfolio-hidden').forEach(function(item) {
           item.classList.remove('portfolio-hidden');
         });
         let activeFilter = isotopeItem.querySelector('.isotope-filters .filter-active');
-        initIsotope.arrange({
+        if (initIsotope) initIsotope.arrange({
           filter: activeFilter ? activeFilter.getAttribute('data-filter') : '*'
         });
         loadMoreBtn.parentElement.remove();

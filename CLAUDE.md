@@ -32,10 +32,11 @@ There are no npm build scripts, linting, or test suites configured.
 
 ## Deployment
 
-CI/CD runs automatically on push to `main` via `.github/workflows/deploy.yml`. It:
-1. Copies `assets/`, `back-office/`, `team-profile/`, `services/`, `index.html`, `card.html`, `folio.html` and `trust.html` into `public/`
-2. Injects Firebase secrets from GitHub Actions environment
-3. Deploys `public/` to GitHub Pages
+The public site is **kitten-code.com**, served by Vercel straight from the repository root. `.vercelignore` is an allowlist: a new top-level page or folder must be added there.
+
+The old GitHub Pages address (`kittencode-co-ltd.github.io/Kitten-Code/`) only redirects: on push to `main`, `.github/workflows/deploy.yml` runs `scripts/redirect_pages.py`, which publishes one redirect stub per public page (keeping `?query` and `#hash`) plus a `404.html` catch-all, all pointing at the same path on kitten-code.com. Don't publish the real site there again; two copies split search results.
+
+After editing SEO data, run `python3 scripts/legal.py && python3 scripts/seo.py` (heads, JSON-LD, `sitemap.xml`, `robots.txt`, `llms.txt`).
 
 Firebase rules and indexes deploy separately via `firebase deploy`.
 

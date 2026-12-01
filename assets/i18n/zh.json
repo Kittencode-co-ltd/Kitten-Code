@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "KITTEN CODE Co.,Ltd. — 泰国网站、移动应用、AI 与多媒体开发公司",
+    "title": "Kitten Code — 泰国网站、移动应用、AI 与多媒体开发公司",
     "description": "KITTEN CODE 是位于泰国彭世洛的注册数字公司，提供定制网站与移动应用、聊天机器人、ERP/CRM/POS、数据分析、AI 培训和多媒体制作。"
   },
   "nav": {
@@ -674,13 +674,23 @@
     "tab_snake": "贪吃蛇",
     "tab_xo": "井字棋",
     "snake_title": "贪吃蛇",
-    "snake_hint": "吃鱼变长，别撞墙也别撞到自己。滑动屏幕、用方向键或下方按钮控制。",
+    "snake_hint": "吃鱼让身体变长。可以穿墙从另一边出来，只是别咬到自己。滑动屏幕、用方向键或下方按钮。",
     "xo_title": "井字棋",
-    "xo_hint": "你是 ✕，比电脑先连成一线。",
+    "xo_hint": "你是 ✕。抢在电脑之前连成三个。可在上方选择难度。",
     "you_win": "你赢了！",
     "cpu_win": "电脑获胜",
     "draw": "平局",
-    "tally": "胜 / 负 / 平"
+    "tally": "胜 / 负 / 平",
+    "level": "难度",
+    "easy": "简单",
+    "medium": "中等",
+    "hard": "困难",
+    "go": "开始！",
+    "combo": "连击",
+    "new_best": "新纪录！",
+    "xo_next": "下一局由对方先手。",
+    "wins": "胜",
+    "losses": "负"
   },
   "policy": {
     "privacy_title": "隐私政策",

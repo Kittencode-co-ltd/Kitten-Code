@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "KITTEN CODE Co.,Ltd. — Web, Mobile App, AI & Multimedia Agency in Thailand",
-    "description": "KITTEN CODE is a registered digital agency in Phitsanulok, Thailand: custom web and mobile apps, chatbots, ERP/CRM/POS, data analytics, AI training and multimedia production."
+    "title": "Kitten Code (คิทเท่น โค้ด) — Web, Mobile App, AI & Multimedia Agency in Thailand",
+    "description": "Kitten Code (KITTEN CODE Co.,Ltd.) is a registered digital agency in Phitsanulok, Thailand: custom web and mobile apps, chatbots, ERP/CRM/POS, data analytics, AI training and multimedia production."
   },
   "nav": {
     "home": "Home",
@@ -674,13 +674,23 @@
     "tab_snake": "Snake",
     "tab_xo": "XO",
     "snake_title": "Snake",
-    "snake_hint": "Eat the fish to grow. Don’t hit the walls or yourself. Swipe, use the arrows or the pad.",
+    "snake_hint": "Eat the fish to grow. Go through a wall to come out the other side; just don't bite yourself. Swipe, use the arrows or the pad.",
     "xo_title": "XO",
-    "xo_hint": "You are ✕. Get three in a row before the computer does.",
+    "xo_hint": "You are ✕. Get three in a row before the computer does. Pick a level above.",
     "you_win": "You win!",
     "cpu_win": "Computer wins",
     "draw": "Draw",
-    "tally": "Win / Lose / Draw"
+    "tally": "Win / Lose / Draw",
+    "level": "Level",
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard",
+    "go": "Go!",
+    "combo": "Combo",
+    "new_best": "New best!",
+    "xo_next": "The other side opens the next round.",
+    "wins": "Wins",
+    "losses": "Losses"
   },
   "policy": {
     "privacy_title": "Privacy Policy",

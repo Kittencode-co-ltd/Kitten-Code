@@ -9,6 +9,9 @@
   var CHARS = '!<>-_\\/[]{}—=+*^?#________';
   var COLORS = ['#ff4a17', '#ffffff'];
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Search and AI crawlers read the page mid-animation; give them the finished heading ("Kitten Code")
+  // and tagline straight away. People see exactly the same text, just without the effect.
+  var isBot = /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|embedly/i.test(navigator.userAgent || '');
 
   function TextScramble(el) {
     this.el = el;
@@ -77,6 +80,7 @@
 
     function play(delayA, gap) {
       clearTimeout(timer);
+      if (isBot) { elA.textContent = word('hero.title_word1', 'Kitten'); elB.textContent = word('hero.title_word2', 'Code'); return; }
       timer = setTimeout(function () {
         fxA.setText(word('hero.title_word1', 'Kitten'));
         timer = setTimeout(function () { fxB.setText(word('hero.title_word2', 'Code')); }, gap);
@@ -89,7 +93,7 @@
 
     /* Tagline types itself out, letter by letter (grapheme-safe for Thai/CJK) */
     var tagline = document.getElementById('hero-type');
-    if (!tagline || reduceMotion) return;
+    if (!tagline || reduceMotion || isBot) return;
     var typeTimer;
 
     function graphemes(text) {

@@ -26,7 +26,7 @@
   ];
   var CODES = LANGS.map(function (l) { return l.code; });
   var STORAGE_KEY = 'appLang';
-  var CACHE_VERSION = 'v34'; // bump whenever assets/i18n/*.json changes
+  var CACHE_VERSION = 'v38'; // bump whenever assets/i18n/*.json changes
 
   function store(kind, key, value) {
     try { (kind === 'local' ? localStorage : sessionStorage).setItem(key, value); } catch (e) { }
@@ -123,7 +123,7 @@
       var title = titleKey ? t(titleKey) : t('meta.title');
       var prefix = document.body.getAttribute('data-i18n-title-prefix');
       if (typeof title === 'string' && title) {
-        document.title = titleKey ? (prefix ? prefix + ' — ' : '') + title + ' — KITTEN CODE' : title;
+        document.title = titleKey ? (prefix ? prefix + ' — ' : '') + title + ' — Kitten Code' : title;
       }
       var desc = t('meta.description');
       if (!titleKey && metaDesc && typeof desc === 'string' && desc) metaDesc.setAttribute('content', desc);
