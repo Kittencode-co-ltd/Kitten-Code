@@ -45,6 +45,8 @@ input[type="month"]::-webkit-calendar-picker-indicator { cursor: pointer; }
 
 /* ── Page frame (pages shown inside the shell's iframe) ───── */
 body.bo-page { padding: 1.25rem 1.5rem 5.5rem; }
+/* Wide tier: data tables, boards, side-by-side tools */
+body.bo-page.wide, body.bo-tabbed { max-width: calc(var(--kc-page-wide) + 3rem); margin-inline: auto; }
 body.bo-page > .container-fluid { max-width: var(--kc-page-w); margin: 0 auto; padding: 0; }
 .num { text-align: right !important; }
 .ctr { text-align: center !important; }

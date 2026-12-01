@@ -684,3 +684,11 @@ button.header-profile-pill:focus-visible { outline: 2px solid var(--kc-accent); 
 .wl-next { min-height: 2.7rem; padding: 0 1.6rem; }
 @media (max-width: 520px) { .wl-hero h2 { font-size: 1.55rem; } .wl-hero { padding: 2rem 1.3rem 1.3rem; } .wl-body { padding: 1.7rem 1.3rem 1rem; } .wl-values { grid-template-columns: repeat(2, 1fr); } }
 
+
+/* Short screens: tighter rows so all five groups fit without much scrolling */
+@media (min-width: 1024px) and (max-height: 860px) {
+  .menu-item { min-height: 34px; padding: 5px 12px; }
+  .menu-title { padding: 9px 12px 3px; }
+  .menu-title-gap { margin-top: 0.2rem; }
+  .sidebar-brand { padding-bottom: 10px; }
+}

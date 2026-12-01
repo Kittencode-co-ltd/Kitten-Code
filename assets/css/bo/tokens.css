@@ -73,10 +73,9 @@
   --dock-gap: max(var(--safe-bottom), 14px);
   --bottom-nav-h: calc(64px + var(--dock-gap) + 12px);
   --sidebar-w: 248px;
-  /* Page widths: 64rem for forms and lists, 88rem for editors and side-by-side tools, 96rem for boards */
+  /* Page widths: 64rem for forms and lists, 88rem for tables, boards and side-by-side tools */
   --kc-page-w: 64rem;
   --kc-page-wide: 88rem;
-  --kc-page-max: 96rem;
 
   /* Aliases for older class names still written by page scripts.
      Remove once those scripts use --kc-* directly. */

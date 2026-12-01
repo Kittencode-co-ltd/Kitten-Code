@@ -1,7 +1,7 @@
 /* ============================================================
    Calendar and tasks (ปฏิทินและงาน)
    ============================================================ */
-.cal-container { max-width: 1280px; margin: 0 auto; }
+.cal-container { margin: 0 auto; }
 
 /* Event colours: one set of variables per type, light/dark via tokens */
 .evt-work     { --c: var(--kc-accent); --c-soft: var(--kc-accent-soft); }
@@ -36,9 +36,8 @@
 
 
         .cal-container {
-            max-width: 1280px;
             margin: 0 auto;
-            padding: 24px;
+            padding: 0;
         }
 
         /* ── Top Bar ── */
@@ -290,7 +289,7 @@
         }
 
         @media (max-width: 639px) {
-            .cal-container { padding: 14px; }
+            .cal-container { padding: 0; }
         }
     
 /* Phones: month grid must shrink to the screen */

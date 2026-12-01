@@ -1,5 +1,5 @@
 /* Business card editor: form on the left, live card + share tools on the right. */
-.nc-wrap { max-width: var(--kc-page-wide); margin: 0 auto; min-width: 0; }
+.tm.nc-wrap { max-width: var(--kc-page-wide); min-width: 0; }
 .nc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 1.2rem; align-items: start; }
 .nc-side { position: sticky; top: 0.6rem; order: 2; display: grid; gap: 1rem; padding-top: 0.3rem; }
 .nc-form { order: 1; display: grid; gap: 1rem; min-width: 0; }
