@@ -541,7 +541,8 @@
       "completion": "(certificate of completion)"
     },
     "verify": "Verify",
-    "trust_cta": "How we look after your work and data"
+    "trust_cta": "How we look after your work and data",
+    "view_doc": "View document"
   },
   "rec": {
     "depa": {
@@ -653,15 +654,6 @@
     "note": "Need an NDA or a specific security requirement for your project? Tell us at the scoping call and we will agree it in writing.",
     "back": "See awards & credentials"
   },
-  "search": {
-    "open": "Search",
-    "title": "Search this site",
-    "placeholder": "Search services, pages, contact…",
-    "empty": "Nothing found. Try another word, or email us.",
-    "suggest": "Popular",
-    "close": "Close",
-    "hint": "Press / to search"
-  },
   "music": {
     "title": "Kitten Code Theme Song",
     "play": "Play music",
@@ -677,7 +669,18 @@
     "best": "Best",
     "over": "Game over",
     "close": "Close",
-    "lives": "Lives"
+    "lives": "Lives",
+    "tab_bug": "Bug Hunt",
+    "tab_snake": "Snake",
+    "tab_xo": "XO",
+    "snake_title": "Snake",
+    "snake_hint": "Eat the fish to grow. Don’t hit the walls or yourself. Swipe, use the arrows or the pad.",
+    "xo_title": "XO",
+    "xo_hint": "You are ✕. Get three in a row before the computer does.",
+    "you_win": "You win!",
+    "cpu_win": "Computer wins",
+    "draw": "Draw",
+    "tally": "Win / Lose / Draw"
   },
   "policy": {
     "privacy_title": "Privacy Policy",
@@ -700,5 +703,170 @@
     "media_desc": "Play our YouTube video on the page. YouTube may set cookies.",
     "always_on": "Always on",
     "policy": "Cookie Policy"
+  },
+  "chat": {
+    "open": "Chat with us",
+    "title": "Kitten",
+    "note": "Answers from this website",
+    "placeholder": "Ask about services, prices, contact…",
+    "send": "Send",
+    "close": "Close",
+    "greet": "Hi, I'm Kitten! I can help with our services, starting prices, how we work, payment and how to reach the team. What would you like to know?",
+    "chip_services": "Our services",
+    "chip_price": "Prices",
+    "chip_repair": "Repair & PC build",
+    "chip_contact": "Contact",
+    "chip_process": "How we work",
+    "chip_where": "Where are you?",
+    "services": "Here is everything we do. Tap one to see the details:",
+    "price": "Starting prices (the final price is in your quotation after a free scoping call):",
+    "contact": "The quickest way is email; you can also call us:",
+    "where": "We are in Phitsanulok, Thailand: 347/11 Moo 3, Tha Pho, Phitsanulok 65000. We work with clients online too.",
+    "process": "This is how a project runs:",
+    "payment": "You can pay by bank transfer (Kasikornbank, Krungthai Bank), Alipay or PayPal. Amounts and due dates follow your quotation or invoice.",
+    "repair": "We build custom PCs and repair computers and phones. We check the problem and agree the price with you before any work starts.",
+    "hours": "We don’t publish fixed opening hours. Email or call us and the team will get back to you.",
+    "about": "KITTEN CODE Co.,Ltd. is a registered company (no. 0655569001411) in Phitsanulok. We have been building digital work since 2019: web and mobile apps, AI, data, media and consulting.",
+    "fufu": "FUFU Pet Care is our own pet-care app: AI skin screening from a photo, an AI vet chat, health records and clinic referrals.",
+    "portfolio": "Our work and certificates are in the Portfolio section.",
+    "legal": "Our policies:",
+    "thanks": "You’re welcome! Anything else?",
+    "fallback": "I’m not sure about that one. These pages may help, or ask the team directly:",
+    "fallback_none": "I’m not sure about that one. The team can answer it directly:",
+    "service_more": "Starting price: {price}",
+    "open_page": "Open",
+    "email_btn": "Email the team",
+    "call_btn": "Call",
+    "map_btn": "Open map",
+    "payment_btn": "See payment details",
+    "portfolio_btn": "See portfolio"
+  },
+  "ask": {
+    "open": "Ask or search",
+    "hello": "How can I help?",
+    "new_chat": "New chat",
+    "privacy": "Answers come from this website only. What you type stays in your browser.",
+    "hint": "Enter to send · Shift + Enter for a new line",
+    "thinking": "Looking through the site…",
+    "sources": "On this site",
+    "pages": "Go to a page",
+    "copy": "Copy",
+    "copied": "Copied",
+    "scanning": "Searching {n}/{total} pages",
+    "stop": "Stop and show the answer",
+    "down": "Latest message",
+    "card_services": "All 14 things we do",
+    "card_price": "Starting price of each service",
+    "card_process": "How a project runs, step by step",
+    "card_contact": "Email, phone and address"
+  },
+  "kitten": {
+    "hello_morning": "Good morning!",
+    "hello_afternoon": "Good afternoon!",
+    "hello_evening": "Good evening!",
+    "hello_night": "Up late? Thanks for stopping by!",
+    "greet": [
+      "I'm Kitten. Ask me about our services, prices, how we work or how to reach the team.",
+      "Kitten here! What can I help you find today? Services, prices, the team… just ask.",
+      "Nice to see you! I know this website inside out, so ask me anything about Kitten Code. 🐾"
+    ],
+    "greet_named": [
+      "Hi {name}! What would you like to know?",
+      "{name}, nice to see you! What shall we look at next? 🐾"
+    ],
+    "thanks": [
+      "Happy to help! 🐾",
+      "Any time! If you need more, I'm right here."
+    ],
+    "thanks_named": [
+      "You're welcome, {name}! 🐾",
+      "Any time, {name}! Anything else?"
+    ],
+    "bye": [
+      "Bye for now! Come back any time. 🐾",
+      "See you! If you have a project in mind, the team is one email away.",
+      "Take care! I'll be right here when you need me."
+    ],
+    "howareyou": [
+      "I'm great, thanks for asking! What's on your mind?",
+      "Feeling purr-fect! 😸 How can I help you today?",
+      "All good here, just keeping the website tidy. What would you like to know?"
+    ],
+    "whoami": [
+      "I'm Kitten (น้องคิทเท่น), the Kitten Code mascot. I answer questions using what's on this website.",
+      "My name's Kitten! I look after this website and help visitors find what they need. 🐾"
+    ],
+    "isbot": [
+      "I'm a simple helper built into this website, not a big AI. I answer from the site's own content, and the real team takes over by email.",
+      "Honest answer: I'm an automated helper. For anything I can't answer, a real person from the team will reply to your email."
+    ],
+    "compliment": [
+      "Aww, thank you! 😸 You just made my day.",
+      "Thank you! I'll tell the team you said so. 🐾",
+      "Hehe, thanks! Anything else I can do for you?"
+    ],
+    "cat": [
+      "Meow! 🐾 Cats are the best. If you have a pet too, you might like FUFU Pet Care, our own pet care app.",
+      "You found my favourite topic! 😸 Our team even built an app for pets: FUFU Pet Care."
+    ],
+    "joke": [
+      "Why does a cat sit on the computer? To keep an eye on the mouse! 😸",
+      "How do programmers stay warm? They open more Windows. 🐾",
+      "My code never has bugs. It just has… surprise features. 😸"
+    ],
+    "ack": [
+      "Great! 🐾 Anything else?",
+      "Okay! I'm here if you need anything.",
+      "Got it! Ask me anything else."
+    ],
+    "help": [
+      "I can tell you about our 14 services, starting prices, how a project runs, payment, where we are and how to reach the team. Pick one below or just type your question.",
+      "Ask me about services, prices, how we work, payment or contact details. You can type in your own words. 🐾"
+    ],
+    "name_ack": [
+      "Nice to meet you, {name}! 🐾 What can I help you with?",
+      "Hi {name}! Great name. What would you like to know?"
+    ],
+    "nudge": [
+      "Anything else you'd like to know? 🐾",
+      "Happy to answer more questions!",
+      "If you'd like a quote, the team replies by email."
+    ],
+    "price_for": [
+      "Here's the price for what we were just talking about:",
+      "About the price of that one:"
+    ],
+    "services": [
+      "We do quite a lot! Tap any service to see the details:",
+      "Here's everything we offer. Which one fits your project?"
+    ],
+    "price": [
+      "Here are the starting prices. The final price comes in a quotation after a free chat about your project:",
+      "Good question! Starting prices are below; we'll confirm the real price once we know your project:"
+    ],
+    "repair": [
+      "Yes, we fix things too! We check the problem first and confirm the price with you before we start."
+    ],
+    "contact": [
+      "Email is the quickest way to reach the team. You can also call:",
+      "Let's get you in touch! Email or phone, whichever you like:"
+    ],
+    "where": [
+      "Our office is in Phitsanulok, Thailand: 347/11 Moo 3, Tha Pho, Phitsanulok 65000. Most of our work also happens online, so distance is no problem."
+    ],
+    "process": [
+      "Working with us is simple. Here are the steps:"
+    ],
+    "hours": [
+      "There are no fixed opening hours yet, but the team replies quickly. Email or call any time!"
+    ],
+    "fallback": [
+      "Hmm, I'm not 100% sure, but these pages look closest:",
+      "I couldn't find an exact answer, but these might help:"
+    ],
+    "fallback_none": [
+      "Oops, that one's beyond what I know! 😺 The team can answer it by email.",
+      "I don't have an answer for that yet. Try other words, or email the team and a real person will reply."
+    ]
   }
 }

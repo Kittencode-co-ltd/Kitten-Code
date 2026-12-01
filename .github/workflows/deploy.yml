@@ -67,8 +67,9 @@ jobs:
           cp -r services public/
           cp index.html public/
           cp card.html public/
+          cp folio.html public/
           cp trust.html privacy.html terms.html cookies.html public/
-          cp sitemap.xml robots.txt public/
+          cp sitemap.xml robots.txt favicon.ico public/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

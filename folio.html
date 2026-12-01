@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>พอร์ตโฟลิโอ — KITTEN CODE Co.,Ltd</title>
+    <link rel="icon" href="assets/img/favicon.png">
+    <link rel="stylesheet" href="assets/css/folio.css">
+</head>
+
+<body class="fo-page">
+    <div class="fo-bar" id="bar" hidden>
+        <button type="button" class="ghost" id="b-copy"></button>
+        <button type="button" class="ghost" id="b-share"></button>
+        <button type="button" id="b-print"></button>
+    </div>
+    <div id="root"></div>
+    <div id="state" class="fo-state">กำลังโหลดพอร์ตโฟลิโอ…</div>
+    <p class="fo-foot" id="foot" hidden>KITTEN CODE Co.,Ltd</p>
+    <script type="module">
+        import { db, doc, getDoc } from './assets/js/bo/core/firebase-config.js';
+        import { SLUG_RE } from './assets/js/card/card-lib.js';
+        import { folioHtml, labels } from './assets/js/card/folio-lib.js';
+        const $ = (id) => document.getElementById(id);
+        const slug = (new URLSearchParams(location.search).get('u') || '').trim().toLowerCase();
+        const fail = (m) => { $('state').textContent = m; };
+        (async () => {
+            if (!SLUG_RE.test(slug)) return fail('ไม่พบพอร์ตโฟลิโอนี้ · Portfolio not found');
+            let d = null; try { const s = await getDoc(doc(db, 'portfolios', slug)); d = s.exists() ? s.data() : null; } catch (e) { d = null; }
+            if (!d || !d.published) return fail('ไม่พบพอร์ตโฟลิโอนี้ หรือเจ้าของยังไม่เผยแพร่ · Not found or not public');
+            $('state').hidden = true; $('foot').hidden = false; $('bar').hidden = false;
+            const L = labels(d.lang); document.documentElement.lang = d.lang === 'en' ? 'en' : 'th'; document.title = `${d.name || 'Portfolio'} — Portfolio`;
+            $('root').innerHTML = folioHtml(d); $('root').firstElementChild.classList.add('fo-auto');
+            $('b-copy').textContent = L.copy; $('b-share').textContent = L.share; $('b-print').textContent = L.print;
+            const url = location.origin + location.pathname + '?u=' + slug;
+            $('b-print').onclick = () => window.print();
+            $('b-copy').onclick = async () => { try { await navigator.clipboard.writeText(url); $('b-copy').textContent = L.copied; setTimeout(() => { $('b-copy').textContent = L.copy; }, 1800); } catch (e) { prompt('Link', url); } };
+            $('b-share').onclick = async () => { try { if (navigator.share) { await navigator.share({ title: d.name, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; } $('b-copy').click(); };
+        })();
+    </script>
+</body>
+
+</html>

@@ -30,7 +30,7 @@ const mailHref = (v) => /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(String(v || '
 const short = (u) => u.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
 export const validPhoto = (v) => typeof v === 'string' && v.length < 70000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v);
 /** Centre-crops an image file to w×h and returns a small JPEG data URL (stored on the card / CV itself, no file storage needed). */
-export function resizeToJpeg(file, w = 360, h = 360, quality = 0.82) {
+export function resizeToJpeg(file, w = 360, h = 360, quality = 0.82, maxLen = 60000) {
     return new Promise((resolve, reject) => {
         const img = new Image(), url = URL.createObjectURL(file);
         img.onload = () => {
@@ -39,8 +39,8 @@ export function resizeToJpeg(file, w = 360, h = 360, quality = 0.82) {
             const r = Math.max(w / img.width, h / img.height), dw = img.width * r, dh = img.height * r;
             g.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh); URL.revokeObjectURL(url);
             let q = quality, out = c.toDataURL('image/jpeg', q);
-            while (out.length > 60000 && q > 0.4) { q -= 0.1; out = c.toDataURL('image/jpeg', q); }
-            out.length > 60000 ? reject(new Error('รูปใหญ่เกินไป')) : resolve(out);
+            while (out.length > maxLen && q > 0.3) { q -= 0.08; out = c.toDataURL('image/jpeg', q); }
+            out.length > maxLen ? reject(new Error('รูปใหญ่เกินไป')) : resolve(out);
         };
         img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('อ่านรูปไม่ได้')); };
         img.src = url;

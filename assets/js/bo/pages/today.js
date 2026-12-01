@@ -59,25 +59,34 @@ async function loadAnnouncement() {
 async function loadTasks(uid) {
     const box = document.getElementById('my-tasks');
     try {
-        const snap = await getDocs(collection(db, 'calendar_events'));
         const today = iso(new Date());
         const soon = iso(new Date(Date.now() + 7 * 86400000));
-        const mine = snap.docs.map(d => ({ ...d.data(), id: d.id })).filter(e => {
+        const snap = await getDocs(collection(db, 'calendar_events'));
+        const cal = snap.docs.map(d => ({ ...d.data(), id: d.id })).filter(e => {
             const a = e.assignees || [];
             const isMine = a.includes(uid) || (a.length === 0 && e.createdBy === uid);
             return isMine && e.status !== 'done' && (e.startDate || '') <= soon;
-        }).sort((a, b) => (a.startDate || '').localeCompare(b.startDate || ''));
+        }).map(e => ({ kind: 'cal', id: e.id, title: e.title, date: e.startDate || '', end: e.endDate || e.startDate || '', status: e.status, project: e.project || '' }));
+        // Tasks from the tasks & projects system (skipped quietly if its rules are not deployed yet)
+        let pm = [];
+        try {
+            const [ts, ps] = await Promise.all([getDocs(collection(db, 'pm_tasks')), getDocs(collection(db, 'pm_projects')).catch(() => ({ docs: [] }))]);
+            const names = Object.fromEntries(ps.docs.map(d => [d.id, d.data().name]));
+            pm = ts.docs.map(d => ({ ...d.data(), id: d.id })).filter(t => (t.assignees || []).includes(uid) && t.status !== 'done' && (!t.due || t.due <= soon))
+                .map(t => ({ kind: 'pm', id: t.id, title: t.title, date: t.due || '', end: t.due || '', status: t.status, project: names[t.projectId] || '' }));
+        } catch (e) { /* tasks system not available */ }
+        const mine = cal.concat(pm).sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
         const stT = document.getElementById('st-tasks'); if (stT) stT.textContent = mine.length;
         if (!mine.length) { box.innerHTML = '<div class="today-empty">ไม่มีงานค้าง เยี่ยมมาก 🎉</div>'; return; }
         box.innerHTML = mine.slice(0, 8).map(e => {
-            const end = e.endDate || e.startDate;
-            const late = end < today;
-            const when = late ? 'เลยกำหนด ' + end : e.startDate === today ? 'วันนี้' : e.startDate;
-            const label = e.status === 'doing' ? 'ทำเสร็จ' : 'เริ่มทำ';
+            const late = e.end && e.end < today;
+            const when = late ? 'เลยกำหนด ' + e.end : e.date === today ? 'วันนี้' : e.date || 'ไม่มีกำหนด';
+            const label = e.status === 'todo' ? 'เริ่มทำ' : 'ทำเสร็จ';
+            const next = e.status === 'todo' ? 'doing' : 'done';
             return `<div class="task-row">
                 <div class="task-main"><span class="task-title">${esc(e.title)}</span>
                 <span class="task-meta${late ? ' late' : ''}">${esc(when)}${e.project ? ' · ' + esc(e.project) : ''}</span></div>
-                <button type="button" class="btn task-go" data-adv="${esc(e.id)}" data-next="${e.status === 'doing' ? 'done' : 'doing'}">${label}</button>
+                <button type="button" class="btn task-go" data-adv="${esc(e.id)}" data-kind="${e.kind}" data-next="${next}">${label}</button>
             </div>`;
         }).join('');
         box.onclick = async (ev) => {
@@ -85,7 +94,8 @@ async function loadTasks(uid) {
             if (!b) return;
             b.disabled = true;
             try {
-                await setDoc(doc(db, 'calendar_events', b.dataset.adv), { status: b.dataset.next, updatedAt: serverTimestamp(), updatedBy: uid }, { merge: true });
+                if (b.dataset.kind === 'pm') await updateDoc(doc(db, 'pm_tasks', b.dataset.adv), { status: b.dataset.next, completedAt: b.dataset.next === 'done' ? iso(new Date()) : '', updatedAt: serverTimestamp() });
+                else await setDoc(doc(db, 'calendar_events', b.dataset.adv), { status: b.dataset.next, updatedAt: serverTimestamp(), updatedBy: uid }, { merge: true });
                 loadTasks(uid);
             } catch (e) { b.disabled = false; alert('บันทึกไม่สำเร็จ: ' + e.message); }
         };

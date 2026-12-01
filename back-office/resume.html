@@ -42,9 +42,10 @@
         <div class="form-panel">
             <div class="form-header">
                 <h2><i class="fas fa-id-card"></i> CV / Resume</h2>
-                <button type="button" class="btn-clear-draft" onclick="clearResume()"><i class="fas fa-rotate-left"></i> ล้างข้อมูล</button>
+                <div class="flex-between" style="gap:0.4rem;margin:0;"><button type="button" class="btn-clear-draft" onclick="useSample()"><i class="fas fa-flask"></i> ข้อมูลตัวอย่าง</button><button type="button" class="btn-clear-draft" onclick="clearResume()"><i class="fas fa-rotate-left"></i> ล้างข้อมูล</button></div>
             </div>
             <p class="rs-count" id="rs-status">กำลังโหลด…</p>
+            <div class="rs-meter" id="rs-meter"></div>
 
             <form id="resume-form" autocomplete="off" onsubmit="return false">
                 <div class="form-section">
@@ -54,6 +55,7 @@
                         <div class="form-group"><label>ภาษาของหัวข้อ</label>
                             <div class="rs-seg" id="rs-lang"><button type="button" data-v="th">ไทย</button><button type="button" data-v="en">English</button></div></div>
                         <div class="form-group"><label>สีเน้น</label><div class="rs-acs" id="rs-acs"></div></div>
+                        <div class="form-group full-width"><label>ความหนาแน่นของหน้า</label><div class="rs-seg" id="rs-density"><button type="button" data-v="compact">กะทัดรัด</button><button type="button" data-v="normal">ปกติ</button><button type="button" data-v="relaxed">โปร่ง</button></div></div>
                         <div class="form-group full-width"><label class="rs-check"><input type="checkbox" id="in-showPhoto"> แสดงรูปถ่าย</label>
                             <label class="rs-check" style="margin-top:0.4rem;"><input type="checkbox" id="in-showPersonal"> แสดงข้อมูลส่วนตัว (วันเกิด, สัญชาติ)</label></div>
                     </div>

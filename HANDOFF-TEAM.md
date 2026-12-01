@@ -15,12 +15,14 @@ firebase deploy --only firestore:rules --project kitten-code
 | คอลเลกชัน | ใช้ทำอะไร | สิทธิ์ |
 |---|---|---|
 | `deliveries` | ใบส่งของ | พนักงานอ่าน/สร้าง/แก้ได้, ลบเฉพาะแอดมิน (เหมือนใบเสร็จ) |
+| `pm_projects`, `pm_tasks` | งานและโปรเจกต์ (แบบ Asana) | พนักงานอ่าน/สร้าง/แก้ได้ร่วมกัน, ลบได้เฉพาะเจ้าของหรือแอดมิน (ระบบนี้ต้อง deploy กฎก่อนถึงจะใช้ได้) |
+| `portfolios` | พอร์ตโฟลิโอส่วนตัว (หน้าสาธารณะ `folio.html?u=`) | เหมือนนามบัตร: เจ้าของแก้, ใครมีลิงก์เปิดอ่านได้เมื่อเผยแพร่, ลิสต์ได้เฉพาะแอดมิน |
 | `resumes` | CV / Resume ส่วนตัว | เจ้าของแก้ของตัวเอง, แอดมินอ่านได้, คนอื่นอ่านไม่ได้ |
 | `cards` | นามบัตรอิเล็กทรอนิกส์ | เจ้าของแก้ของตัวเอง, ใครมีลิงก์เปิดอ่านได้ถ้าเผยแพร่, ลิสต์ได้เฉพาะแอดมิน |
 | `ims_*` (10 ทะเบียน) + `ims_acks` | ระบบคุณภาพ ISO | พนักงานอ่าน, แอดมินแก้, รับทราบนโยบายได้เฉพาะของตัวเอง |
 
 ทดสอบกฎ (ต้องมี Java 11+): `npx firebase emulators:exec --only firestore --project demo-kitten "node scripts/firestore-rules.test.mjs"`
-คาดว่า **98 passed, 0 failed**
+คาดว่า **124 passed, 0 failed**
 (ออกจากระบบแล้วฉบับร่างของ CV/นามบัตร/เอกสารจะถูกล้างจากเบราว์เซอร์อัตโนมัติ)
 
 ## 2) สิ่งที่เปลี่ยนในเว็บ (ขึ้นอัตโนมัติเมื่อ push)
@@ -31,7 +33,12 @@ firebase deploy --only firestore:rules --project kitten-code
 - **นามบัตรอิเล็กทรอนิกส์**: `card.html` (หน้าสาธารณะที่รากเว็บ), `back-office/namecard.html`, `assets/js/card/card-lib.js`, `assets/css/card.css`
   — `.github/workflows/deploy.yml` ถูกแก้ให้คัดลอก `card.html` ขึ้นเว็บด้วย
 - **ต่อยอดใบส่งของ**: ปุ่ม "ออกใบส่งของ" ในหน้าใบแจ้งหนี้และในทะเบียนเอกสาร (พาลูกค้า รายการ และนามผู้ออกไปให้)
-- **CV / Resume**: `back-office/resume.html`, `assets/js/bo/pages/resume.js`, `assets/js/bo/documents/resume-template.js`, `assets/css/bo/pages/resume.css` (3 แบบ: ทางการ / วิชาการ / สวยงาม, พิมพ์เป็น PDF)
+- **ต่อยอดรอบนี้**: งานและโปรเจกต์ (มุมมองปฏิทิน, ลากจัดลำดับ, กรองตามคน, วันที่ด่วน, ทำสำเนา, เก็บโปรเจกต์ถาวร, แสดงในหน้า "วันนี้"), CV (ตัววัดความครบถ้วน, พับหัวข้อ, ความหนาแน่นของหน้า, บันทึกอัตโนมัติ), พอร์ตโฟลิโอ (ดึงจาก CV, QR, จัดผลงานแบบตาราง/แถว, ตัววัดความครบถ้วน)
+- **งานและโปรเจกต์**: `back-office/tasks.html`, `assets/js/bo/pages/tasks.js` (บอร์ด/รายการ/งานของฉัน, เช็กลิสต์, คอมเมนต์)
+- **พอร์ตโฟลิโอ**: `back-office/portfolio.html`, `folio.html` (รากเว็บ, ถูกเพิ่มใน `deploy.yml`), `assets/js/card/folio-lib.js`, `assets/css/folio.css`
+- **เครื่องมือไฟล์**: `back-office/filetools.html` (บีบอัด PDF/รูป, รวม/แยก PDF ทำในเบราว์เซอร์ ไม่อัปโหลด; โหลด pdf-lib และ pdf.js จาก cdnjs)
+- **CV / Resume**: เพิ่มแบบ "คอร์ปอเรต" และ "ผู้บริหาร" และปุ่ม "ข้อมูลตัวอย่าง"
+- **CV / Resume** (เดิม): `back-office/resume.html`, `assets/js/bo/pages/resume.js`, `assets/js/bo/documents/resume-template.js`, `assets/css/bo/pages/resume.css` (3 แบบ: ทางการ / วิชาการ / สวยงาม, พิมพ์เป็น PDF)
 - **นามบัตร (อัปเดต)**: รูปโปรไฟล์ (เก็บเป็นรูปเล็กในเอกสารเอง ไม่ใช้ Storage), เบอร์สำรอง, LinkedIn/TikTok/YouTube/Portfolio, ปิด/เปิดโลโก้
 - **ระบบคุณภาพ ISO**: `back-office/ims.html`, `assets/js/bo/pages/ims.js`, `ims-seed.js` (หน้า "ภาพรวม" + ทะเบียน 10 รายการ)
 - ปรับหน้าล็อกอิน (แอนิเมชัน) และเมนูใน `back-office/back-office.html`

@@ -1,0 +1,30 @@
+/* File tools: quiet drop zone and a plain list, same language as the rest of the back office. */
+.ft { max-width: 52rem; }
+.ft-tabs { display: inline-flex; flex-wrap: wrap; gap: 0.2rem; padding: 0.25rem; border-radius: var(--kc-pill); background: var(--kc-bg); box-shadow: var(--kc-groove); max-width: 100%; }
+.ft-tabs .tab { gap: 0.4rem; }
+.ft-card { display: grid; gap: 1rem; }
+.ft-drop { display: grid; justify-items: center; gap: 0.3rem; padding: 1.8rem 1rem; text-align: center; border: 1.5px dashed var(--kc-line-strong); border-radius: var(--kc-radius); background: var(--kc-bg); color: var(--kc-muted); cursor: pointer; transition: border-color var(--dur-fast), background-color var(--dur-fast), transform var(--dur-base) var(--ease-spring); }
+.ft-drop i { font-size: 1.8rem; color: var(--kc-text); }
+.ft-drop b { color: var(--kc-text); font-size: 0.95rem; } .ft-drop small { font-size: 0.78rem; }
+.ft-drop:hover, .ft-drop:focus-visible, .ft-drop.over { border-color: var(--kc-text); background: var(--kc-surface-2); outline: 0; }
+.ft-drop.over { transform: scale(1.01); }
+.ft-opts { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; align-items: flex-end; }
+.ft-opts .form-group { min-width: 11rem; }
+.ft-seg { display: inline-flex; gap: 0.2rem; padding: 0.2rem; border-radius: var(--kc-pill); background: var(--kc-bg); box-shadow: var(--kc-groove); }
+.ft-seg button { min-height: 2rem; padding: 0 0.9rem; border: 0; border-radius: var(--kc-pill); background: transparent; color: var(--kc-muted); cursor: pointer; font-size: 0.84rem; }
+.ft-seg button.on { background: var(--kc-surface); color: var(--kc-text); box-shadow: var(--kc-float); }
+.ft-hint { color: var(--kc-muted); font-size: 0.76rem; margin: 0.3rem 0 0; max-width: 28rem; }
+.ft-list { display: grid; }
+.ft-row { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0; border-top: 1px solid var(--kc-line); animation: ft-in 0.35s var(--ease-out) backwards; }
+.ft-row:first-child { border-top: 0; }
+.ft-row .grow { flex: 1; min-width: 0; } .ft-row b { overflow-wrap: anywhere; font-size: 0.9rem; }
+.ft-row small { display: block; color: var(--kc-muted); font-size: 0.76rem; }
+.ft-row .ok { color: var(--kc-green); font-weight: 600; } .ft-row .bad { color: var(--kc-red); }
+.ft-bar { height: 4px; border-radius: 9px; background: var(--kc-bg); overflow: hidden; margin-top: 0.35rem; max-width: 16rem; }
+.ft-bar i { display: block; height: 100%; width: 0; background: var(--kc-text); transition: width 0.2s; }
+.ft-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+.ft-note { color: var(--kc-muted); font-size: 0.78rem; margin: 0; }
+.ft-mv { display: flex; gap: 0.2rem; } .ft-mv button { width: 1.8rem; height: 1.8rem; border: 0; border-radius: 6px; background: var(--kc-bg); color: var(--kc-muted); cursor: pointer; } .ft-mv button:disabled { opacity: 0.35; cursor: default; }
+@keyframes ft-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .ft-row, .ft-drop { animation: none; transition: none; } }
+.ft-chk { display: flex; align-items: center; gap: 0.5rem; font-size: 0.86rem; cursor: pointer; } .ft-chk input { width: 1rem; height: 1rem; }

@@ -15,6 +15,7 @@
 !/team-profile
 !/sitemap.xml
 !/robots.txt
+!/favicon.ico
 # package files are kept so Vercel's project detection does not change; it already doesn't serve them
 !/package.json
 !/package-lock.json

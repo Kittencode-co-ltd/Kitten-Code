@@ -123,6 +123,35 @@ await t('staff cannot delete a delivery note', () => assertFails(deleteDoc(doc(s
 await t('admin deletes a delivery note', () => assertSucceeds(deleteDoc(doc(admin, 'deliveries/DN-2569-001'))));
 await t('anon cannot read delivery notes', () => assertFails(getDoc(doc(anon, 'deliveries/DN-2569-001'))));
 
+console.log('Tasks & projects');
+const task = { projectId: 'p1', title: 'งานทดสอบ', status: 'todo', priority: 'med', assignees: ['staff'], checklist: [], comments: [], createdBy: 'staff', createdAt: serverTimestamp() };
+await t('staff creates a project as owner', () => assertSucceeds(setDoc(doc(staff, 'pm_projects/p1'), { name: 'P', color: '#fff', ownerUid: 'staff', createdAt: serverTimestamp() })));
+await t('staff cannot create a project for someone else', () => assertFails(setDoc(doc(staff, 'pm_projects/p2'), { name: 'P', ownerUid: 'staff2' })));
+await t('staff2 cannot edit or delete a project they do not own', async () => { await assertFails(updateDoc(doc(staff2, 'pm_projects/p1'), { name: 'x' })); await assertFails(deleteDoc(doc(staff2, 'pm_projects/p1'))); });
+await t('staff creates a task as themselves', () => assertSucceeds(setDoc(doc(staff, 'pm_tasks/t1'), task)));
+await t('staff cannot create a task as someone else', () => assertFails(setDoc(doc(staff, 'pm_tasks/t2'), { ...task, createdBy: 'staff2' })));
+await t('any staff can update a task (collaboration)', () => assertSucceeds(updateDoc(doc(staff2, 'pm_tasks/t1'), { status: 'doing', comments: [{ uid: 'staff2', text: 'hi' }] })));
+await t('nobody can change who created a task', () => assertFails(updateDoc(doc(staff2, 'pm_tasks/t1'), { createdBy: 'staff2' })));
+await t('task with bad status is refused', () => assertFails(updateDoc(doc(staff, 'pm_tasks/t1'), { status: 'weird' })));
+await t('task with too many checklist items is refused', () => assertFails(updateDoc(doc(staff, 'pm_tasks/t1'), { checklist: Array.from({ length: 51 }, () => ({ t: 'x', done: false })) })));
+await t('only creator or admin deletes a task', async () => { await assertFails(deleteDoc(doc(staff2, 'pm_tasks/t1'))); await assertSucceeds(deleteDoc(doc(staff, 'pm_tasks/t1'))); });
+await t('anon cannot read tasks', () => assertFails(getDocs(collection(anon, 'pm_tasks'))));
+await t('staff reads tasks', () => assertSucceeds(getDocs(collection(staff, 'pm_tasks'))));
+
+console.log('Portfolio');
+const folio = { uid: 'staff', published: true, name: 'ทดสอบ', headline: 'dev', items: [{ title: 'x' }], updatedAt: serverTimestamp() };
+await t('staff creates own portfolio', () => assertSucceeds(setDoc(doc(staff, 'portfolios/somchai'), folio)));
+await t('anyone opens a published portfolio', () => assertSucceeds(getDoc(doc(anon, 'portfolios/somchai'))));
+await t('nobody can list portfolios (staff)', () => assertFails(getDocs(collection(staff, 'portfolios'))));
+await t('admin lists portfolios', () => assertSucceeds(getDocs(collection(admin, 'portfolios'))));
+await t('unpublished portfolio is private to owner', async () => { await assertSucceeds(updateDoc(doc(staff, 'portfolios/somchai'), { published: false })); await assertFails(getDoc(doc(anon, 'portfolios/somchai'))); await assertSucceeds(getDoc(doc(staff, 'portfolios/somchai'))); });
+await t('staff cannot take over a portfolio', () => assertFails(updateDoc(doc(staff2, 'portfolios/somchai'), { name: 'x' })));
+await t('portfolio with too many items is refused', () => assertFails(setDoc(doc(staff, 'portfolios/big-one'), { ...folio, items: Array.from({ length: 13 }, () => ({ title: 'x' })) })));
+await t('portfolio with unknown field is refused', () => assertFails(setDoc(doc(staff, 'portfolios/extra-one'), { ...folio, role: 'admin' })));
+await t('portfolio accepts a list layout', () => assertSucceeds(setDoc(doc(staff, 'portfolios/layout-one'), { ...folio, layout: 'list' })));
+await t('portfolio with a bad layout is refused', () => assertFails(setDoc(doc(staff, 'portfolios/layout-bad'), { ...folio, layout: 'masonry' })));
+await t('anon cannot write a portfolio', () => assertFails(setDoc(doc(anon, 'portfolios/anon-one'), folio)));
+
 console.log('CV / resume');
 const cv = { uid: 'staff', template: 'formal', lang: 'th', name: 'ทดสอบ', education: [{ school: 'x' }], updatedAt: serverTimestamp() };
 await t('staff saves own CV', () => assertSucceeds(setDoc(doc(staff, 'resumes/staff'), cv)));
@@ -137,6 +166,8 @@ await t('CV with unknown field is refused', () => assertFails(setDoc(doc(staff, 
 await t('CV with an oversized photo is refused', () => assertFails(setDoc(doc(staff, 'resumes/staff'), { ...cv, photo: 'x'.repeat(80000) })));
 await t('CV accepts 100 entries in a section', () => assertSucceeds(setDoc(doc(staff, 'resumes/staff'), { ...cv, publications: Array.from({ length: 100 }, () => ({ text: 'x' })) })));
 await t('CV with too many entries is refused', () => assertFails(setDoc(doc(staff, 'resumes/staff'), { ...cv, experience: Array.from({ length: 101 }, () => ({ role: 'x' })) })));
+await t('CV accepts a density option', () => assertSucceeds(setDoc(doc(staff, 'resumes/staff'), { ...cv, density: 'compact' })));
+await t('CV with a bad density is refused', () => assertFails(setDoc(doc(staff, 'resumes/staff'), { ...cv, density: 'huge' })));
 await t('CV with an unknown template is refused', () => assertFails(setDoc(doc(staff, 'resumes/staff'), { ...cv, template: 'evil' })));
 await t('staff deletes own CV', () => assertSucceeds(deleteDoc(doc(staff, 'resumes/staff'))));
 

@@ -314,15 +314,83 @@ service cloud.firestore {
       allow delete: if isStaff() && (resource.data.uid == request.auth.uid || isAdmin());
     }
 
+    // ── Tasks & projects (Asana-style). All staff collaborate; only the owner/admin removes things. ──
+    function validProject(d) {
+      return d.keys().hasOnly(['name', 'description', 'color', 'archived', 'ownerUid', 'ownerName', 'createdAt'])
+             && d.name is string && d.name.size() > 0 && d.name.size() <= 80
+             && d.get('description', '') is string && d.get('description', '').size() <= 500
+             && d.get('color', '') is string && d.get('color', '').size() <= 9
+             && d.get('archived', false) is bool && d.ownerUid is string;
+    }
+    function validTask(d) {
+      return d.keys().hasOnly(['projectId', 'title', 'notes', 'status', 'priority', 'assignees', 'assigneeNames', 'due', 'checklist', 'comments',
+                               'order', 'createdBy', 'createdByName', 'createdAt', 'updatedAt', 'completedAt'])
+             && d.title is string && d.title.size() > 0 && d.title.size() <= 200
+             && d.status in ['todo', 'doing', 'review', 'done']
+             && d.get('priority', 'med') in ['low', 'med', 'high']
+             && d.get('projectId', '') is string && d.get('projectId', '').size() <= 60
+             && d.get('notes', '') is string && d.get('notes', '').size() <= 3000
+             && d.get('due', '') is string && d.get('due', '').size() <= 10
+             && d.get('assignees', []) is list && d.get('assignees', []).size() <= 10
+             && d.get('assigneeNames', []) is list && d.get('assigneeNames', []).size() <= 10
+             && d.get('checklist', []) is list && d.get('checklist', []).size() <= 50
+             && d.get('comments', []) is list && d.get('comments', []).size() <= 200
+             && d.createdBy is string;
+    }
+    match /pm_projects/{id} {
+      allow read:   if isStaff();
+      allow create: if isStaff() && request.resource.data.ownerUid == request.auth.uid && validProject(request.resource.data);
+      allow update: if isStaff() && (resource.data.ownerUid == request.auth.uid || isAdmin())
+                       && validProject(request.resource.data) && request.resource.data.ownerUid == resource.data.ownerUid;
+      allow delete: if isStaff() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+    }
+    match /pm_tasks/{id} {
+      allow read:   if isStaff();
+      allow create: if isStaff() && request.resource.data.createdBy == request.auth.uid && validTask(request.resource.data);
+      allow update: if isStaff() && validTask(request.resource.data) && request.resource.data.createdBy == resource.data.createdBy;
+      allow delete: if isStaff() && (resource.data.createdBy == request.auth.uid || isAdmin());
+    }
+
+    // ── Portfolio pages (public once published; owner edits, admin can list) ──
+    function validFolio(d) {
+      return d.keys().hasOnly(['uid', 'published', 'name', 'headline', 'bio', 'email', 'phone', 'website', 'linkedin', 'github', 'skills',
+                               'accent', 'lang', 'layout', 'photo', 'items', 'updatedAt'])
+             && d.uid is string && d.published is bool
+             && d.name is string && d.name.size() > 0 && d.name.size() <= 80
+             && d.get('headline', '') is string && d.get('headline', '').size() <= 120
+             && d.get('bio', '') is string && d.get('bio', '').size() <= 600
+             && d.get('email', '') is string && d.get('email', '').size() <= 100
+             && d.get('phone', '') is string && d.get('phone', '').size() <= 30
+             && d.get('website', '') is string && d.get('website', '').size() <= 200
+             && d.get('linkedin', '') is string && d.get('linkedin', '').size() <= 200
+             && d.get('github', '') is string && d.get('github', '').size() <= 200
+             && d.get('skills', '') is string && d.get('skills', '').size() <= 400
+             && d.get('accent', 'blue') in ['blue', 'ink', 'violet', 'green', 'amber', 'rose']
+             && d.get('lang', 'th') in ['th', 'en']
+             && d.get('layout', 'grid') in ['grid', 'list']
+             && d.get('photo', '') is string && d.get('photo', '').size() <= 70000
+             && d.get('items', []) is list && d.get('items', []).size() <= 12;
+    }
+    match /portfolios/{slug} {
+      allow get:    if resource.data.published == true || (isStaff() && (resource.data.uid == request.auth.uid || isAdmin()));
+      allow list:   if isAdmin();
+      allow create: if isStaff() && slug.matches('^[a-z0-9][a-z0-9-]{2,29}$')
+                       && validFolio(request.resource.data) && request.resource.data.uid == request.auth.uid;
+      allow update: if isStaff() && (resource.data.uid == request.auth.uid || isAdmin())
+                       && validFolio(request.resource.data) && request.resource.data.uid == resource.data.uid;
+      allow delete: if isStaff() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+
     // ── Personal CV / resume (one per person; the owner edits it, admins can read) ──
     function validResume(d) {
       return d.keys().hasOnly(['uid', 'template', 'lang', 'accent', 'photo', 'showPhoto', 'showPersonal', 'name', 'position', 'phone', 'email',
                                'address', 'website', 'linkedin', 'birthDate', 'nationality', 'summary', 'education', 'experience', 'projects',
                                'skills', 'languages', 'certs', 'awards', 'publications', 'grants', 'teaching', 'references',
-                               'positions', 'department', 'membership', 'ip', 'interests', 'updatedAt'])
+                               'positions', 'department', 'membership', 'ip', 'interests', 'density', 'updatedAt'])
              && d.uid is string
              && d.get('template', 'formal') in ['formal', 'academic', 'modern']
              && d.get('lang', 'th') in ['th', 'en']
+             && d.get('density', 'normal') in ['compact', 'normal', 'relaxed']
              && d.get('photo', '') is string && d.get('photo', '').size() <= 70000
              && d.get('name', '') is string && d.get('name', '').size() <= 120
              && d.get('summary', '') is string && d.get('summary', '').size() <= 3000

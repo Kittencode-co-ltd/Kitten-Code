@@ -18,8 +18,10 @@
     const ACCENT_NAMES = [['blue', 'น้ำเงิน'], ['violet', 'ม่วง'], ['green', 'เขียว'], ['amber', 'ส้ม'], ['rose', 'ชมพู'], ['ink', 'ดำ']];
     const TEMPLATES = {
         formal: { th: 'ทางการ', desc: 'หน้าเดียวอ่านง่าย แบบสมัครงานทั่วไป มีช่องรูปถ่าย', photo: true, personal: true },
+        corporate: { th: 'คอร์ปอเรต', desc: 'แถบหัวสีเข้ม ตัวหัวข้อมีขีดสี เหมาะงานบริษัท', photo: true, personal: true },
         academic: { th: 'วิชาการ', desc: 'แบบ CV มหาวิทยาลัย: หัวข้อคั่นด้วยเส้น รายการเลขข้อ วันที่ชิดซ้าย มีรูปมุมซ้ายบน', photo: true, personal: false },
-        modern: { th: 'สวยงาม', desc: 'สองคอลัมน์ มีแถบข้างและสีเน้น เหมาะงานครีเอทีฟ/ดิจิทัล', photo: true, personal: true }
+        modern: { th: 'สวยงาม', desc: 'สองคอลัมน์ มีแถบข้างและสีเน้น เหมาะงานครีเอทีฟ/ดิจิทัล', photo: true, personal: true },
+        executive: { th: 'ผู้บริหาร', desc: 'ตัวอักษรมีเชิง จัดกึ่งกลาง สุขุม เหมาะตำแหน่งอาวุโส', photo: false, personal: true }
     };
 
     // Repeatable sections: key → Thai/English heading + the fields of one entry ([key, label, kind, full, placeholder]).
@@ -46,10 +48,12 @@
         en: { summary: 'Profile', personal: 'Personal Details', contact: 'Contact', birth: 'Date of birth', nationality: 'Nationality', present: 'Present', gpa: 'GPA', phone: 'Tel', email: 'Email', web: 'Web', in: 'LinkedIn', addr: 'Address', skills: 'Skills' }
     };
     const ORDER = {
+        corporate: null, executive: null,
         formal: ['summary', 'positions', 'personal', 'education', 'department', 'experience', 'projects', 'skills', 'languages', 'certs', 'awards', 'ip', 'publications', 'grants', 'teaching', 'membership', 'interests', 'references'],
         academic: ['summary', 'positions', 'education', 'department', 'membership', 'experience', 'grants', 'projects', 'ip', 'publications', 'teaching', 'certs', 'skills', 'languages', 'awards', 'interests', 'references'],
         modern: ['summary', 'positions', 'experience', 'education', 'projects', 'certs', 'awards', 'ip', 'publications', 'grants', 'teaching', 'membership', 'interests', 'references']
     };
+    ORDER.corporate = ORDER.executive = ORDER.formal;
     const SIDE = ['contact', 'personal', 'skills', 'languages'];   // modern: shown in the left column
 
     const list = (d, k) => (Array.isArray(d[k]) ? d[k] : []).filter((it) => it && Object.values(it).some((v) => String(v || '').trim()));
@@ -125,8 +129,33 @@
         return [[L.phone, d.phone], [L.email, d.email], [L.web, short(webHref(d.website) || '')], [L.in, short(webHref(d.linkedin) || '')], [L.addr, d.address]].filter((r) => r[1]);
     }
 
+    // Fictional sample shown in the preview while a CV is still empty (never printed, never saved).
+    const SAMPLE = {
+        th: { name: 'สมชาย ตัวอย่าง', position: 'ผู้จัดการฝ่ายผลิตภัณฑ์ดิจิทัล', phone: '08x-xxx-xxxx', email: 'name@example.com', address: 'กรุงเทพมหานคร', website: 'example.com', linkedin: 'linkedin.com/in/example', birthDate: '', nationality: 'ไทย',
+            summary: 'ผู้จัดการผลิตภัณฑ์ประสบการณ์ 8 ปี เชี่ยวชาญการวางแผนและส่งมอบระบบดิจิทัลให้ตรงเวลา ทำงานร่วมกับทีมออกแบบ วิศวกร และลูกค้า',
+            education: [{ school: 'มหาวิทยาลัยตัวอย่าง', degree: 'วท.บ.', field: 'วิทยาการคอมพิวเตอร์', from: '2551', to: '2555', gpa: '3.40', note: '' }],
+            experience: [{ role: 'ผู้จัดการฝ่ายผลิตภัณฑ์', org: 'บริษัท ตัวอย่าง จำกัด', from: 'ม.ค. 2563', to: '', desc: '- นำทีม 6 คน ส่งมอบแอปมือถือ 3 รุ่น\n- ลดเวลาพัฒนาลง 30% ด้วยการปรับกระบวนการ' }, { role: 'นักวิเคราะห์ระบบ', org: 'บริษัท เดิม จำกัด', from: 'มิ.ย. 2556', to: 'ธ.ค. 2562', desc: '- วิเคราะห์ความต้องการและเขียนข้อกำหนดระบบ' }],
+            projects: [{ name: 'ระบบจัดการลูกค้า', role: 'หัวหน้าโครงการ', year: '2565', link: '', desc: 'ระบบ CRM สำหรับทีมขาย 50 คน' }],
+            skills: [{ group: 'เทคนิค', items: 'SQL, Python, Figma' }, { group: 'การจัดการ', items: 'Agile, OKR, การสื่อสารกับลูกค้า' }],
+            languages: [{ name: 'ไทย', level: 'เจ้าของภาษา' }, { name: 'English', level: 'ดี' }],
+            certs: [{ name: 'PMP', org: 'PMI', year: '2564' }], awards: [{ name: 'พนักงานดีเด่น', org: 'บริษัท ตัวอย่าง', year: '2564' }],
+            publications: [{ text: 'ตัวอย่าง ส. (2565). การออกแบบระบบดิจิทัลสำหรับธุรกิจขนาดเล็ก. วารสารตัวอย่าง, 1(2), 3-10.', year: '' }] },
+        en: { name: 'Alex Example', position: 'Digital Product Manager', phone: '+66 8x xxx xxxx', email: 'name@example.com', address: 'Bangkok, Thailand', website: 'example.com', linkedin: 'linkedin.com/in/example', birthDate: '', nationality: 'Thai',
+            summary: 'Product manager with 8 years of experience planning and delivering digital systems on time, working across design, engineering and clients.',
+            education: [{ school: 'Example University', degree: 'B.Sc.', field: 'Computer Science', from: '2008', to: '2012', gpa: '3.40', note: '' }],
+            experience: [{ role: 'Product Manager', org: 'Example Co., Ltd.', from: 'Jan 2020', to: '', desc: '- Led a team of 6 and shipped 3 mobile releases\n- Cut delivery time by 30% by improving the process' }, { role: 'Systems Analyst', org: 'Previous Co., Ltd.', from: 'Jun 2013', to: 'Dec 2019', desc: '- Gathered requirements and wrote system specifications' }],
+            projects: [{ name: 'Customer management system', role: 'Project lead', year: '2022', link: '', desc: 'CRM for a 50-person sales team' }],
+            skills: [{ group: 'Technical', items: 'SQL, Python, Figma' }, { group: 'Management', items: 'Agile, OKRs, client communication' }],
+            languages: [{ name: 'Thai', level: 'Native' }, { name: 'English', level: 'Good' }],
+            certs: [{ name: 'PMP', org: 'PMI', year: '2021' }], awards: [{ name: 'Employee of the Year', org: 'Example Co., Ltd.', year: '2021' }],
+            publications: [{ text: 'Example, A. (2022). Designing digital systems for small businesses. Journal of Examples, 1(2), 3-10.', year: '' }] }
+    };
+    const isBlank = (d) => !String(d.summary || '').trim() && Object.keys(LISTS).every((k) => !list(d, k).length);
+
     function render(d, container) {
         d = d || {};
+        let sample = false;
+        if (isBlank(d)) { const sm = SAMPLE[d.lang === 'en' ? 'en' : 'th']; d = { ...sm, template: d.template, lang: d.lang, accent: d.accent, density: d.density, photo: d.photo, showPhoto: d.showPhoto, showPersonal: true, name: d.name || sm.name, position: d.position || sm.position }; sample = true; }
         const tpl = TEMPLATES[d.template] ? d.template : 'formal', lang = d.lang === 'en' ? 'en' : 'th', L = LABELS[lang];
         const photo = d.showPhoto && validPhoto(d.photo) ? d.photo : '';
         const secs = (keys) => keys.map((k) => sectionHtml(k, d, L, lang, tpl)).join('');
@@ -135,24 +164,27 @@
             const side = secs(SIDE), main = secs(ORDER.modern);
             body = `<div class="rs-cols"><aside class="rs-side">${photo ? `<div class="rs-photo"><img src="${photo}" alt=""></div>` : ''}${side}</aside>`
                 + `<main class="rs-main"><h1>${esc(d.name || '—')}</h1>${d.position ? `<div class="rs-pos">${esc(d.position)}</div>` : ''}${main}</main></div>`;
+        } else if (tpl === 'corporate') {
+            const contact = contactLines(d, L).map(([k, v]) => `<span${k === L.addr ? '' : ' class="nw"'}>${esc(v)}</span>`).join('<i>·</i>');
+            body = `<header class="rs-band"><div class="rs-head-t"><h1>${esc(d.name || '—')}</h1>${d.position ? `<div class="rs-pos">${esc(d.position)}</div>` : ''}<div class="rs-contact">${contact}</div></div>${photo ? `<div class="rs-photo"><img src="${photo}" alt=""></div>` : ''}</header><div class="rs-body">${secs(ORDER.corporate)}</div>`;
         } else {
             const contact = contactLines(d, L).map(([k, v]) => `<span${k === L.addr ? '' : ' class="nw"'}>${esc(v)}</span>`).join('<i>·</i>');
             body = `<header class="rs-head"><div class="rs-head-t"><h1>${esc(d.name || '—')}</h1>${d.position ? `<div class="rs-pos">${esc(d.position)}</div>` : ''}<div class="rs-contact">${contact}</div></div>${photo ? `<div class="rs-photo"><img src="${photo}" alt=""></div>` : ''}</header>${secs(ORDER[tpl])}`;
         }
         container.innerHTML = '';
         const sheet = document.createElement('div');
-        sheet.className = `rs-sheet rs-${tpl}`; sheet.lang = lang;
+        sheet.className = `rs-sheet rs-${tpl} rs-d-${['compact', 'relaxed'].includes(d.density) ? d.density : 'normal'}${sample ? ' rs-sample' : ''}`; sheet.lang = lang;
         sheet.style.setProperty('--ac', ACCENTS[d.accent] || ACCENTS.blue);
         sheet.innerHTML = `<table class="rs-flow"><thead><tr><td><div class="rs-sp"></div></td></tr></thead><tbody><tr><td>${body}</td></tr></tbody><tfoot><tr><td><div class="rs-sp"></div></td></tr></tfoot></table>`;
         container.appendChild(sheet);
         // Scale to the preview width (screen only; print CSS resets the zoom) and estimate the page count.
         sheet.style.zoom = '1';
         const A4H = 1122.5, SP = 14 * 3.7795, usable = A4H - 2 * SP;
-        const pages = Math.max(1, Math.ceil((sheet.offsetHeight - 2 * SP - 1) / usable));
+        const fill = (sheet.offsetHeight - 2 * SP) / usable, pages = Math.max(1, Math.ceil(fill - 0.001));
         const w = container.clientWidth - 32;
         sheet.style.zoom = String(Math.min(1, Math.max(0.3, w / 794)));
-        return { sheet, pages };
+        return { sheet, pages, fill, sample };
     }
 
-    window.KCResume = { LISTS, TEMPLATES, ACCENTS, ACCENT_NAMES, LABELS, render };
+    window.KCResume = { LISTS, TEMPLATES, ACCENTS, ACCENT_NAMES, LABELS, SAMPLE, render };
 })();
