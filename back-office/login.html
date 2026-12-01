@@ -19,8 +19,26 @@
 </head>
 
 <body class="bo-login">
-  <div class="login-bg" aria-hidden="true"><i class="login-orb a"></i><i class="login-orb b"></i><i class="login-scan"></i></div>
-  <main class="login-card">
+  <div class="login-bg" aria-hidden="true"><div class="login-paws"><i class="lp" style="--i:0;--x:8vw;--y:78vh;--r:70deg"></i><i class="lp" style="--i:1;--x:14vw;--y:70vh;--r:100deg"></i><i class="lp" style="--i:2;--x:21vw;--y:77vh;--r:72deg"></i><i class="lp" style="--i:3;--x:28vw;--y:69vh;--r:98deg"></i><i class="lp" style="--i:4;--x:35vw;--y:76vh;--r:74deg"></i><i class="lp" style="--i:5;--x:62vw;--y:24vh;--r:-110deg"></i><i class="lp" style="--i:6;--x:69vw;--y:31vh;--r:-80deg"></i><i class="lp" style="--i:7;--x:76vw;--y:23vh;--r:-108deg"></i><i class="lp" style="--i:8;--x:83vw;--y:30vh;--r:-78deg"></i><i class="lp" style="--i:9;--x:90vw;--y:22vh;--r:-106deg"></i></div></div>
+  <main class="login-card" id="loginCard">
+    <svg class="login-cat" id="cat" viewBox="0 0 140 76" aria-hidden="true">
+      <g class="cat-head">
+        <path class="fur" d="M33 40 L37 6 Q38 3 41 5 L62 22Z"/><path class="fur" d="M107 40 L103 6 Q102 3 99 5 L78 22Z"/>
+        <path class="ear" d="M42 14 L44 24 L54 22Z"/><path class="ear" d="M98 14 L96 24 L86 22Z"/>
+        <ellipse class="fur" cx="70" cy="50" rx="38" ry="26"/>
+        <g class="cat-eyes">
+          <g class="eye"><ellipse class="eyeball" cx="55" cy="47" rx="4.2" ry="5.2"/><circle class="shine" cx="56.2" cy="45" r="1.4"/></g>
+          <g class="eye"><ellipse class="eyeball" cx="85" cy="47" rx="4.2" ry="5.2"/><circle class="shine" cx="86.2" cy="45" r="1.4"/></g>
+        </g>
+        <g class="cat-shut"><path d="M50 48 Q55 52 60 48"/><path d="M80 48 Q85 52 90 48"/></g>
+        <g class="cat-joy"><path d="M50 50 Q55 43 60 50"/><path d="M80 50 Q85 43 90 50"/></g>
+        <path class="nose" d="M67 54.5 H73 L70 58Z"/>
+        <path class="mouth" d="M70 58 V60 Q66 63 63 60 M70 60 Q74 63 77 60"/>
+        <g class="whisk"><path d="M40 55 L24 52 M40 59 L25 61"/><path d="M100 55 L116 52 M100 59 L115 61"/></g>
+      </g>
+      <g class="cat-paw l"><ellipse class="fur" cx="50" cy="73" rx="10" ry="6.5"/><path class="toe" d="M46 74 v-3 M50 75 v-3 M54 74 v-3"/></g>
+      <g class="cat-paw r"><ellipse class="fur" cx="90" cy="73" rx="10" ry="6.5"/><path class="toe" d="M86 74 v-3 M90 75 v-3 M94 74 v-3"/></g>
+    </svg>
     <div class="login-brand">
       <div class="login-logo"><img src="../assets/img/LOGO-KittenCode.png" alt="KITTEN CODE"></div>
       <h1 style="--n:1">KITTEN CODE Co.,Ltd</h1>
@@ -87,6 +105,7 @@
       box.hidden = false;
       const card = document.querySelector('.login-card');
       card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      window.catMood && window.catMood('sad');
       setBusy(false);
       const btn = document.getElementById('signInBtn');
       clearTimeout(btn._t);
@@ -137,6 +156,8 @@
         ok.classList.remove('busy'); ok.disabled = false; ok.classList.add('is-ok');
         ok.innerHTML = '<svg class="lb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> สำเร็จ';
         document.body.classList.add('is-ok');
+        window.catMood && window.catMood('happy');
+        document.getElementById('cat').classList.remove('shy');
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         setTimeout(() => { window.location.href = 'back-office.html#today'; }, reduce ? 0 : 650);
       } catch (error) {
@@ -149,27 +170,42 @@
       }
     };
   
-    // Gentle pointer tilt on the card (fine pointers only, never with reduced motion).
-    (function tilt() {
-      const card = document.querySelector('.login-card');
-      if (matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
+    // The cat: eyes follow the pointer / typing, covers its eyes for the password,
+    // looks happy on success and shakes its head on error.
+    const cat = document.getElementById('cat');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const uEl = document.getElementById('username'), pEl = document.getElementById('password');
+    const look = (x, y) => { cat.style.setProperty('--lx', x.toFixed(2) + 'px'); cat.style.setProperty('--ly', y.toFixed(2) + 'px'); };
+    if (!calm && matchMedia('(pointer: fine)').matches) {
       let raf = 0;
       addEventListener('pointermove', (e) => {
-        if (raf) return;
+        if (raf || cat.classList.contains('shy')) return;
         raf = requestAnimationFrame(() => {
           raf = 0;
-          card.style.setProperty('--ry', ((e.clientX / innerWidth - 0.5) * 5).toFixed(2) + 'deg');
-          card.style.setProperty('--rx', ((0.5 - e.clientY / innerHeight) * 4).toFixed(2) + 'deg');
+          const r = cat.getBoundingClientRect();
+          const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.65);
+          const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260);
+          look(dx / d * 3 * k, dy / d * 2.2 * k);
         });
       });
-      document.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
-    })();
+    }
+    uEl.addEventListener('focus', () => look(0, 2));
+    uEl.addEventListener('input', () => look(Math.max(-3, Math.min(3, (uEl.value.length - 8) * 0.45)), 2));
+    pEl.addEventListener('focus', () => { cat.classList.add('shy'); cat.classList.remove('peek'); });
+    pEl.addEventListener('blur', () => cat.classList.remove('shy'));
+    window.catMood = (m) => {
+      cat.classList.remove('sad', 'happy');
+      void cat.getBoundingClientRect();
+      if (m) cat.classList.add(m);
+      if (m === 'sad') setTimeout(() => cat.classList.remove('sad'), 1500);
+    };
 
     document.getElementById('pwToggle').addEventListener('click', () => {
       const i = document.getElementById('password');
       const show = i.type === 'password';
       i.type = show ? 'text' : 'password';
       document.querySelector('#pwToggle i').className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+      cat.classList.toggle('peek', show);
     });
   </script>
 </body>

@@ -1,7 +1,10 @@
 /* Team pages: attendance & leave, equipment, announcements */
-.tm { max-width: 64rem; margin: 0 auto; display: grid; gap: 1rem; }
+.tm { max-width: var(--kc-page-w); margin: 0 auto; display: grid; gap: 1rem; }
 .tm-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
 .tm-head h1 { font-size: 1.35rem; }
+/* The top bar already names the page, so a plain in-page title would only repeat it. Descriptions stay. */
+.tm-head h1:not([id]) { display: none; }
+.tm-head > div > p:first-child { margin-top: 0; }
 .tm-head p { color: var(--kc-muted); font-size: 0.88rem; }
 .tm-card { padding: 1.1rem; border: 1px solid var(--kc-line); border-radius: var(--kc-radius); background: var(--kc-surface); }
 .tm-card h2 { font-size: 0.95rem; margin-bottom: 0.7rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }

@@ -189,7 +189,6 @@ function ackedBy(p, uid) { return acks.some(a => a.policyId === p.id && a.uid ==
     if (q && (TABS[q] || q === 'home')) tab = q;
     let n = 0; const chip = (k, icon, label) => `<button type="button" class="tab" data-k="${k}" style="--i:${n++}"><i class="bi ${icon}"></i><span>${label}</span><em class="ims-n" hidden></em></button>`;
     $('tabs').innerHTML = chip('home', 'bi-grid-1x2', 'ภาพรวม') + [1, 2].map(g => `<div class="ims-grp"><span class="ims-gl">${GROUPS[g]}</span>${Object.entries(TABS).filter(([, t]) => t.group === g).map(([k, t]) => chip(k, t.icon, t.label)).join('')}</div>`).join('');
-    $('list').addEventListener('pointermove', (e) => { const c = e.target.closest('.ov-card'); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
     $('list').addEventListener('input', (e) => { if (e.target.id === 'ims-q') filterRows(e.target.value); });
     $('tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) show(b.dataset.k); });
     $('btn-add').addEventListener('click', () => openRec(null));

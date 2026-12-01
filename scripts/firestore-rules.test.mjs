@@ -132,6 +132,9 @@ await t('staff creates a task as themselves', () => assertSucceeds(setDoc(doc(st
 await t('staff cannot create a task as someone else', () => assertFails(setDoc(doc(staff, 'pm_tasks/t2'), { ...task, createdBy: 'staff2' })));
 await t('any staff can update a task (collaboration)', () => assertSucceeds(updateDoc(doc(staff2, 'pm_tasks/t1'), { status: 'doing', comments: [{ uid: 'staff2', text: 'hi' }] })));
 await t('nobody can change who created a task', () => assertFails(updateDoc(doc(staff2, 'pm_tasks/t1'), { createdBy: 'staff2' })));
+await t('task accepts subtask, dependency, schedule and repeat fields', () => assertSucceeds(updateDoc(doc(staff, 'pm_tasks/t1'), { parentId: 't0', start: '2026-12-01', blockedBy: ['a', 'b'], repeat: 'weekly', assignedAt: 1700000000000, assignedBy: 'staff' })));
+await t('task with unknown repeat value is refused', () => assertFails(updateDoc(doc(staff, 'pm_tasks/t1'), { repeat: 'hourly' })));
+await t('task with more than 10 blockers is refused', () => assertFails(updateDoc(doc(staff, 'pm_tasks/t1'), { blockedBy: Array.from({ length: 11 }, (_, i) => 'x' + i) })));
 await t('task with bad status is refused', () => assertFails(updateDoc(doc(staff, 'pm_tasks/t1'), { status: 'weird' })));
 await t('task with too many checklist items is refused', () => assertFails(updateDoc(doc(staff, 'pm_tasks/t1'), { checklist: Array.from({ length: 51 }, () => ({ t: 'x', done: false })) })));
 await t('only creator or admin deletes a task', async () => { await assertFails(deleteDoc(doc(staff2, 'pm_tasks/t1'))); await assertSucceeds(deleteDoc(doc(staff, 'pm_tasks/t1'))); });

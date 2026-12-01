@@ -324,7 +324,8 @@ service cloud.firestore {
     }
     function validTask(d) {
       return d.keys().hasOnly(['projectId', 'title', 'notes', 'status', 'priority', 'assignees', 'assigneeNames', 'due', 'checklist', 'comments',
-                               'order', 'createdBy', 'createdByName', 'createdAt', 'updatedAt', 'completedAt'])
+                               'order', 'createdBy', 'createdByName', 'createdAt', 'updatedAt', 'completedAt',
+                               'start', 'parentId', 'blockedBy', 'repeat', 'assignedAt', 'assignedBy'])
              && d.title is string && d.title.size() > 0 && d.title.size() <= 200
              && d.status in ['todo', 'doing', 'review', 'done']
              && d.get('priority', 'med') in ['low', 'med', 'high']
@@ -335,6 +336,12 @@ service cloud.firestore {
              && d.get('assigneeNames', []) is list && d.get('assigneeNames', []).size() <= 10
              && d.get('checklist', []) is list && d.get('checklist', []).size() <= 50
              && d.get('comments', []) is list && d.get('comments', []).size() <= 200
+             && d.get('start', '') is string && d.get('start', '').size() <= 10
+             && d.get('parentId', '') is string && d.get('parentId', '').size() <= 60
+             && d.get('blockedBy', []) is list && d.get('blockedBy', []).size() <= 10
+             && d.get('repeat', '') in ['', 'daily', 'weekly', 'monthly']
+             && d.get('assignedAt', 0) is number
+             && d.get('assignedBy', '') is string && d.get('assignedBy', '').size() <= 60
              && d.createdBy is string;
     }
     match /pm_projects/{id} {

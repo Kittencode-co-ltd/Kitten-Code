@@ -37,7 +37,7 @@
   .modal-dialog .modal-content { border-radius: 20px 20px 0 0; }
 }
 
-.page-narrow { max-width: 60rem; margin: 0 auto; }
+.page-narrow { max-width: var(--kc-page-w); margin: 0 auto; }
 
 /* User list on phones: one card per person instead of a sideways-scrolling table */
 @media (max-width: 700px) {

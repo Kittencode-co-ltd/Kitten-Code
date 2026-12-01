@@ -1,6 +1,18 @@
 import { db, auth, onAuthStateChanged, collection, getDocs, doc, getDoc, setDoc, updateDoc, serverTimestamp, query, where } from '../core/firebase-config.js';
 
 import { COMPANY_INFO } from './company-info.js';
+
+// Numbers count up softly (skipped for reduced motion or non-numeric text).
+function countTo(el, n) {
+  if (!Number.isFinite(n) || n < 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = n; return; }
+  const t0 = performance.now(), dur = 700;
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / dur);
+    el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3)));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
@@ -76,8 +88,8 @@ async function loadTasks(uid) {
                 .map(t => ({ kind: 'pm', id: t.id, title: t.title, date: t.due || '', end: t.due || '', status: t.status, project: names[t.projectId] || '' }));
         } catch (e) { /* tasks system not available */ }
         const mine = cal.concat(pm).sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
-        const stT = document.getElementById('st-tasks'); if (stT) stT.textContent = mine.length;
-        if (!mine.length) { box.innerHTML = '<div class="today-empty">ไม่มีงานค้าง เยี่ยมมาก 🎉</div>'; return; }
+        const stT = document.getElementById('st-tasks'); if (stT) countTo(stT, mine.length);
+        if (!mine.length) { box.innerHTML = '<div class="today-empty">ไม่มีงานค้างแล้ว พักสายตาสักครู่ได้เลย</div>'; return; }
         box.innerHTML = mine.slice(0, 8).map(e => {
             const late = e.end && e.end < today;
             const when = late ? 'เลยกำหนด ' + e.end : e.date === today ? 'วันนี้' : e.date || 'ไม่มีกำหนด';
@@ -166,7 +178,7 @@ async function loadStats() {
     ]);
     const team = document.getElementById('st-team'), docs = document.getElementById('st-docs');
     if (team) team.textContent = staff == null || here == null ? '–' : `${here}/${staff}`;
-    if (docs) docs.textContent = [q, i, r].some(v => v == null) ? '–' : q + i + r;
+    if (docs) { if ([q, i, r].some(v => v == null)) docs.textContent = '–'; else countTo(docs, q + i + r); }
 }
 
 function showDailyValue() {

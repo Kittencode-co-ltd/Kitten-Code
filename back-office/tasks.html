@@ -25,10 +25,11 @@
                 <div><h1 id="pm-title">งานของฉัน</h1><p id="pm-sub"></p></div>
                 <div class="pm-tools">
                     <input type="search" id="pm-q" placeholder="ค้นหางาน" aria-label="ค้นหางาน">
-                    <div class="pm-seg" id="pm-view" role="group" aria-label="มุมมอง"><button type="button" data-v="board">บอร์ด</button><button type="button" data-v="list">รายการ</button><button type="button" data-v="cal">ปฏิทิน</button></div>
+                    <div class="pm-seg" id="pm-view" role="group" aria-label="มุมมอง"><button type="button" data-v="board">บอร์ด</button><button type="button" data-v="list">รายการ</button><button type="button" data-v="cal">ปฏิทิน</button><button type="button" data-v="tl">ไทม์ไลน์</button></div>
                     <button type="button" class="btn btn-primary" id="pm-new"><i class="bi bi-plus-lg"></i> เพิ่มงาน</button>
                 </div>
             </header>
+            <div class="pm-news" id="pm-news" hidden></div>
             <div class="pm-filters" id="pm-filters"></div>
             <form class="pm-add" id="pm-add" hidden autocomplete="off">
                 <input type="text" id="pm-add-t" placeholder="พิมพ์ชื่องานแล้วกด Enter" maxlength="200" aria-label="ชื่องานใหม่">
@@ -55,6 +56,7 @@
             </div>
             <div class="modal-actions">
                 <button type="button" class="btn tm-btn-danger" id="proj-del" hidden>ลบโปรเจกต์</button>
+                <button type="button" class="btn" id="proj-dup" hidden>ใช้เป็นเทมเพลต (ทำสำเนา)</button>
                 <span style="flex:1"></span>
                 <button type="button" class="btn" id="proj-cancel">ปิด</button>
                 <button type="button" class="btn btn-primary" id="proj-ok">บันทึก</button>

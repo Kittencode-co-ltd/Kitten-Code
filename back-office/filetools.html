@@ -17,18 +17,21 @@
     <link rel="stylesheet" href="../assets/css/bo/pages/filetools.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 </head>
 
 <body class="bo-page">
     <div class="tm ft">
         <div class="tm-head">
-            <div><h1>เครื่องมือไฟล์</h1><p>บีบอัด PDF และรูปภาพ รวมและแยก PDF — ประมวลผลในเครื่องของคุณ ไฟล์ไม่ถูกอัปโหลดไปที่ไหน</p></div>
+            <div><h1>เครื่องมือไฟล์</h1><p>บีบอัด PDF และรูปภาพ (กำหนดขนาดเป้าหมายได้) รวม/แยก PDF แปลงรูป ↔ PDF — ประมวลผลในเครื่องของคุณ ไฟล์ไม่ถูกอัปโหลดไปที่ไหน</p></div>
         </div>
         <nav class="ft-tabs" id="ft-tabs" aria-label="เครื่องมือ">
             <button type="button" class="tab active" data-t="pdf"><i class="bi bi-file-earmark-pdf"></i> บีบอัด PDF</button>
             <button type="button" class="tab" data-t="img"><i class="bi bi-image"></i> บีบอัดรูปภาพ</button>
             <button type="button" class="tab" data-t="merge"><i class="bi bi-files"></i> รวม PDF</button>
             <button type="button" class="tab" data-t="split"><i class="bi bi-scissors"></i> แยก PDF</button>
+            <button type="button" class="tab" data-t="topdf"><i class="bi bi-images"></i> รูป → PDF</button>
+            <button type="button" class="tab" data-t="toimg"><i class="bi bi-filetype-jpg"></i> PDF → รูป</button>
         </nav>
 
         <section class="tm-card ft-card">
@@ -43,8 +46,11 @@
 
             <div id="ft-list" class="ft-list"></div>
 
+            <p class="ft-sum" id="ft-sum"></p>
             <div class="ft-actions">
+                <button type="button" class="btn" id="ft-zip" hidden><i class="bi bi-file-earmark-zip"></i> ดาวน์โหลดทั้งหมด (ZIP)</button>
                 <button type="button" class="btn" id="ft-clear" hidden>ล้างรายการ</button>
+                <button type="button" class="btn" id="ft-cancel" hidden>ยกเลิก</button>
                 <button type="button" class="btn btn-primary" id="ft-run" disabled><i class="bi bi-lightning-charge"></i> <span id="ft-run-t">เริ่มบีบอัด</span></button>
             </div>
             <p class="ft-note" id="ft-note"></p>

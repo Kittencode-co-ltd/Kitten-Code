@@ -1,6 +1,6 @@
 /* Tasks & projects (Asana-style): rail + board/list + drawer. Flat surfaces, hairlines, ink buttons. */
 body.bo-page { overflow-x: hidden; }
-.pm { display: grid; grid-template-columns: 14.5rem minmax(0, 1fr); gap: 1.2rem; align-items: start; max-width: 96rem; margin: 0 auto; }
+.pm { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 1rem; align-items: start; max-width: var(--kc-page-max); margin: 0 auto; }
 .pm-rail { position: sticky; top: 0.6rem; display: grid; gap: 0.2rem; padding: 0.6rem; border: 1px solid var(--kc-line); border-radius: var(--kc-radius); background: var(--kc-surface); max-height: calc(100vh - 1.4rem); overflow: auto; }
 .pm-rail h4 { margin: 0.7rem 0.5rem 0.2rem; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--kc-muted); font-weight: 600; display: flex; align-items: center; justify-content: space-between; }
 .pm-rail h4 button { border: 0; background: transparent; color: var(--kc-muted); cursor: pointer; font-size: 1rem; line-height: 1; padding: 0 0.3rem; } .pm-rail h4 button:hover { color: var(--kc-text); }
@@ -70,8 +70,10 @@ body.bo-page { overflow-x: hidden; }
 .pm-cmf { display: flex; gap: 0.5rem; margin-top: 0.5rem; } .pm-cmf textarea { flex: 1; min-height: 2.6rem; }
 .pm-colors { display: flex; gap: 0.5rem; flex-wrap: wrap; } .pm-color { width: 1.9rem; height: 1.9rem; border-radius: 8px; border: 0; cursor: pointer; background: var(--c); box-shadow: var(--kc-groove); } .pm-color.on { box-shadow: 0 0 0 2px var(--kc-surface), 0 0 0 4px var(--kc-text); }
 @keyframes pm-in { from { opacity: 0; transform: translateY(6px); } } @keyframes pm-fade { from { opacity: 0; } } @keyframes pm-slide { from { transform: translateX(24px); opacity: 0; } }
+@media (max-width: 1100px) {
+  .pm { grid-template-columns: minmax(0, 1fr); } .pm-rail { position: static; max-height: none; grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; padding: 0.35rem; } .pm-rail h4 { display: none; }
+}
 @media (max-width: 860px) {
-  .pm { grid-template-columns: minmax(0, 1fr); } .pm-rail { position: static; max-height: none; grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; } .pm-rail h4 { display: none; }
   .pm-board { grid-template-columns: repeat(4, 17rem); } .pm-tools input[type=search] { width: 100%; } .pm-fields { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .pm-card, .pm-row, .pm-add, .pm-drawer, .pm-drawer-bg { animation: none; } .pm-card { transition: none; } }
@@ -92,3 +94,43 @@ body.bo-page { overflow-x: hidden; }
 .pm-ev { display: block; width: 100%; padding: 1px 5px; border: 0; border-radius: 5px; background: var(--kc-accent-soft); color: var(--kc-accent); text-align: left; font-size: 0.7rem; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pm-ev.done { background: var(--kc-bg); color: var(--kc-muted); text-decoration: line-through; } .pm-ev.late { background: var(--kc-red-soft); color: var(--kc-red); }
 @media (max-width: 720px) { .pm-day { min-height: 4rem; padding: 0.2rem; } .pm-ev { font-size: 0.62rem; } }
+
+/* Round 2: subtasks, dependencies, timeline, new-assignment banner */
+.pm-news { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.6rem 0.9rem; border: 1px solid var(--kc-line-strong); border-left: 3px solid var(--kc-accent); border-radius: var(--kc-radius-sm); background: var(--kc-accent-soft); font-size: 0.85rem; animation: pm-in 0.3s var(--ease-out); }
+.pm-newt { max-width: 14rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 1.8rem; padding: 0 0.7rem; border: 1px solid var(--kc-line-strong); border-radius: var(--kc-pill); background: var(--kc-surface); color: var(--kc-text); font-size: 0.78rem; cursor: pointer; }
+.pm-newt:hover { border-color: var(--kc-accent); }
+.pm-par { color: var(--kc-muted); max-width: 12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pm-back { margin-bottom: 0.6rem; border: 0; background: transparent; color: var(--kc-muted); font-size: 0.8rem; cursor: pointer; padding: 0; } .pm-back:hover { color: var(--kc-accent); }
+.pm-subt { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--kc-text); text-align: left; font-size: 0.9rem; padding: 0.2rem 0; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pm-subt:hover { color: var(--kc-accent); } .pm-subt.fin { color: var(--kc-muted); text-decoration: line-through; }
+.pm-ck.done .pm-subt { text-decoration: line-through; color: var(--kc-muted); }
+.pm-drawer select[data-bkadd] { width: 100%; margin-top: 0.3rem; }
+
+/* Timeline */
+.pm-tl { overflow-x: auto; border: 1px solid var(--kc-line); border-radius: var(--kc-radius); background: var(--kc-surface) var(--kc-grain); }
+.pm-tl-grid { --cw: 30px; position: relative; display: grid; min-width: max-content; }
+.pm-tl-row { display: grid; grid-template-columns: 13rem repeat(var(--n), var(--cw)); align-items: center; min-height: 2.3rem; border-top: 1px solid var(--kc-line); background-image: repeating-linear-gradient(to right, transparent 0 calc(var(--cw) - 1px), var(--kc-line) calc(var(--cw) - 1px) var(--cw)); background-size: calc(var(--n) * var(--cw)) 100%; background-position: 13rem 0; background-repeat: no-repeat; }
+.pm-tl-row:first-child { border-top: 0; }
+.pm-tl-hd { min-height: 2.6rem; background-color: var(--kc-surface-2); background-image: none; }
+.pm-tl-d { grid-row: 1; text-align: center; font-size: 0.7rem; color: var(--kc-muted); display: grid; line-height: 1.2; } .pm-tl-d small { font-size: 0.6rem; font-weight: 600; }
+.pm-tl-d.we { opacity: 0.55; } .pm-tl-d.today { color: var(--kc-accent); font-weight: 700; }
+.pm-tl-nm { grid-column: 1; grid-row: 1; position: sticky; left: 0; z-index: 2; height: 100%; padding: 0 0.8rem; border: 0; border-right: 1px solid var(--kc-line); background: var(--kc-surface); color: var(--kc-text); text-align: left; font-size: 0.82rem; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pm-tl-nm.done { color: var(--kc-muted); text-decoration: line-through; } .pm-tl-nm:hover { background: var(--kc-bg); }
+.pm-tl-hd .pm-tl-nm { cursor: default; background: var(--kc-surface-2); }
+.pm-tl-bar { grid-row: 1; align-self: center; height: 1.5rem; border-radius: 7px; background: var(--c); color: #fff; font-size: 0.68rem; font-style: normal; line-height: 1.5rem; padding: 0 0.5rem; overflow: hidden; white-space: nowrap; cursor: pointer; box-shadow: var(--kc-card-shadow); transition: transform var(--dur-base) var(--ease-spring); transform-origin: left; animation: tl-grow 0.5s var(--ease-out) backwards; }
+.pm-tl-bar:hover { transform: scaleY(1.12); } .pm-tl-bar.done { opacity: 0.45; } .pm-tl-bar.late { box-shadow: 0 0 0 2px var(--kc-red); }
+.pm-tl-now { position: absolute; top: 0; bottom: 0; left: calc(13rem + var(--i) * var(--cw) + var(--cw) / 2); width: 2px; background: var(--kc-accent); opacity: 0.5; pointer-events: none; z-index: 1; }
+@keyframes tl-grow { from { transform: scaleX(0); opacity: 0; } }
+@media (max-width: 720px) { .pm-tl-row { grid-template-columns: 8rem repeat(var(--n), var(--cw)); background-position: 8rem 0; } .pm-tl-now { left: calc(8rem + var(--i) * var(--cw) + var(--cw) / 2); } }
+@media (prefers-reduced-motion: reduce) { .pm-tl-bar, .pm-news { animation: none; } }
+
+/* Layout pass: use the whole canvas */
+.pm-head { align-items: center; } .pm-head h1 { font-size: 1.3rem; }
+.pm-tools { margin-left: auto; flex: 1 1 auto; justify-content: flex-end; }
+.pm-tools input[type=search] { flex: 1 1 9rem; width: auto; max-width: 16rem; }
+.pm-col { min-height: max(14rem, calc(100vh - 14.5rem)); }
+.pm-colad { width: 100%; min-height: 2.2rem; border: 1px dashed var(--kc-line-strong); border-radius: var(--kc-radius-sm); background: transparent; color: var(--kc-muted); font-size: 0.8rem; cursor: pointer; transition: color var(--dur-fast), border-color var(--dur-fast), background-color var(--dur-fast); }
+.pm-colad:hover { color: var(--kc-accent); border-color: var(--kc-accent); background: var(--kc-surface); }
+.pm-colin { min-height: 2.2rem; font-size: 0.85rem; }
+.pm-rail { padding: 0.45rem; } .pm-nav { min-height: 2.05rem; font-size: 0.85rem; }
+@media (min-width: 1500px) { .pm { grid-template-columns: 13rem minmax(0, 1fr); } }

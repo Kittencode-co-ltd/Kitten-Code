@@ -1,5 +1,5 @@
 /* Portfolio editor */
-.pf-wrap { max-width: 72rem; min-width: 0; }
+.pf-wrap { max-width: var(--kc-page-wide); margin: 0 auto; min-width: 0; }
 .pf { display: grid; grid-template-columns: minmax(0, 28rem) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
 .pf-form { display: grid; gap: 1rem; min-width: 0; }
 .pf-side { position: sticky; top: 0.6rem; display: grid; gap: 0.8rem; min-width: 0; }

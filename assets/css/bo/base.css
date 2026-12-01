@@ -11,7 +11,7 @@ body {
   font-size: 0.94rem;
   line-height: 1.55;
   color: var(--kc-text);
-  background: var(--kc-surface);
+  background: var(--kc-surface) var(--kc-grain);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -45,6 +45,7 @@ input[type="month"]::-webkit-calendar-picker-indicator { cursor: pointer; }
 
 /* ── Page frame (pages shown inside the shell's iframe) ───── */
 body.bo-page { padding: 1.25rem 1.5rem 5.5rem; }
+body.bo-page > .container-fluid { max-width: var(--kc-page-w); margin: 0 auto; padding: 0; }
 .num { text-align: right !important; }
 .ctr { text-align: center !important; }
 .btn-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }

@@ -42,38 +42,50 @@
 
         <!-- Navigation Menu -->
         <div class="sidebar-menu">
-            <div class="menu-title" data-i18n-th="งานของฉัน" data-i18n-en="My work">งานของฉัน</div>
+            <div class="menu-title" data-i18n-th="งานประจำวัน" data-i18n-en="Daily work">งานประจำวัน</div>
             <a href="#today" class="menu-item" data-title="วันนี้" data-title-en="Today">
                 <i class="bi bi-house-heart"></i>
                 <span data-i18n-th="วันนี้" data-i18n-en="Today">วันนี้</span>
             </a>
-            <a href="#calendar" class="menu-item" data-title="ปฏิทินและงาน" data-title-en="Calendar & Tasks">
-                <i class="bi bi-calendar3"></i>
-                <span data-i18n-th="ปฏิทินและงาน" data-i18n-en="Calendar & Tasks">ปฏิทินและงาน</span>
+            <a href="#tasks" class="menu-item" data-title="งานและโปรเจกต์" data-title-en="Tasks & Projects">
+                <i class="bi bi-kanban"></i>
+                <span data-i18n-th="งานและโปรเจกต์" data-i18n-en="Tasks & Projects">งานและโปรเจกต์</span>
             </a>
-            <div class="menu-title menu-title-gap" data-i18n-th="เอกสาร" data-i18n-en="Documents">เอกสาร</div>
+            <a href="#calendar" class="menu-item" data-title="ปฏิทิน" data-title-en="Calendar">
+                <i class="bi bi-calendar3"></i>
+                <span data-i18n-th="ปฏิทิน" data-i18n-en="Calendar">ปฏิทิน</span>
+            </a>
+            <a href="#attendance" class="menu-item" data-title="เข้างาน / ลางาน" data-title-en="Attendance & Leave">
+                <i class="bi bi-alarm"></i>
+                <span data-i18n-th="เข้างาน / ลางาน" data-i18n-en="Attendance & Leave">เข้างาน / ลางาน</span>
+            </a>
+            <div class="menu-title menu-title-gap" data-i18n-th="เอกสารและการเงิน" data-i18n-en="Documents &amp; finance">เอกสารและการเงิน</div>
             <a href="#document-record" class="menu-item" data-title="ทะเบียนเอกสาร" data-title-en="Document Register">
                 <i class="bi bi-folder2-open"></i>
-                <span data-i18n-th="เอกสารทั้งหมด" data-i18n-en="All documents">เอกสารทั้งหมด</span>
+                <span data-i18n-th="ทะเบียนเอกสาร" data-i18n-en="Document Register">ทะเบียนเอกสาร</span>
             </a>
-            <div class="menu-title menu-title-gap" data-i18n-th="การเงิน" data-i18n-en="Finance">การเงิน</div>
             <a href="#finance" class="menu-item" data-title="การเงิน" data-title-en="Finance">
                 <i class="bi bi-wallet2"></i>
                 <span data-i18n-th="การเงิน" data-i18n-en="Finance">การเงิน</span>
             </a>
-            <div class="menu-title menu-title-gap" data-i18n-th="ทีม" data-i18n-en="Team">ทีม</div>
-            <a href="#tasks" class="menu-item" data-title="งานและโปรเจกต์" data-title-en="Tasks & Projects">
-                <i class="bi bi-kanban"></i>
-                <span data-i18n-th="งานและโปรเจกต์" data-i18n-en="Tasks">งานและโปรเจกต์</span>
-            </a>
-            <a href="#attendance" class="menu-item" data-title="เข้างาน / ลางาน" data-title-en="Attendance & Leave">
-                <i class="bi bi-alarm"></i>
-                <span data-i18n-th="เข้างาน / ลา" data-i18n-en="Attendance">เข้างาน / ลา</span>
+            <div class="menu-title menu-title-gap" data-i18n-th="องค์กรและทีม" data-i18n-en="Team &amp; organisation">องค์กรและทีม</div>
+            <a href="#company" class="menu-item" data-title="ประกาศและคู่มือ" data-title-en="Announcements & Handbook">
+                <i class="bi bi-megaphone"></i>
+                <span data-i18n-th="ประกาศและคู่มือ" data-i18n-en="Announcements & Handbook">ประกาศและคู่มือ</span>
             </a>
             <a href="#equipment" class="menu-item" data-title="อุปกรณ์ส่วนกลาง" data-title-en="Shared Equipment">
                 <i class="bi bi-camera-reels"></i>
-                <span data-i18n-th="ยืม-คืนอุปกรณ์" data-i18n-en="Equipment">ยืม-คืนอุปกรณ์</span>
+                <span data-i18n-th="อุปกรณ์ส่วนกลาง" data-i18n-en="Shared Equipment">อุปกรณ์ส่วนกลาง</span>
             </a>
+            <a href="#ims" class="menu-item" data-title="ระบบคุณภาพ (ISO)" data-title-en="Quality System (ISO)">
+                <i class="bi bi-patch-check"></i>
+                <span data-i18n-th="ระบบคุณภาพ (ISO)" data-i18n-en="Quality System (ISO)">ระบบคุณภาพ (ISO)</span>
+            </a>
+            <a href="#user" class="menu-item" data-admin hidden data-title="สมาชิกและสิทธิ์" data-title-en="Members & Roles">
+                <i class="bi bi-person-gear"></i>
+                <span data-i18n-th="สมาชิกและสิทธิ์" data-i18n-en="Members & Roles">สมาชิกและสิทธิ์</span>
+            </a>
+            <div class="menu-title menu-title-gap" data-i18n-th="ตัวตนของฉัน" data-i18n-en="My profile">ตัวตนของฉัน</div>
             <a href="#portfolio" class="menu-item" data-title="พอร์ตโฟลิโอ" data-title-en="Portfolio">
                 <i class="bi bi-collection"></i>
                 <span data-i18n-th="พอร์ตโฟลิโอ" data-i18n-en="Portfolio">พอร์ตโฟลิโอ</span>
@@ -82,29 +94,16 @@
                 <i class="bi bi-person-lines-fill"></i>
                 <span data-i18n-th="CV / Resume" data-i18n-en="CV / Resume">CV / Resume</span>
             </a>
-            <a href="#company" class="menu-item" data-title="ประกาศและคู่มือ" data-title-en="Announcements & Handbook">
-                <i class="bi bi-megaphone"></i>
-                <span data-i18n-th="ประกาศ / คู่มือ" data-i18n-en="News & Handbook">ประกาศ / คู่มือ</span>
-            </a>
-            <div class="menu-title menu-title-gap" data-i18n-th="ระบบคุณภาพ" data-i18n-en="Quality system">ระบบคุณภาพ</div>
-            <a href="#ims" class="menu-item" data-title="ระบบคุณภาพ (ISO)" data-title-en="Quality System (ISO)">
-                <i class="bi bi-patch-check"></i>
-                <span data-i18n-th="ทะเบียน ISO" data-i18n-en="ISO registers">ทะเบียน ISO</span>
-            </a>
-            <div class="menu-title menu-title-gap" data-i18n-th="ระบบ" data-i18n-en="System">ระบบ</div>
-            <a href="#user" class="menu-item" data-title="จัดการผู้ใช้" data-title-en="User Management">
-                <i class="bi bi-people"></i>
-                <span data-i18n-th="ผู้ใช้" data-i18n-en="Users">ผู้ใช้</span>
-            </a>
             <a href="#namecard" class="menu-item" data-title="นามบัตรอิเล็กทรอนิกส์" data-title-en="Digital Business Card">
                 <i class="bi bi-person-vcard"></i>
-                <span data-i18n-th="นามบัตร" data-i18n-en="Business card">นามบัตร</span>
+                <span data-i18n-th="นามบัตรอิเล็กทรอนิกส์" data-i18n-en="Digital Business Card">นามบัตรอิเล็กทรอนิกส์</span>
             </a>
+            <div class="menu-title menu-title-gap" data-i18n-th="เครื่องมือ" data-i18n-en="Tools">เครื่องมือ</div>
             <a href="#filetools" class="menu-item" data-title="เครื่องมือไฟล์" data-title-en="File Tools">
                 <i class="bi bi-file-earmark-zip"></i>
-                <span data-i18n-th="เครื่องมือไฟล์" data-i18n-en="File tools">เครื่องมือไฟล์</span>
+                <span data-i18n-th="เครื่องมือไฟล์" data-i18n-en="File Tools">เครื่องมือไฟล์</span>
             </a>
-            <a href="#qr" class="menu-item" data-title="สร้าง QR Code" data-title-en="QR Code Generator">
+            <a href="#qr" class="menu-item" data-title="QR Code" data-title-en="QR Code">
                 <i class="bi bi-qr-code-scan"></i>
                 <span data-i18n-th="QR Code" data-i18n-en="QR Code">QR Code</span>
             </a>
@@ -194,24 +193,24 @@
             <span class="bo-tab-label" data-i18n-th="วันนี้" data-i18n-en="Today">วันนี้</span>
         </a>
 
-        <a href="#finance" class="bo-tab-item" data-tab-index="1" data-routes="#finance">
-            <i class="bi bi-wallet2"></i>
-            <span class="bo-tab-label" data-i18n-th="การเงิน" data-i18n-en="Finance">การเงิน</span>
+        <a href="#tasks" class="bo-tab-item" data-tab-index="1" data-routes="#tasks">
+            <i class="bi bi-kanban"></i>
+            <span class="bo-tab-label" data-i18n-th="งาน" data-i18n-en="Tasks">งาน</span>
         </a>
 
-        <a href="#calendar" class="bo-tab-item" data-tab-index="2" data-routes="#calendar">
-            <i class="bi bi-calendar3"></i>
-            <span class="bo-tab-label" data-i18n-th="ปฏิทิน" data-i18n-en="Calendar">ปฏิทิน</span>
-        </a>
-
-        <a href="#document-record" class="bo-tab-item" data-tab-index="3"
+        <a href="#document-record" class="bo-tab-item" data-tab-index="2"
             data-routes="#document-record,#quotation,#invoice,#receipt,#delivery,#voucher,#certificate,#letter,#contract">
             <i class="bi bi-file-earmark-text"></i>
             <span class="bo-tab-label" data-i18n-th="เอกสาร" data-i18n-en="Docs">เอกสาร</span>
         </a>
 
+        <a href="#finance" class="bo-tab-item" data-tab-index="3" data-routes="#finance">
+            <i class="bi bi-wallet2"></i>
+            <span class="bo-tab-label" data-i18n-th="การเงิน" data-i18n-en="Finance">การเงิน</span>
+        </a>
+
         <button type="button" class="bo-tab-item" id="bottomMenuBtn" data-tab-index="4"
-            data-routes="#tasks,#attendance,#equipment,#company,#ims,#user,#qr,#namecard,#resume,#filetools,#portfolio,#profile" onclick="toggleMobileDrawer()">
+            data-routes="#calendar,#attendance,#equipment,#company,#ims,#user,#qr,#namecard,#resume,#filetools,#portfolio,#profile" onclick="toggleMobileDrawer()">
             <i class="bi bi-grid"></i>
             <span class="bo-tab-label" data-i18n-th="เมนู" data-i18n-en="Menu">เมนู</span>
         </button>
@@ -300,7 +299,7 @@
 
             if (profileData.role === 'admin') {
                 document.body.dataset.admin = '1';
-                document.querySelectorAll('#cpList [data-admin]').forEach(el => { el.hidden = false; });
+                document.querySelectorAll('#cpList [data-admin], .sidebar-menu [data-admin]').forEach(el => { el.hidden = false; });
                 loadMenuBadges();
             }
 
@@ -440,7 +439,7 @@
             '#finance': 'การเงิน',
             '#company': 'ประกาศและคู่มือ',
             '#ims': 'ระบบคุณภาพ (ISO)',
-            '#calendar': 'ปฏิทินและงาน',
+            '#calendar': 'ปฏิทิน',
             '#document-record': 'ทะเบียนเอกสาร',
             '#quotation': 'ใบเสนอราคา',
             '#invoice': 'ใบแจ้งหนี้',
@@ -449,8 +448,8 @@
             '#voucher': 'ใบขอเบิก / ซื้อ / จ้าง / สำคัญจ่าย',
             '#certificate': 'หนังสือรับรอง & ประกาศนียบัตร',
             '#letter': 'หนังสือติดต่อหน่วยงานภายนอก',
-            '#user': 'จัดการผู้ใช้',
-            '#qr': 'สร้าง QR Code',
+            '#user': 'สมาชิกและสิทธิ์',
+            '#qr': 'QR Code',
             '#namecard': 'นามบัตรอิเล็กทรอนิกส์',
             '#resume': 'CV / Resume',
             '#filetools': 'เครื่องมือไฟล์',
@@ -467,7 +466,7 @@
             '#finance': 'Finance',
             '#company': 'Announcements & Handbook',
             '#ims': 'Quality System (ISO)',
-            '#calendar': 'Calendar & Tasks',
+            '#calendar': 'Calendar',
             '#document-record': 'Document Register',
             '#quotation': 'Quotation',
             '#invoice': 'Invoice',
@@ -476,8 +475,8 @@
             '#voucher': 'Procurement & Payment Vouchers',
             '#certificate': 'Certificates & Awards',
             '#letter': 'External Correspondence',
-            '#user': 'User Management',
-            '#qr': 'QR Code Generator',
+            '#user': 'Members & Roles',
+            '#qr': 'QR Code',
             '#namecard': 'Digital Business Card',
             '#resume': 'CV / Resume',
             '#filetools': 'File Tools',

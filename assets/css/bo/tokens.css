@@ -7,49 +7,53 @@
 
 :root {
   /* Surfaces */
-  --kc-bg: #f4f4f2;
-  --kc-surface: #ffffff;
-  --kc-surface-2: #f9f9f8;
-  --kc-line: #e6e5e1;
-  --kc-line-strong: #d6d4cf;
+  --kc-bg: #f1e9da;
+  --kc-surface: #fcf8ef;
+  --kc-surface-2: #f7f0e2;
+  --kc-line: #e3d9c5;
+  --kc-line-strong: #d3c6ad;
 
   /* Text */
-  --kc-text: #1c1b19;
-  --kc-muted: #74716b;
+  --kc-text: #2b2118;
+  --kc-muted: #6f6150;
 
   /* Accent (links, focus, selection) and ink (primary buttons) */
-  --kc-accent: #0a72e8;
-  --kc-accent-soft: #e8f1fd;
-  --kc-ink: #1c1b19;
-  --kc-on-ink: #ffffff;
+  --kc-accent: #b4530a;
+  --kc-accent-soft: #f8e6d2;
+  --kc-ink: #2b2118;
+  --kc-on-ink: #fcf8ef;
 
   /* Status */
-  --kc-green: #16803c;
-  --kc-green-soft: #e6f4ea;
-  --kc-red: #c8322b;
-  --kc-red-soft: #fbeceb;
+  --kc-green: #2f7a3d;
+  --kc-green-soft: #e4efdc;
+  --kc-red: #b8362b;
+  --kc-red-soft: #f8e4de;
   --kc-amber: #a15c00;
-  --kc-amber-soft: #fdf2df;
-  --kc-violet: #5b3cc4;
-  --kc-violet-soft: #f0ecfb;
+  --kc-amber-soft: #faecd0;
+  --kc-violet: #6b4aa8;
+  --kc-violet-soft: #ece5f6;
+
+  /* Paper grain and paw-print tile (decor only) */
+  --kc-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .21 0 0 0 0 .14 0 0 0 0 .06 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+  --kc-paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%232b2118' fill-opacity='.075' transform='rotate(-18 70 70)'%3E%3Cellipse cx='70' cy='82' rx='15' ry='12'/%3E%3Cellipse cx='49' cy='60' rx='5.5' ry='8'/%3E%3Cellipse cx='63' cy='49' rx='5.5' ry='8'/%3E%3Cellipse cx='78' cy='49' rx='5.5' ry='8'/%3E%3Cellipse cx='92' cy='60' rx='5.5' ry='8'/%3E%3C/g%3E%3C/svg%3E");
 
   /* Shape */
   --kc-radius: 16px;
   --kc-radius-sm: 12px;
   --kc-pill: 999px;
-  --kc-float: 0 1px 2px rgba(28, 27, 25, 0.06), 0 6px 18px rgba(28, 27, 25, 0.08);
-  --kc-float-lg: 0 2px 4px rgba(28, 27, 25, 0.06), 0 14px 34px rgba(28, 27, 25, 0.14);
-  --kc-scrim: rgba(28, 27, 25, 0.32);
+  --kc-float: 0 1px 2px rgba(54, 36, 16, 0.06), 0 6px 18px rgba(54, 36, 16, 0.08);
+  --kc-float-lg: 0 2px 4px rgba(54, 36, 16, 0.06), 0 14px 34px rgba(54, 36, 16, 0.14);
+  --kc-scrim: rgba(54, 36, 16, 0.32);
   /* Depth: top-edge highlight + layered shadows (buttons feel like physical keys) */
-  --kc-hi: rgba(255, 255, 255, 0.95);
-  --kc-btn-shadow: inset 0 1px 0 var(--kc-hi), inset 0 -2px 0 rgba(28, 27, 25, 0.09), 0 1px 1px rgba(28, 27, 25, 0.14), 0 3px 6px rgba(28, 27, 25, 0.10), 0 10px 18px -6px rgba(28, 27, 25, 0.22);
-  --kc-btn-shadow-hover: inset 0 1px 0 var(--kc-hi), inset 0 -2px 0 rgba(28, 27, 25, 0.09), 0 2px 3px rgba(28, 27, 25, 0.14), 0 8px 14px rgba(28, 27, 25, 0.12), 0 18px 28px -10px rgba(28, 27, 25, 0.34);
-  --kc-btn-shadow-press: inset 0 3px 7px rgba(28, 27, 25, 0.26), inset 0 -1px 0 var(--kc-hi), 0 0 0 rgba(0, 0, 0, 0);
-  --kc-ink-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -3px 0 rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.40), 0 5px 9px rgba(0, 0, 0, 0.22), 0 14px 22px -8px rgba(0, 0, 0, 0.50);
-  --kc-ink-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -3px 0 rgba(0, 0, 0, 0.42), 0 2px 3px rgba(0, 0, 0, 0.40), 0 10px 16px rgba(0, 0, 0, 0.24), 0 22px 32px -10px rgba(0, 0, 0, 0.58);
-  --kc-ink-shadow-press: inset 0 4px 8px rgba(0, 0, 0, 0.60), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
-  --kc-groove: inset 0 1px 2px rgba(28, 27, 25, 0.10);
-  --kc-card-shadow: 0 1px 1px rgba(28, 27, 25, 0.04), 0 2px 8px rgba(28, 27, 25, 0.05);
+  --kc-hi: rgba(255, 250, 236, 0.9);
+  --kc-btn-shadow: 0 2px 0 var(--kc-line-strong);
+  --kc-btn-shadow-hover: 0 3px 0 var(--kc-line-strong);
+  --kc-btn-shadow-press: 0 0 0 var(--kc-line-strong);
+  --kc-ink-shadow: 0 2px 0 rgba(20, 12, 4, 0.55);
+  --kc-ink-shadow-hover: 0 3px 0 rgba(20, 12, 4, 0.55);
+  --kc-ink-shadow-press: 0 0 0 rgba(20, 12, 4, 0.55);
+  --kc-groove: inset 0 1px 2px rgba(54, 36, 16, 0.10);
+  --kc-card-shadow: 0 1px 1px rgba(54, 36, 16, 0.04), 0 2px 8px rgba(54, 36, 16, 0.05);
   --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 
 
@@ -69,6 +73,10 @@
   --dock-gap: max(var(--safe-bottom), 14px);
   --bottom-nav-h: calc(64px + var(--dock-gap) + 12px);
   --sidebar-w: 248px;
+  /* Page widths: 64rem for forms and lists, 88rem for editors and side-by-side tools, 96rem for boards */
+  --kc-page-w: 64rem;
+  --kc-page-wide: 88rem;
+  --kc-page-max: 96rem;
 
   /* Aliases for older class names still written by page scripts.
      Remove once those scripts use --kc-* directly. */
@@ -92,17 +100,18 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --kc-bg: #141413;
-  --kc-surface: #1d1d1b;
-  --kc-surface-2: #252523;
-  --kc-line: #2f2e2b;
-  --kc-line-strong: #3d3c38;
-  --kc-text: #ecebe7;
-  --kc-muted: #9c9991;
-  --kc-accent: #4f9cf5;
-  --kc-accent-soft: rgba(79, 156, 245, 0.16);
-  --kc-ink: #ecebe7;
-  --kc-on-ink: #141413;
+  --kc-paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23f0e7d6' fill-opacity='.06' transform='rotate(-18 70 70)'%3E%3Cellipse cx='70' cy='82' rx='15' ry='12'/%3E%3Cellipse cx='49' cy='60' rx='5.5' ry='8'/%3E%3Cellipse cx='63' cy='49' rx='5.5' ry='8'/%3E%3Cellipse cx='78' cy='49' rx='5.5' ry='8'/%3E%3Cellipse cx='92' cy='60' rx='5.5' ry='8'/%3E%3C/g%3E%3C/svg%3E");
+  --kc-bg: #1d1813;
+  --kc-surface: #272019;
+  --kc-surface-2: #2f271f;
+  --kc-line: #3b3228;
+  --kc-line-strong: #4b4033;
+  --kc-text: #f0e7d6;
+  --kc-muted: #a99c86;
+  --kc-accent: #f0a15a;
+  --kc-accent-soft: rgba(240, 161, 90, 0.16);
+  --kc-ink: #f0e7d6;
+  --kc-on-ink: #1d1813;
   --kc-green: #5ccb87;
   --kc-green-soft: rgba(92, 203, 135, 0.14);
   --kc-red: #f0766f;
@@ -115,12 +124,12 @@
   --kc-float-lg: 0 2px 4px rgba(0, 0, 0, 0.4), 0 14px 34px rgba(0, 0, 0, 0.5);
   --kc-scrim: rgba(0, 0, 0, 0.55);
   --kc-hi: rgba(255, 255, 255, 0.08);
-  --kc-btn-shadow: inset 0 1px 0 var(--kc-hi), inset 0 -2px 0 rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.5), 0 4px 8px rgba(0, 0, 0, 0.35), 0 12px 20px -6px rgba(0, 0, 0, 0.65);
-  --kc-btn-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.35), 0 2px 3px rgba(0, 0, 0, 0.5), 0 10px 16px rgba(0, 0, 0, 0.4), 0 22px 32px -10px rgba(0, 0, 0, 0.8);
-  --kc-btn-shadow-press: inset 0 3px 8px rgba(0, 0, 0, 0.65);
-  --kc-ink-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.55), 0 5px 9px rgba(0, 0, 0, 0.35), 0 14px 22px -8px rgba(0, 0, 0, 0.7);
-  --kc-ink-shadow-hover: inset 0 1px 0 #fff, inset 0 -3px 0 rgba(0, 0, 0, 0.28), 0 2px 3px rgba(0, 0, 0, 0.55), 0 10px 16px rgba(0, 0, 0, 0.4), 0 22px 32px -10px rgba(0, 0, 0, 0.8);
-  --kc-ink-shadow-press: inset 0 4px 8px rgba(0, 0, 0, 0.45);
+  --kc-btn-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+  --kc-btn-shadow-hover: 0 3px 0 rgba(0, 0, 0, 0.5);
+  --kc-btn-shadow-press: 0 0 0 rgba(0, 0, 0, 0.5);
+  --kc-ink-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+  --kc-ink-shadow-hover: 0 3px 0 rgba(0, 0, 0, 0.6);
+  --kc-ink-shadow-press: 0 0 0 rgba(0, 0, 0, 0.6);
   --kc-groove: inset 0 1px 3px rgba(0, 0, 0, 0.45);
   --kc-card-shadow: 0 1px 1px rgba(0, 0, 0, 0.3), 0 3px 10px rgba(0, 0, 0, 0.25);
 

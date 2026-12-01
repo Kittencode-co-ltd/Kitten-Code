@@ -15,7 +15,7 @@
   min-height: 2.4rem;
   padding: 0 1.05rem;
   border: 1px solid var(--kc-line);
-  border-radius: var(--kc-pill);
+  border-radius: 12px;
   background: var(--kc-surface);
   color: var(--kc-text);
   font-weight: 500;
@@ -314,7 +314,7 @@ label, .form-label, .form-label-cal, .kc-label { color: var(--kc-muted); font-si
 :where(.btn, .btn-add, .action-btn, .btn-txn-action, .btn-reset-quota, .btn-mark-paid, .btn-mark-rejected,
 .btn-cancel, .btn-save-evt, .btn-delete-evt, .btn-clear-draft, .cal-nav-btn, .data-card-action,
 .row-btn, .kc-btn, .kc-fab, .helper-btn, .btn-back, .btn-print, .header-create) {
-  background-image: linear-gradient(180deg, var(--kc-surface) 0%, color-mix(in srgb, var(--kc-surface) 86%, var(--kc-line)) 100%);
+  background-image: none;
   box-shadow: var(--kc-btn-shadow);
   transition: transform var(--dur-base) var(--ease-spring), box-shadow var(--dur-base) var(--ease-out),
               background-color var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
@@ -324,13 +324,13 @@ label, .form-label, .form-label-cal, .kc-label { color: var(--kc-muted); font-si
 .btn-mark-paid:hover, .btn-mark-rejected:hover, .btn-cancel:hover, .btn-save-evt:hover, .btn-delete-evt:hover,
 .btn-clear-draft:hover, .cal-nav-btn:hover, .data-card-action:hover, .row-btn:hover, .kc-btn:hover,
 .kc-fab:hover, .helper-btn:hover, .btn-back:hover, .btn-print:hover, .header-create:hover {
-  transform: translateY(-3px);
+  transform: translateY(-1px);
   box-shadow: var(--kc-btn-shadow-hover);
 }
 .btn:active:not(:disabled), .btn-add:active, .action-btn:active, .btn-txn-action:active, .btn-save-evt:active,
 .cal-nav-btn:active, .row-btn:active, .kc-btn:active, .kc-fab:active, .helper-btn:active, .btn-back:active,
 .btn-print:active, .header-create:active, .btn-clear-draft:active, .btn-cancel:active {
-  transform: translateY(2px) scale(0.975);
+  transform: translateY(2px);
   box-shadow: var(--kc-btn-shadow-press);
   transition-duration: 50ms;
 }
@@ -341,22 +341,22 @@ label, .form-label, .form-label-cal, .kc-label { color: var(--kc-muted); font-si
 
 /* Primary = ink, lit from above */
 .btn-primary, .btn-success, .btn-add, .btn-save-evt, .kc-btn-primary, .kc-fab, .btn-print, .btn-studio-primary, .header-create {
-  background-image: linear-gradient(180deg, color-mix(in srgb, var(--kc-ink) 74%, var(--kc-on-ink)) 0%, color-mix(in srgb, var(--kc-ink) 94%, var(--kc-on-ink)) 48%, var(--kc-ink) 100%);
+  background-image: none;
+  background-color: var(--kc-ink);
+  color: var(--kc-on-ink);
   box-shadow: var(--kc-ink-shadow);
 }
 .btn-primary:hover:not(:disabled), .btn-success:hover:not(:disabled), .btn-add:hover, .btn-save-evt:hover, .kc-btn-primary:hover,
 .kc-fab:hover, .btn-print:hover, .btn-studio-primary:hover, .header-create:hover { box-shadow: var(--kc-ink-shadow-hover); }
 .btn-primary:active:not(:disabled), .btn-success:active:not(:disabled), .btn-add:active, .btn-save-evt:active, .kc-btn-primary:active,
 .kc-fab:active, .btn-print:active, .btn-studio-primary:active, .header-create:active { box-shadow: var(--kc-ink-shadow-press); }
-.kc-fab { box-shadow: var(--kc-ink-shadow), 0 22px 34px -14px rgba(0, 0, 0, 0.4); }
-.kc-fab:hover { box-shadow: var(--kc-ink-shadow-hover), 0 28px 40px -14px rgba(0, 0, 0, 0.45); }
 .btn:disabled, .kc-btn:disabled { box-shadow: none; background-image: none; }
 
 /* Segmented controls: a groove with a raised thumb */
-.tabs, .period-tabs, .cal-view-toggle { box-shadow: var(--kc-groove); }
+.tabs, .period-tabs, .cal-view-toggle { box-shadow: none; border: 1px solid var(--kc-line); }
 .tab, .period-btn, .view-btn { transition: background-color var(--dur-base), color var(--dur-fast), box-shadow var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-spring); }
 .tab.active, .period-btn.active, .view-btn.active {
-  background-image: linear-gradient(180deg, var(--kc-surface) 0%, color-mix(in srgb, var(--kc-surface) 92%, var(--kc-line)) 100%);
+  background-image: none;
   box-shadow: var(--kc-btn-shadow);
 }
 .tab:active, .period-btn:active, .view-btn:active { transform: scale(0.97); }
@@ -364,7 +364,7 @@ label, .form-label, .form-label-cal, .kc-label { color: var(--kc-muted); font-si
 /* Fields sit slightly inset; focus gets a soft ring */
 input[type="text"], input[type="number"], input[type="date"], input[type="time"], input[type="month"],
 input[type="email"], input[type="search"], input[type="tel"], input[type="password"], input[type="url"],
-input:not([type]), select, textarea, .form-control, .form-select { box-shadow: inset 0 1px 2px rgba(28, 27, 25, 0.05); }
+input:not([type]), select, textarea, .form-control, .form-select { box-shadow: none; }
 :root[data-theme="dark"] input, :root[data-theme="dark"] select, :root[data-theme="dark"] textarea { box-shadow: var(--kc-groove); }
 input:focus, select:focus, textarea:focus, .form-control:focus, .form-select:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--kc-accent) 22%, transparent); }
 
