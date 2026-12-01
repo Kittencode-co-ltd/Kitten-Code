@@ -692,3 +692,22 @@ button.header-profile-pill:focus-visible { outline: 2px solid var(--kc-accent); 
   .menu-title-gap { margin-top: 0.2rem; }
   .sidebar-brand { padding-bottom: 10px; }
 }
+
+/* ── Sliding menu indicator, load bar, shortcut sheet ─────── */
+.sidebar-menu { position: relative; }
+.menu-ind { position: absolute; left: 0; right: 0; top: 0; height: 40px; border-radius: 10px; background: var(--kc-surface); box-shadow: var(--kc-btn-shadow); pointer-events: none; opacity: 0; transition: transform 0.5s var(--ease-spring), height 0.25s var(--ease-out), opacity 0.2s; }
+.sidebar-menu.has-ind .menu-item { position: relative; z-index: 1; }
+.sidebar-menu.has-ind .menu-item.active { background: transparent; box-shadow: none; }
+.bo-main-wrapper { position: relative; }
+.route-bar { position: absolute; top: 0; left: 0; height: 2px; width: 0; background: var(--kc-accent); opacity: 0; z-index: 30; pointer-events: none; }
+.kb-chip { position: fixed; left: 50%; bottom: 1.4rem; transform: translateX(-50%); z-index: 900; padding: 0.45rem 0.9rem; border-radius: 10px; background: var(--kc-ink); color: var(--kc-on-ink); font-size: 0.8rem; box-shadow: var(--kc-ink-shadow); animation: kc-rise 0.2s var(--ease-out); }
+.kb-sheet { position: fixed; inset: 0; z-index: 950; display: grid; place-items: center; padding: 1rem; }
+.kb-bg { position: absolute; inset: 0; background: var(--kc-scrim); animation: kc-fade 0.2s; }
+.kb-box { position: relative; width: min(38rem, 100%); max-height: 88vh; overflow: auto; padding: 1.2rem 1.4rem 1.4rem; border: 1px solid var(--kc-line-strong); border-radius: 18px; background: var(--kc-surface); box-shadow: 0 3px 0 var(--kc-line-strong), 0 24px 48px -24px rgba(40, 24, 8, 0.5); animation: kc-sheet 0.3s var(--ease-spring); }
+.kb-box h2 { margin: 0 0 0.8rem; font-size: 1.05rem; }
+.kb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.15rem 1.4rem; }
+.kb-row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.35rem 0; border-bottom: 1px solid var(--kc-line); font-size: 0.84rem; }
+.kb-row b { font-weight: 500; text-align: right; }
+.kb-row kbd { display: inline-grid; place-items: center; min-width: 1.55rem; height: 1.55rem; padding: 0 0.35rem; border: 1px solid var(--kc-line-strong); border-radius: 6px; background: var(--kc-bg); box-shadow: 0 2px 0 var(--kc-line-strong); font: 600 0.74rem var(--kc-font-mono); color: var(--kc-text); }
+@media (max-width: 560px) { .kb-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .menu-ind, .route-bar { transition: none; } }

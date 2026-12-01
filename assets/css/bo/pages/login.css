@@ -1,4 +1,4 @@
-/* Login: a paper card on a warm desk. A small cat sits on the card and reacts to what you do. */
+/* Login: a paper card on a warm desk. */
 body.bo-login {
   position: relative;
   overflow: hidden;
@@ -6,14 +6,12 @@ body.bo-login {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 4.5rem 1.25rem 1.25rem;
+  padding: 7rem 1.25rem 1.25rem;
   background: var(--kc-bg) var(--kc-grain);
 }
 
 /* ── Card ─────────────────────────────────────────────────── */
 .login-card {
-  --fur: #e8a566;
-  --fur-line: #6b3f1c;
   width: 100%;
   max-width: 24rem;
   padding: 2rem 1.75rem 1.5rem;
@@ -48,7 +46,7 @@ body.bo-login {
 .login-foot a { color: var(--kc-muted); text-decoration: none; }
 .login-foot a:hover { color: var(--kc-text); }
 .login-card.shake { animation: kc-shake 0.35s; }
-.login-brand > :not(.login-logo), .login-field, .login-check, .login-submit, .login-foot {
+.login-brand > :not(.login-logo), .login-notice, .login-field, .login-check, .login-submit, .login-foot {
   animation: login-rise 0.65s var(--ease-out) backwards; animation-delay: calc(var(--n, 0) * 70ms + 240ms);
 }
 
@@ -73,40 +71,63 @@ body.bo-login {
 .lp:nth-child(n+6) { animation-delay: calc((var(--i) - 5) * 0.7s + 8s); }
 @keyframes login-step { 0% { opacity: 0; } 4% { opacity: 0.2; } 30% { opacity: 0.2; } 42%, 100% { opacity: 0; } }
 
-/* ── The cat ──────────────────────────────────────────────── */
-.login-cat { position: absolute; left: 50%; bottom: calc(100% - 1px); width: 8.4rem; margin-left: -4.2rem; overflow: visible; pointer-events: none; --lx: 0px; --ly: 0px; animation: cat-in 0.9s var(--ease-spring) 0.1s backwards; }
-.login-cat .fur { fill: var(--fur); stroke: var(--fur-line); stroke-width: 2; stroke-linejoin: round; }
-.login-cat .ear { fill: #f2b9a6; }
-.login-cat .eyeball { fill: #2b2118; }
+/* ── The cat: orange tabby, flat colour, thin ink line ─────── */
+.login-cat { --lx: 0px; --ly: 0px; --tilt: 0deg; position: absolute; left: 50%; bottom: calc(100% - 1px); width: 10.4rem; margin-left: -5.2rem; overflow: visible; pointer-events: none; animation: cat-in 0.9s var(--ease-spring) 0.1s backwards; }
+.login-cat .fur, .login-cat .tail-o { stroke: #3a2414; stroke-linejoin: round; }
+.login-cat .fur { fill: #f39a3d; stroke-width: 2.2; }
+.login-cat .tail-o { fill: none; stroke-width: 13; stroke-linecap: round; }
+.login-cat .tail-f { fill: none; stroke: #f39a3d; stroke-width: 8.6; stroke-linecap: round; }
+.login-cat .ear { fill: #f6b5a6; }
+.login-cat .cat-paw .fur { fill: #fff2dc; }
+.login-cat .stripe { fill: none; stroke: #c9651a; stroke-width: 3; stroke-linecap: round; }
+.login-cat .cream { fill: #fff2dc; }
+.login-cat .blush { fill: #f08c80; opacity: 0.5; }
+.login-cat .iris { fill: #c97a1c; }
+.login-cat .eyeball { fill: #2b1a0e; }
 .login-cat .shine { fill: #fff; }
-.login-cat .nose { fill: #d97a6c; stroke: #d97a6c; stroke-width: 1.5; stroke-linejoin: round; }
-.login-cat .mouth, .login-cat .whisk path, .login-cat .toe, .login-cat .cat-shut path, .login-cat .cat-joy path { fill: none; stroke: var(--fur-line); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.login-cat .whisk path { stroke-width: 1.2; opacity: 0.55; }
-.login-cat .toe { stroke-width: 1.3; opacity: 0.6; }
-.login-cat .cat-shut, .login-cat .cat-joy { opacity: 0; }
-.login-cat .cat-head, .login-cat .cat-paw, .login-cat .eye { transform-box: fill-box; transform-origin: center bottom; }
-.login-cat .cat-head { transition: transform 0.5s var(--ease-spring); }
+.login-cat .nose { fill: #e0766a; stroke: #e0766a; stroke-width: 1.5; stroke-linejoin: round; }
+.login-cat .mouth, .login-cat .whisk path, .login-cat .toe, .login-cat .cat-shut path, .login-cat .cat-joy path { fill: none; stroke: #3a2414; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.login-cat .whisk path { stroke-width: 1.2; opacity: 0.5; }
+.login-cat .toe { stroke: #e0766a; stroke-width: 1.4; opacity: 0.9; }
+.login-cat .zz text, .login-cat .bang { font: 700 11px 'Fredoka', 'Prompt', sans-serif; fill: #b4530a; }
+.login-cat .bang { font-size: 20px; text-anchor: middle; }
+.login-cat .heart { fill: #e0766a; }
+.login-cat .cat-shut, .login-cat .cat-joy, .login-cat .zz text, .login-cat .bang, .login-cat .heart { opacity: 0; }
+.login-cat .cat-head, .login-cat .cat-paw, .login-cat .eye, .login-cat .ear-l, .login-cat .ear-r, .login-cat .cat-tail { transform-box: fill-box; transform-origin: center bottom; }
+.login-cat .cat-head { transform: rotate(var(--tilt)); transition: transform 0.5s var(--ease-spring); }
 .login-cat .cat-eyes { transform: translate(var(--lx), var(--ly)); transition: transform 0.18s var(--ease-out); }
-.login-cat .eye { transform-origin: center; animation: cat-blink 5.5s infinite; }
+.login-cat .eye { transform-origin: center; animation: cat-blink 5.5s infinite; transition: transform 0.25s var(--ease-spring); }
 .login-cat .eye + .eye { animation-delay: 0.02s; }
 .login-cat .cat-paw { transition: transform 0.45s var(--ease-spring); }
-.login-card:hover .cat-head { transform: translateY(-1px); }
+.login-cat .cat-tail { transform-origin: 0% 100%; animation: tail-sway 3.4s ease-in-out infinite; }
+.login-cat .ear-l { animation: ear-l 7s infinite; } .login-cat .ear-r { animation: ear-r 9s 2.5s infinite; }
 
+/* typing: a small nod for every key */
+.login-cat.bob .cat-head { animation: cat-bob 0.22s ease-out; }
 /* shy: password field has focus, both paws cover the eyes */
-.login-cat.shy .cat-paw.l { transform: translate(5px, -26px) rotate(8deg); }
-.login-cat.shy .cat-paw.r { transform: translate(-5px, -26px) rotate(-8deg); }
+.login-cat.shy .cat-paw.l { transform: translate(7px, -34px) rotate(8deg); }
+.login-cat.shy .cat-paw.r { transform: translate(-7px, -34px) rotate(-8deg); }
 .login-cat.shy .cat-eyes { opacity: 0; }
 .login-cat.shy .cat-shut { opacity: 1; }
-/* peek: password is shown, one paw lowers */
-.login-cat.shy.peek .cat-paw.r { transform: translate(14px, -8px) rotate(-30deg); }
+.login-cat.shy.peek .cat-paw.r { transform: translate(18px, -10px) rotate(-30deg); }
 .login-cat.shy.peek .cat-eyes { opacity: 1; }
 .login-cat.shy.peek .cat-shut { opacity: 0; }
 .login-cat.shy.peek .cat-eyes .eye:first-child { opacity: 0; }
-
-/* happy: arched eyes and a hop */
+/* caps lock on: wide eyes and a "!" */
+.login-cat.wow .eye { transform: scale(1.2); animation: none; }
+.login-cat.wow .bang { opacity: 1; animation: bang-pop 0.35s var(--ease-spring); }
+/* sleeping after a while alone */
+.login-cat.sleep .cat-eyes { opacity: 0; }
+.login-cat.sleep .cat-shut { opacity: 1; }
+.login-cat.sleep .cat-head { transform: translateY(6px) rotate(3deg); }
+.login-cat.sleep .zz text { animation: zz-float 3s ease-in-out infinite; }
+.login-cat.sleep .zz text:nth-child(2) { animation-delay: 0.9s; } .login-cat.sleep .zz text:nth-child(3) { animation-delay: 1.8s; }
+/* happy: arched eyes, a hop, a waving paw and hearts */
 .login-cat.happy .cat-eyes { opacity: 0; }
 .login-cat.happy .cat-joy { opacity: 1; }
 .login-cat.happy .cat-head { animation: cat-hop 0.6s var(--ease-spring); }
+.login-cat.happy .cat-paw.r { animation: paw-wave 0.5s ease-in-out 0.2s 3; }
+.login-cat.happy .heart { animation: heart-up 1.1s ease-out forwards; } .login-cat.happy .heart:nth-child(2) { animation-delay: 0.15s; } .login-cat.happy .heart:nth-child(3) { animation-delay: 0.3s; }
 /* sad: head shake */
 .login-cat.sad .cat-head { animation: cat-no 0.6s ease-in-out; }
 .login-cat.sad .cat-eyes { opacity: 0; }
@@ -114,8 +135,25 @@ body.bo-login {
 
 @keyframes cat-in { from { opacity: 0; transform: translateY(26px) scale(0.9); } }
 @keyframes cat-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
-@keyframes cat-hop { 0% { transform: translateY(0); } 40% { transform: translateY(-9px) rotate(-3deg); } 100% { transform: translateY(0); } }
+@keyframes cat-hop { 40% { transform: translateY(-11px) rotate(-3deg); } }
+@keyframes cat-bob { 50% { transform: translateY(2.4px) rotate(var(--tilt)); } }
 @keyframes cat-no { 20% { transform: rotate(-7deg); } 45% { transform: rotate(7deg); } 70% { transform: rotate(-4deg); } 100% { transform: rotate(0); } }
+@keyframes tail-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(7deg); } }
+@keyframes ear-l { 0%, 92%, 100% { transform: rotate(0); } 94% { transform: rotate(-10deg); } 97% { transform: rotate(3deg); } }
+@keyframes ear-r { 0%, 90%, 100% { transform: rotate(0); } 93% { transform: rotate(9deg); } 96% { transform: rotate(-3deg); } }
+@keyframes zz-float { 0% { opacity: 0; transform: translate(0, 6px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -10px); } }
+@keyframes bang-pop { from { transform: translateY(8px) scale(0.4); opacity: 0; } }
+@keyframes paw-wave { 50% { transform: translate(8px, -16px) rotate(24deg); } }
+@keyframes heart-up { 0% { opacity: 0; transform: translateY(8px) scale(0.5); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px) scale(1.1); } }
+
+.login-caps { display: block; margin-top: 0.3rem; font-size: 0.76rem; color: var(--kc-amber); animation: login-rise 0.25s var(--ease-out); }
+.login-caps i { margin-right: 0.25rem; }
+
+/* Staff-only notice */
+.login-notice { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0 0 1.1rem; padding: 0.65rem 0.8rem; border: 1px solid color-mix(in srgb, var(--kc-amber) 35%, var(--kc-line)); border-radius: var(--kc-radius-sm); background: var(--kc-amber-soft); color: var(--kc-text); font-size: 0.78rem; line-height: 1.5; }
+.login-notice i { color: var(--kc-amber); font-size: 1.05rem; line-height: 1.3; }
+.login-notice p { margin: 0; color: var(--kc-muted); }
+.login-notice b { display: block; color: var(--kc-text); font-size: 0.82rem; }
 
 /* ── Entry / exit and the sign-in button ──────────────────── */
 body.is-ok .login-card { animation: login-out 0.7s var(--ease-out) 0.15s forwards; pointer-events: none; }
@@ -138,10 +176,10 @@ body.is-ok .login-card { animation: login-out 0.7s var(--ease-out) 0.15s forward
 @keyframes lb-pop { 0% { transform: scale(0.96); } 50% { transform: scale(1.04); } 100% { transform: scale(1); } }
 @keyframes lb-ring { 0% { opacity: 0.8; transform: scale(0.3); } 100% { opacity: 0; transform: scale(5); } }
 
-@media (max-width: 420px) { .login-cat { width: 7rem; margin-left: -3.5rem; } body.bo-login { padding-top: 4rem; } }
+@media (max-width: 420px) { .login-cat { width: 8.6rem; margin-left: -4.3rem; } body.bo-login { padding-top: 6rem; } }
 @media (prefers-reduced-motion: reduce) {
-  .login-card, .login-logo, .login-cat, .login-cat .eye, .login-bg::before, .lp, .login-brand > *, .login-field, .login-check, .login-submit, .login-foot,
-  .login-card.shake, .btn.login-submit.is-err, .btn.login-submit.is-ok, .btn.login-submit.is-ok::before, .lb-ic, .login-cat .cat-head { animation: none !important; }
+  .login-card, .login-logo, .login-cat, .login-cat .eye, .login-cat .cat-head, .login-cat .cat-tail, .login-cat .ear-l, .login-cat .ear-r, .login-cat .zz text, .login-bg::before, .lp, .login-brand > *, .login-notice, .login-field, .login-check, .login-submit, .login-foot,
+  .login-card.shake, .btn.login-submit.is-err, .btn.login-submit.is-ok, .btn.login-submit.is-ok::before, .lb-ic { animation: none !important; }
   .lb-ic { stroke-dashoffset: 0; }
   .lp { display: none; }
 }

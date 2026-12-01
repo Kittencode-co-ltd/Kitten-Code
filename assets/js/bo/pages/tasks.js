@@ -1,5 +1,6 @@
 // Tasks & projects (Asana-style): projects, board / list views, "my tasks", task drawer with checklist and comments.
 import { db, collection, doc, setDoc, updateDoc, deleteDoc, getDocs, onSnapshot, serverTimestamp } from '../core/firebase-config.js';
+import { burst } from '../core/fx.js';
 import { requireUser, esc, toast, isoDate, thDate, openModal, closeModal } from '../core/session.js';
 
 const $ = (id) => document.getElementById(id);
@@ -218,6 +219,7 @@ async function setStatus(t, s, order = Date.now()) {
     const bl = blockers(t);
     if (s !== 'todo' && t.status !== s && bl.length && !confirm(`งานนี้ต้องรอ "${bl.map((b) => b.title).join('", "')}" ให้เสร็จก่อน\nทำต่อเลยไหม?`)) return;
     const wasDone = t.status === 'done';
+    if (s === 'done' && !wasDone) burst(document.querySelector(`[data-chk="${t.id}"], .pm-card[data-id="${t.id}"], [data-dchk]`));
     await patch(t, { status: s, completedAt: s === 'done' ? today() : '', order });
     if (s === 'done' && !wasDone && t.repeat) spawnNext(t);
 }

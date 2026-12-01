@@ -21,29 +21,37 @@
 <body class="bo-login">
   <div class="login-bg" aria-hidden="true"><div class="login-paws"><i class="lp" style="--i:0;--x:8vw;--y:78vh;--r:70deg"></i><i class="lp" style="--i:1;--x:14vw;--y:70vh;--r:100deg"></i><i class="lp" style="--i:2;--x:21vw;--y:77vh;--r:72deg"></i><i class="lp" style="--i:3;--x:28vw;--y:69vh;--r:98deg"></i><i class="lp" style="--i:4;--x:35vw;--y:76vh;--r:74deg"></i><i class="lp" style="--i:5;--x:62vw;--y:24vh;--r:-110deg"></i><i class="lp" style="--i:6;--x:69vw;--y:31vh;--r:-80deg"></i><i class="lp" style="--i:7;--x:76vw;--y:23vh;--r:-108deg"></i><i class="lp" style="--i:8;--x:83vw;--y:30vh;--r:-78deg"></i><i class="lp" style="--i:9;--x:90vw;--y:22vh;--r:-106deg"></i></div></div>
   <main class="login-card" id="loginCard">
-    <svg class="login-cat" id="cat" viewBox="0 0 140 76" aria-hidden="true">
+    <svg class="login-cat" id="cat" viewBox="0 0 160 96" aria-hidden="true">
+      <g class="cat-tail"><path class="tail-o" d="M122 91 Q152 92 151 66 Q150 54 141 52"/><path class="tail-f" d="M122 91 Q152 92 151 66 Q150 54 141 52"/></g>
       <g class="cat-head">
-        <path class="fur" d="M33 40 L37 6 Q38 3 41 5 L62 22Z"/><path class="fur" d="M107 40 L103 6 Q102 3 99 5 L78 22Z"/>
-        <path class="ear" d="M42 14 L44 24 L54 22Z"/><path class="ear" d="M98 14 L96 24 L86 22Z"/>
-        <ellipse class="fur" cx="70" cy="50" rx="38" ry="26"/>
+        <g class="ear-l"><path class="fur" d="M34 54 Q29 22 40 10 Q44 6 49 10 L72 34Z"/><path class="ear" d="M43 22 Q45 19 48 23 L60 34 L45 40Z"/></g>
+        <g class="ear-r"><path class="fur" d="M126 54 Q131 22 120 10 Q116 6 111 10 L88 34Z"/><path class="ear" d="M117 22 Q115 19 112 23 L100 34 L115 40Z"/></g>
+        <ellipse class="fur" cx="80" cy="62" rx="50" ry="33"/>
+        <path class="stripe" d="M80 31 v10 M71 33 l2 9 M89 33 l-2 9 M31 62 l10 2 M33 71 l10 -1 M129 62 l-10 2 M127 71 l-10 -1"/>
+        <ellipse class="cream" cx="80" cy="75" rx="17" ry="11"/>
+        <ellipse class="blush" cx="44" cy="74" rx="7" ry="4"/><ellipse class="blush" cx="116" cy="74" rx="7" ry="4"/>
         <g class="cat-eyes">
-          <g class="eye"><ellipse class="eyeball" cx="55" cy="47" rx="4.2" ry="5.2"/><circle class="shine" cx="56.2" cy="45" r="1.4"/></g>
-          <g class="eye"><ellipse class="eyeball" cx="85" cy="47" rx="4.2" ry="5.2"/><circle class="shine" cx="86.2" cy="45" r="1.4"/></g>
+          <g class="eye"><ellipse class="iris" cx="60" cy="62" rx="7.4" ry="8.6"/><ellipse class="eyeball" cx="60" cy="62.8" rx="4.4" ry="6.2"/><circle class="shine" cx="57.8" cy="59.4" r="2.7"/><circle class="shine" cx="62.4" cy="65.4" r="1.2"/></g>
+          <g class="eye"><ellipse class="iris" cx="100" cy="62" rx="7.4" ry="8.6"/><ellipse class="eyeball" cx="100" cy="62.8" rx="4.4" ry="6.2"/><circle class="shine" cx="97.8" cy="59.4" r="2.7"/><circle class="shine" cx="102.4" cy="65.4" r="1.2"/></g>
         </g>
-        <g class="cat-shut"><path d="M50 48 Q55 52 60 48"/><path d="M80 48 Q85 52 90 48"/></g>
-        <g class="cat-joy"><path d="M50 50 Q55 43 60 50"/><path d="M80 50 Q85 43 90 50"/></g>
-        <path class="nose" d="M67 54.5 H73 L70 58Z"/>
-        <path class="mouth" d="M70 58 V60 Q66 63 63 60 M70 60 Q74 63 77 60"/>
-        <g class="whisk"><path d="M40 55 L24 52 M40 59 L25 61"/><path d="M100 55 L116 52 M100 59 L115 61"/></g>
+        <g class="cat-shut"><path d="M52 63 Q60 69 68 63"/><path d="M92 63 Q100 69 108 63"/></g>
+        <g class="cat-joy"><path d="M52 66 Q60 55 68 66"/><path d="M92 66 Q100 55 108 66"/></g>
+        <path class="nose" d="M76.8 70.4 H83.2 L80 74Z"/>
+        <path class="mouth" d="M80 74 V76.6 Q76 80.4 72.5 76.8 M80 76.6 Q84 80.4 87.5 76.8"/>
+        <g class="whisk"><path d="M38 72 L16 67 M38 77 L17 82"/><path d="M122 72 L144 67 M122 77 L143 82"/></g>
       </g>
-      <g class="cat-paw l"><ellipse class="fur" cx="50" cy="73" rx="10" ry="6.5"/><path class="toe" d="M46 74 v-3 M50 75 v-3 M54 74 v-3"/></g>
-      <g class="cat-paw r"><ellipse class="fur" cx="90" cy="73" rx="10" ry="6.5"/><path class="toe" d="M86 74 v-3 M90 75 v-3 M94 74 v-3"/></g>
+      <g class="cat-paw l"><ellipse class="fur" cx="56" cy="91" rx="12" ry="8"/><path class="toe" d="M51 92 v-3.6 M56 93.6 v-3.6 M61 92 v-3.6"/></g>
+      <g class="cat-paw r"><ellipse class="fur" cx="104" cy="91" rx="12" ry="8"/><path class="toe" d="M99 92 v-3.6 M104 93.6 v-3.6 M109 92 v-3.6"/></g>
+      <g class="zz"><text x="118" y="28">z</text><text x="128" y="17">z</text><text x="137" y="7">Z</text></g>
+      <g class="hearts"><path class="heart" d="M0 -3 C-4 -8 -10 -2 0 5 C10 -2 4 -8 0 -3Z" transform="translate(34 24)"/><path class="heart" d="M0 -3 C-4 -8 -10 -2 0 5 C10 -2 4 -8 0 -3Z" transform="translate(80 14)"/><path class="heart" d="M0 -3 C-4 -8 -10 -2 0 5 C10 -2 4 -8 0 -3Z" transform="translate(126 24)"/></g>
+      <text class="bang" x="80" y="20">!</text>
     </svg>
     <div class="login-brand">
       <div class="login-logo"><img src="../assets/img/LOGO-KittenCode.png" alt="KITTEN CODE"></div>
       <h1 style="--n:1">KITTEN CODE Co.,Ltd</h1>
       <p style="--n:2">บริษัท คิทเท่น โค้ด จำกัด · ระบบหลังบ้าน</p>
     </div>
+    <div class="login-notice" style="--n:3" role="note"><i class="bi bi-shield-lock"></i><p><b>สำหรับพนักงานบริษัทของเราเท่านั้น</b> ระบบนี้เก็บข้อมูลภายในของบริษัท ผู้ที่ไม่ได้รับอนุญาตไม่สามารถเข้าใช้งานได้</p></div>
 
     <form id="loginForm" onsubmit="event.preventDefault(); handleLogin();">
       <label class="login-field" style="--n:3">
@@ -56,6 +64,7 @@
           <input type="password" id="password" required autocomplete="current-password">
           <button type="button" class="pw-toggle" id="pwToggle" aria-label="แสดง/ซ่อนรหัสผ่าน"><i class="bi bi-eye"></i></button>
         </div>
+        <small class="login-caps" id="capsHint" hidden><i class="bi bi-capslock"></i> Caps Lock เปิดอยู่</small>
       </label>
       <label class="login-check" style="--n:5"><input type="checkbox" id="rememberMe"> จำชื่อผู้ใช้ไว้ในเครื่องนี้</label>
       <button type="submit" class="btn btn-primary login-submit" id="signInBtn" style="--n:6">เข้าสู่ระบบ</button>
@@ -156,8 +165,7 @@
         ok.classList.remove('busy'); ok.disabled = false; ok.classList.add('is-ok');
         ok.innerHTML = '<svg class="lb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> สำเร็จ';
         document.body.classList.add('is-ok');
-        window.catMood && window.catMood('happy');
-        document.getElementById('cat').classList.remove('shy');
+        window.catMood && window.catMood('happy'); document.getElementById('cat').classList.remove('shy');
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         setTimeout(() => { window.location.href = 'back-office.html#today'; }, reduce ? 0 : 650);
       } catch (error) {
@@ -170,29 +178,39 @@
       }
     };
   
-    // The cat: eyes follow the pointer / typing, covers its eyes for the password,
-    // looks happy on success and shakes its head on error.
+    // The cat: eyes and head follow the pointer, a nod for each key typed, paws over the eyes for the
+    // password, ears twitch, falls asleep when left alone, startled by Caps Lock, happy on success.
     const cat = document.getElementById('cat');
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const uEl = document.getElementById('username'), pEl = document.getElementById('password');
-    const look = (x, y) => { cat.style.setProperty('--lx', x.toFixed(2) + 'px'); cat.style.setProperty('--ly', y.toFixed(2) + 'px'); };
+    const uEl = document.getElementById('username'), pEl = document.getElementById('password'), caps = document.getElementById('capsHint');
+    const look = (x, y, tilt) => { cat.style.setProperty('--lx', x.toFixed(2) + 'px'); cat.style.setProperty('--ly', y.toFixed(2) + 'px'); if (tilt !== undefined) cat.style.setProperty('--tilt', tilt.toFixed(1) + 'deg'); };
+    let idleT = 0;
+    const wake = () => { if (cat.classList.contains('sleep')) cat.classList.remove('sleep'); clearTimeout(idleT); idleT = setTimeout(() => { if (!document.body.classList.contains('is-ok')) cat.classList.add('sleep'); }, 14000); };
+    wake();
+    ['keydown', 'pointerdown', 'focusin'].forEach((ev) => addEventListener(ev, wake));
     if (!calm && matchMedia('(pointer: fine)').matches) {
       let raf = 0;
       addEventListener('pointermove', (e) => {
+        wake();
         if (raf || cat.classList.contains('shy')) return;
         raf = requestAnimationFrame(() => {
           raf = 0;
           const r = cat.getBoundingClientRect();
           const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.65);
           const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260);
-          look(dx / d * 3 * k, dy / d * 2.2 * k);
+          look(dx / d * 3 * k, dy / d * 2.2 * k, Math.max(-5, Math.min(5, dx / 90)));
         });
       });
     }
-    uEl.addEventListener('focus', () => look(0, 2));
-    uEl.addEventListener('input', () => look(Math.max(-3, Math.min(3, (uEl.value.length - 8) * 0.45)), 2));
-    pEl.addEventListener('focus', () => { cat.classList.add('shy'); cat.classList.remove('peek'); });
-    pEl.addEventListener('blur', () => cat.classList.remove('shy'));
+    uEl.addEventListener('focus', () => look(0, 2.2, 0));
+    uEl.addEventListener('input', () => {
+      look(Math.max(-3, Math.min(3, (uEl.value.length - 8) * 0.45)), 2.2, Math.max(-4, Math.min(4, (uEl.value.length - 8) * 0.4)));
+      cat.classList.remove('bob'); void cat.getBoundingClientRect(); cat.classList.add('bob');
+    });
+    pEl.addEventListener('focus', () => { cat.classList.add('shy'); cat.classList.remove('peek'); look(0, 0, 0); });
+    pEl.addEventListener('blur', () => { cat.classList.remove('shy'); caps.hidden = true; cat.classList.remove('wow'); });
+    const capsCheck = (e) => { const on = !!(e.getModifierState && e.getModifierState('CapsLock')); caps.hidden = !on; cat.classList.toggle('wow', on); };
+    pEl.addEventListener('keydown', capsCheck); pEl.addEventListener('keyup', capsCheck);
     window.catMood = (m) => {
       cat.classList.remove('sad', 'happy');
       void cat.getBoundingClientRect();

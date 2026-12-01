@@ -1,6 +1,7 @@
 import { db, auth, onAuthStateChanged, collection, getDocs, doc, getDoc, setDoc, updateDoc, serverTimestamp, query, where } from '../core/firebase-config.js';
 
 import { COMPANY_INFO } from './company-info.js';
+import { burst } from '../core/fx.js';
 
 // Numbers count up softly (skipped for reduced motion or non-numeric text).
 function countTo(el, n) {
@@ -105,6 +106,7 @@ async function loadTasks(uid) {
             const b = ev.target.closest('[data-adv]');
             if (!b) return;
             b.disabled = true;
+            if (b.dataset.next === 'done') burst(b);
             try {
                 if (b.dataset.kind === 'pm') await updateDoc(doc(db, 'pm_tasks', b.dataset.adv), { status: b.dataset.next, completedAt: b.dataset.next === 'done' ? iso(new Date()) : '', updatedAt: serverTimestamp() });
                 else await setDoc(doc(db, 'calendar_events', b.dataset.adv), { status: b.dataset.next, updatedAt: serverTimestamp(), updatedBy: uid }, { merge: true });
