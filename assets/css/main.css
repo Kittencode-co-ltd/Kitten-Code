@@ -3453,7 +3453,7 @@ button.payment-method-card {
   left: 0;
   bottom: 0;
   width: 52%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9; /* the video thumbnail is 16:9, shown whole */
   border: 6px solid var(--background-color);
   border-radius: 22px;
   box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.45);
@@ -3463,6 +3463,11 @@ button.payment-method-card {
 
 .about-img-sub img {
   transition-delay: 0.25s;
+}
+
+/* no zoom on the video thumbnail at rest, so nothing at its edges is cut */
+.about-media.in-view .about-img-sub img {
+  transform: none;
 }
 
 .about-img:hover img {
