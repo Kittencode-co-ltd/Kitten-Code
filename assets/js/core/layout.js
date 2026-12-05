@@ -141,11 +141,12 @@
 
       '<div class="kc-foot-col kc-foot-brand" style="--i:0">' +
       '<a href="' + ROOT + 'index.html" class="kc-foot-logo">KITTEN CODE</a>' +
-      '<p data-i18n="footer.tagline">A registered digital agency from Phitsanulok, Thailand, building web, apps, AI and media.</p>' +
+      '<p data-i18n="footer.tagline">A registered digital agency in Thailand, building web, apps, AI and media.</p>' +
       '<div class="kc-foot-social">' +
       '<a href="https://www.facebook.com/people/Kitten-Code/61578657051567/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>' +
       '<a href="https://www.instagram.com/kitten.code/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>' +
       '<a href="https://www.tiktok.com/@kittencode.co.ltd" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>' +
+      '<a href="https://www.youtube.com/@KittenCode-co-ltd" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>' +
       '<a href="' + mail + '" aria-label="Email"><i class="bi bi-envelope"></i></a>' +
       '</div></div>' +
 

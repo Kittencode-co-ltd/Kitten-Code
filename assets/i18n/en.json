@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Kitten Code (คิทเท่น โค้ด) — Web, Mobile App, AI & Multimedia Agency in Thailand",
-    "description": "Kitten Code (KITTEN CODE Co.,Ltd.) is a registered digital agency in Phitsanulok, Thailand: custom web and mobile apps, chatbots, ERP/CRM/POS, data analytics, AI training and multimedia production."
+    "title": "KITTEN CODE (คิทเท่น โค้ด) — Web, Mobile App, AI & Multimedia Agency in Thailand",
+    "description": "KITTEN CODE Co.,Ltd. is a registered digital agency in Thailand: custom web and mobile apps, chatbots, ERP/CRM/POS, data analytics, AI training and multimedia production."
   },
   "nav": {
     "home": "Home",
@@ -190,7 +190,8 @@
           "Research consulting: research design, data and innovation projects",
           "IT infrastructure assessment",
           "Vendor & technology selection guidance",
-          "Ongoing company advisor on retainer"
+          "Ongoing company advisor on retainer",
+          "Help applying for NIA (National Innovation Agency) programmes: fit check, choosing a programme, documents and plan, with a registered NIA ISP expert"
         ]
       },
       "workshops": {
@@ -345,17 +346,17 @@
     "trust": "Trust & data care",
     "cta_title": "Have an idea in mind? Let’s talk.",
     "cta_text": "Tell us what you want to build. The first scoping call and budget estimate are free.",
-    "tagline": "A registered digital agency from Phitsanulok, Thailand, building web, apps, AI and media.",
+    "tagline": "A registered digital agency in Thailand, building web, apps, AI and media.",
     "rights": "All rights reserved.",
     "cookie_settings": "Cookie settings"
   },
   "images": {
     "hero_bg": "High-tech hero background image",
-    "about_thumb1": "Team of experts collaborating on digital development",
+    "about_thumb1": "KITTEN CODE office at night, with cats beside a laptop, books and a KITTEN CODE mug",
     "about_thumb2": "Video thumbnail for Kitten Code introduction",
-    "service_dev": "Coding interface representing software development",
-    "service_media": "Multimedia production and video editing equipment",
-    "service_consult": "Consultants in a strategic planning meeting",
+    "service_dev": "A cat in glasses and a KITTEN CODE hoodie writing code on a laptop",
+    "service_media": "Cats in KITTEN CODE hoodies filming, flying a drone, lighting and editing video",
+    "service_consult": "A cat in a KITTEN CODE hoodie presenting a consulting and training session to a room of cats",
     "bank_kbank": "KASIKORN BANK Logo",
     "bank_ktb": "KRUNGTHAI BANK Logo",
     "alipay_qr": "Alipay QR Code",
@@ -372,7 +373,8 @@
     "skill": "Skill",
     "experience": "Experience",
     "vision": "Vision",
-    "my_value": "Value I live by"
+    "my_value": "Value I live by",
+    "registered_expert": "Registered expert"
   },
   "profiles": {
     "advisor_1": {
@@ -403,7 +405,8 @@
         "Complex Problem Solving & Analytical Inquiry",
         "Empathy-Driven Leadership"
       ],
-      "vision": "To be a visionary developer who balances technical precision with the warmth of a cat servant. I am dedicated to constant self-evolution, using my curiosity to master new technologies. My goal is to create meaningful digital experiences while sharing the journey with my feline companions and growing every day."
+      "vision": "To be a visionary developer who balances technical precision with the warmth of a cat servant. I am dedicated to constant self-evolution, using my curiosity to master new technologies. My goal is to create meaningful digital experiences while sharing the journey with my feline companions and growing every day.",
+      "nia_isp": "Innovation Service Provider (ISP), National Innovation Agency (NIA): Data Science and Prediction"
     },
     "ceo": {
       "degree": "B.A. Social Development",
@@ -537,8 +540,10 @@
     },
     "team": {
       "issuer": "Team certifications",
-      "title": "Certified in AI education and practice",
-      "completion": "(certificate of completion)"
+      "title": "Certified in AI, data and innovation",
+      "completion": "(certificate of completion)",
+      "nia": "National Innovation Agency (NIA), Data Science and Prediction",
+      "nia_post": "See the post"
     },
     "verify": "Verify",
     "trust_cta": "How we look after your work and data",

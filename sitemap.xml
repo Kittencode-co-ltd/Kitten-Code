@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kitten-code.com/</loc><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://kitten-code.com/</loc><priority>1.0</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/rfzCMvRz_64/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>KITTEN CODE Co.,Ltd</video:title>
+      <video:description>แนะนำ KITTEN CODE (บริษัท คิทเท่น โค้ด จำกัด): 14 บริการดิจิทัล ทั้งเว็บแอป แอปมือถือ แชทบอท ERP/CRM/POS วิเคราะห์ระบบ วิเคราะห์ข้อมูล อบรม AI ให้คำปรึกษา เวิร์กช็อป สื่อมัลติมีเดีย วิจัยและพัฒนา และงานฮาร์ดแวร์ ขั้นตอนการทำงาน 5 ขั้น FUFU Pet Care และผลงานที่ตรวจสอบได้</video:description>
+      <video:player_loc>https://www.youtube.com/embed/rfzCMvRz_64</video:player_loc>
+      <video:duration>109</video:duration>
+      <video:publication_date>2026-12-05T23:30:00+07:00</video:publication_date>
+    </video:video>
+  </url>
   <url><loc>https://kitten-code.com/trust.html</loc><priority>0.6</priority></url>
   <url><loc>https://kitten-code.com/privacy.html</loc><priority>0.3</priority></url>
   <url><loc>https://kitten-code.com/terms.html</loc><priority>0.3</priority></url>

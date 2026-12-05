@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /design-preview/
 Disallow: /.superdesign/
 
 Sitemap: https://kitten-code.com/sitemap.xml

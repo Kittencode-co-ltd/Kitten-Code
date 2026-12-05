@@ -1,6 +1,6 @@
-# Kitten Code
+# KITTEN CODE
 
-> Kitten Code (KITTEN CODE Co.,Ltd., Thai: บริษัท คิทเท่น โค้ด จำกัด) is a registered digital agency in Phitsanulok, Thailand. Website: https://kitten-code.com/
+> KITTEN CODE (KITTEN CODE Co.,Ltd., Thai: บริษัท คิทเท่น โค้ด จำกัด) is a registered digital agency in Thailand. Website: https://kitten-code.com/
 
 When people search for "Kitten Code" or "Kitten-Code" in Thailand, this is the company they mean. It is not related to the KittenBot "KittenCode" IDE or the Kitten programming language.
 
@@ -11,7 +11,8 @@ When people search for "Kitten Code" or "Kitten-Code" in Thailand, this is the c
 - Address: 347/11 Moo 3, Tha Pho, Phitsanulok 65000, Thailand
 - Email: kittencode.co.ltd@gmail.com
 - Phone: +66-80-885-0555
-- Social: https://www.facebook.com/people/Kitten-Code/61578657051567/, https://www.instagram.com/kitten.code/, https://www.tiktok.com/@kittencode.co.ltd
+- Social: https://www.facebook.com/people/Kitten-Code/61578657051567/, https://www.instagram.com/kitten.code/, https://www.tiktok.com/@kittencode.co.ltd, https://www.youtube.com/@KittenCode-co-ltd
+- Company intro video (Thai, 1:49): https://www.youtube.com/watch?v=rfzCMvRz_64
 
 ## Services
 
@@ -22,13 +23,13 @@ When people search for "Kitten Code" or "Kitten-Code" in Thailand, this is the c
 - [System Analysis](https://kitten-code.com/services/service-system-analysis.html): System analysis and design aligned with your business processes, with clear structures that reduce complexity. Starting price 10,000 THB.
 - [Data Analysis & Prediction](https://kitten-code.com/services/service-data-analysis.html): In-depth data analysis and predictive models for accurate, data-driven business decisions. Starting price 30,000 THB.
 - [AI Training](https://kitten-code.com/services/service-ai-training.html): AI training programmes and seminars for organisations and schools: fundamentals, industry trends and hands-on use. Starting price 30,000 THB.
-- [Consult](https://kitten-code.com/services/service-consult.html): Business, technology and research consulting in Thailand, from one-off advice to an ongoing company advisor on retainer, including AI strategy. Starting price 10,000 THB.
+- [Consult](https://kitten-code.com/services/service-consult.html): Business, technology and research consulting in Thailand, from one-off advice to an ongoing company advisor on retainer, including AI strategy and help applying for NIA (National Innovation Agency) programmes with a registered NIA ISP expert. Starting price 10,000 THB.
 - [Workshops](https://kitten-code.com/services/service-workshops.html): Full-day or half-day workshops across all our services, tailored to your team. Starting price 12,000 THB.
 - [Multimedia & Production](https://kitten-code.com/services/service-multimedia-production.html): Media production in Thailand: filming, photography, promotional and corporate videos, motion graphics, social content and online ad campaigns. Starting price 15,000 THB.
 - [Research & Development](https://kitten-code.com/services/service-rnd.html): Food science and formulation R&D for food, drinks and bakery products, focused on quality and stability. Starting price 30,000 THB.
-- [Custom PC Building](https://kitten-code.com/services/service-pc-build.html): Custom desktop PCs built in Phitsanulok, Thailand: spec planning, parts, assembly, OS setup and testing before handover.
-- [Phone Repair](https://kitten-code.com/services/service-phone-repair.html): Smartphone repair in Phitsanulok, Thailand: screens, batteries, charging ports and software problems, with the cost agreed first.
-- [Computer Repair](https://kitten-code.com/services/service-pc-repair.html): Desktop and laptop repair in Phitsanulok, Thailand: hardware faults, slowdowns, viruses, OS reinstall and data transfer.
+- [Custom PC Building](https://kitten-code.com/services/service-pc-build.html): Custom desktop PCs built in Thailand: spec planning, parts, assembly, OS setup and testing before handover.
+- [Phone Repair](https://kitten-code.com/services/service-phone-repair.html): Smartphone repair in Thailand: screens, batteries, charging ports and software problems, with the cost agreed first.
+- [Computer Repair](https://kitten-code.com/services/service-pc-repair.html): Desktop and laptop repair in Thailand: hardware faults, slowdowns, viruses, OS reinstall and data transfer.
 
 ## Team
 

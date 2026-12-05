@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Kitten Code — SEO head generator for the public site.
+KITTEN CODE — SEO head generator for the public site.
 
 Writes, for every public page:
   * <title>, meta description, canonical, robots
@@ -26,9 +26,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://kitten-code.com/"  # served by Vercel; the old github.io address redirects here (scripts/redirect_pages.py)
 # The brand as people type it. Search engines read the WebSite/Organization "name" as the
-# site name, so it leads with "Kitten Code"; the legal name and other spellings follow.
-SITE = "Kitten Code"
-BRAND_ALT = ["KITTEN CODE", "KITTEN CODE Co.,Ltd.", "KittenCode", "Kitten-Code", "คิทเท่น โค้ด", "บริษัท คิทเท่น โค้ด จำกัด"]
+# site name, so it is the brand as the company writes it, "KITTEN CODE"; other spellings people type follow.
+SITE = "KITTEN CODE"
+BRAND_ALT = ["Kitten Code", "KITTEN CODE Co.,Ltd.", "KittenCode", "Kitten-Code", "คิทเท่น โค้ด", "บริษัท คิทเท่น โค้ด จำกัด"]
 OG_IMAGE = BASE + "assets/img/og-image.jpg"  # 1200x630, cut from hero-bg.jpg
 ORG_ID = BASE + "#organization"
 SITE_ID = BASE + "#website"
@@ -36,14 +36,14 @@ SITE_ID = BASE + "#website"
 ORG = {
     "@type": "Organization",
     "@id": ORG_ID,
-    "name": "Kitten Code",
+    "name": "KITTEN CODE",
     "legalName": "KITTEN CODE Co.,Ltd.",
     "alternateName": BRAND_ALT,
     "url": BASE,
     "logo": {"@type": "ImageObject", "url": BASE + "assets/img/LOGO-KittenCode.png", "width": 1080, "height": 1080},
     "image": OG_IMAGE,
     "description": (
-        "Kitten Code (KITTEN CODE Co.,Ltd., บริษัท คิทเท่น โค้ด จำกัด) is a registered Thai digital agency in Phitsanulok, Thailand, building custom web "
+        "KITTEN CODE Co.,Ltd. (บริษัท คิทเท่น โค้ด จำกัด) is a registered Thai digital agency building custom web "
         "applications, iOS and Android apps, chatbots, ERP/CRM/POS systems and data analytics, producing video and photography, "
         "running online ad campaigns, and offering AI training and business, technology and research consulting."
     ),
@@ -68,6 +68,7 @@ ORG = {
         "https://www.facebook.com/people/Kitten-Code/61578657051567/",
         "https://www.instagram.com/kitten.code/",
         "https://www.tiktok.com/@kittencode.co.ltd",
+        "https://www.youtube.com/@KittenCode-co-ltd",
     ],
     "contactPoint": {
         "@type": "ContactPoint",
@@ -80,10 +81,11 @@ ORG = {
         "Web application development", "Mobile app development", "Chatbot development",
         "ERP, CRM and POS systems", "System analysis", "Data analysis and prediction",
         "AI training", "Business consulting", "Technology consulting", "Research consulting",
+        "NIA innovation programme applications",
         "Multimedia production", "Photography", "Computer assembly", "Computer and phone repair", "Video production", "Online advertising", "Food R&D",
     ],
 }
-ORG_REF = {"@type": "Organization", "@id": ORG_ID, "name": "Kitten Code", "url": BASE}
+ORG_REF = {"@type": "Organization", "@id": ORG_ID, "name": "KITTEN CODE", "url": BASE}
 
 # ---- Services (descriptions and starting prices are the ones already published on each page)
 SERVICES = [
@@ -102,7 +104,7 @@ SERVICES = [
     ("services/service-ai-training.html", "AI Training", "AI Training",
      "AI training programmes and seminars for organisations and schools: fundamentals, industry trends and hands-on use. Starting price 30,000 THB.", 30000),
     ("services/service-consult.html", "Consult", "Business, Technology and Research Consulting",
-     "Business, technology and research consulting in Thailand, from one-off advice to an ongoing company advisor on retainer, including AI strategy. Starting price 10,000 THB.", 10000),
+     "Business, technology and research consulting in Thailand, from one-off advice to an ongoing company advisor on retainer, including AI strategy and help applying for NIA (National Innovation Agency) programmes with a registered NIA ISP expert. Starting price 10,000 THB.", 10000),
     ("services/service-workshops.html", "Workshops", "Workshops",
      "Full-day or half-day workshops across all our services, tailored to your team. Starting price 12,000 THB.", 12000),
     ("services/service-multimedia-production.html", "Multimedia & Production", "Media Production, Photography and Online Advertising",
@@ -110,11 +112,11 @@ SERVICES = [
     ("services/service-rnd.html", "Research & Development", "Food Research and Development",
      "Food science and formulation R&D for food, drinks and bakery products, focused on quality and stability. Starting price 30,000 THB.", 30000),
     ("services/service-pc-build.html", "Custom PC Building", "Computer Assembly",
-     "Custom desktop PCs built in Phitsanulok, Thailand: spec planning, parts, assembly, OS setup and testing before handover.", None),
+     "Custom desktop PCs built in Thailand: spec planning, parts, assembly, OS setup and testing before handover.", None),
     ("services/service-phone-repair.html", "Phone Repair", "Mobile Phone Repair",
-     "Smartphone repair in Phitsanulok, Thailand: screens, batteries, charging ports and software problems, with the cost agreed first.", None),
+     "Smartphone repair in Thailand: screens, batteries, charging ports and software problems, with the cost agreed first.", None),
     ("services/service-pc-repair.html", "Computer Repair", "Computer Repair",
-     "Desktop and laptop repair in Phitsanulok, Thailand: hardware faults, slowdowns, viruses, OS reinstall and data transfer.", None),
+     "Desktop and laptop repair in Thailand: hardware faults, slowdowns, viruses, OS reinstall and data transfer.", None),
 ]
 
 # ---- Team (names and roles as published on the home page; contact details deliberately left out)
@@ -131,11 +133,29 @@ TEAM = [
 # Placeholder pages with no real person yet: kept out of search and the sitemap.
 NOINDEX = []
 
-HOME_TITLE = "Kitten Code (คิทเท่น โค้ด) — Web, Mobile App, AI & Multimedia Agency in Thailand"
-HOME_DESC = ("Kitten Code (บริษัท คิทเท่น โค้ด จำกัด) is a registered digital agency in Phitsanulok, Thailand: "
+# The company intro video in the About section (YouTube). Facts only: what the video shows.
+VIDEO_ID = "rfzCMvRz_64"
+VIDEO = {
+    "@type": "VideoObject",
+    "@id": BASE + "#intro-video",
+    "name": "KITTEN CODE Co.,Ltd",
+    "description": ("แนะนำ KITTEN CODE (บริษัท คิทเท่น โค้ด จำกัด): 14 บริการดิจิทัล ทั้งเว็บแอป แอปมือถือ แชทบอท ERP/CRM/POS "
+                    "วิเคราะห์ระบบ วิเคราะห์ข้อมูล อบรม AI ให้คำปรึกษา เวิร์กช็อป สื่อมัลติมีเดีย วิจัยและพัฒนา และงานฮาร์ดแวร์ "
+                    "ขั้นตอนการทำงาน 5 ขั้น FUFU Pet Care และผลงานที่ตรวจสอบได้"),
+    "thumbnailUrl": [f"https://i.ytimg.com/vi/{VIDEO_ID}/maxresdefault.jpg", f"https://i.ytimg.com/vi/{VIDEO_ID}/hqdefault.jpg"],
+    "uploadDate": "2026-12-05T23:30:00+07:00",
+    "duration": "PT1M49S",
+    "embedUrl": f"https://www.youtube.com/embed/{VIDEO_ID}",
+    "url": f"https://www.youtube.com/watch?v={VIDEO_ID}",
+    "inLanguage": "th",
+    "publisher": {"@id": BASE + "#organization"},
+}
+
+HOME_TITLE = "KITTEN CODE (คิทเท่น โค้ด) — Web, Mobile App, AI & Multimedia Agency in Thailand"
+HOME_DESC = ("KITTEN CODE (บริษัท คิทเท่น โค้ด จำกัด) is a registered digital agency in Thailand: "
              "custom web and mobile apps, chatbots, ERP/CRM/POS, data analytics, AI training and multimedia production.")
-TRUST_TITLE = "Trust & Data Care — Kitten Code"
-TRUST_DESC = ("How Kitten Code works with clients, looks after your data and ideas, and the company facts you can "
+TRUST_TITLE = "Trust & Data Care — KITTEN CODE"
+TRUST_DESC = ("How KITTEN CODE works with clients, looks after your data and ideas, and the company facts you can "
               "verify: registration number, address and credentials.")
 
 
@@ -183,11 +203,11 @@ def head_block(title, desc, url, graph, og_type="website", image=OG_IMAGE, robot
 
 
 LEGAL = [
-    ("privacy.html", "Privacy Policy — Kitten Code",
+    ("privacy.html", "Privacy Policy — KITTEN CODE",
      "How KITTEN CODE Co.,Ltd. collects, uses and protects personal data under Thailand's PDPA, and how to use your rights."),
-    ("terms.html", "Terms & Conditions — Kitten Code",
+    ("terms.html", "Terms & Conditions — KITTEN CODE",
      "Terms for using kitten-code.com and working with KITTEN CODE Co.,Ltd.: quotations, payment, delivered work, repairs and liability."),
-    ("cookies.html", "Cookie Policy — Kitten Code",
+    ("cookies.html", "Cookie Policy — KITTEN CODE",
      "What kitten-code.com saves in your browser, why, and how to choose. No advertising or tracking cookies."),
 ]
 
@@ -243,8 +263,9 @@ def main():
         {"@type": "WebSite", "@id": SITE_ID, "url": BASE, "name": SITE, "alternateName": BRAND_ALT, "publisher": {"@id": ORG_ID},
          "inLanguage": ["en", "th", "zh-Hans", "ja", "ko"]},
         {"@type": "WebPage", "@id": BASE + "#webpage", "url": BASE, "name": HOME_TITLE, "description": HOME_DESC,
-         "isPartOf": {"@id": SITE_ID}, "about": {"@id": ORG_ID}, "primaryImageOfPage": OG_IMAGE},
-        {"@type": "OfferCatalog", "@id": BASE + "#services", "name": "Kitten Code services",
+         "isPartOf": {"@id": SITE_ID}, "about": {"@id": ORG_ID}, "primaryImageOfPage": OG_IMAGE, "video": {"@id": VIDEO["@id"]}},
+        VIDEO,
+        {"@type": "OfferCatalog", "@id": BASE + "#services", "name": "KITTEN CODE services",
          "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": st, "url": BASE + p}}
                              for p, _, st, _, _ in SERVICES]},
     ]
@@ -278,7 +299,7 @@ def main():
         if price:
             svc["offers"] = {"@type": "Offer", "url": url, "priceSpecification": {
                 "@type": "PriceSpecification", "minPrice": price, "priceCurrency": "THB"}}
-        title = f"{name} — Kitten Code Thailand"
+        title = f"{name} — KITTEN CODE Thailand"
         write_page(rel, head_block(title, desc, url, [
             ORG_REF, svc, crumbs(("Home", BASE), ("Services", BASE + "#services"), (name, url)),
         ]))
@@ -290,8 +311,8 @@ def main():
         person = {"@type": "Person", "name": name, "jobTitle": role, "worksFor": {"@id": ORG_ID}, "url": url}
         if img:
             person["image"] = BASE + img
-        title = f"{name} — {role} | Kitten Code"
-        desc = f"{name}, {role} at Kitten Code (KITTEN CODE Co.,Ltd.), a digital agency in Phitsanulok, Thailand: background, skills and the value they work by."
+        title = f"{name} — {role} | KITTEN CODE"
+        desc = f"{name}, {role} at KITTEN CODE Co.,Ltd., a digital agency in Thailand: background, skills and the value they work by."
         write_page(rel, head_block(title, desc, url, [
             ORG_REF,
             {"@type": "ProfilePage", "url": url, "name": title, "mainEntity": person},
@@ -300,19 +321,32 @@ def main():
         urls.append((url, "0.5"))
 
     for rel in NOINDEX:
-        write_page(rel, head_block("Team profile — Kitten Code", "Kitten Code team profile.", BASE + rel, [],
+        write_page(rel, head_block("Team profile — KITTEN CODE", "KITTEN CODE team profile.", BASE + rel, [],
                                    robots="noindex, follow"))
 
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f"  <url><loc>{u}</loc><priority>{p}</priority></url>" for u, p in urls]
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">']
+    for u, p in urls:
+        if u == BASE:  # the home page carries the intro video
+            sm += [f"  <url><loc>{u}</loc><priority>{p}</priority>",
+                   "    <video:video>",
+                   f"      <video:thumbnail_loc>{VIDEO['thumbnailUrl'][0]}</video:thumbnail_loc>",
+                   f"      <video:title>{esc(VIDEO['name'])}</video:title>",
+                   f"      <video:description>{esc(VIDEO['description'])}</video:description>",
+                   f"      <video:player_loc>{VIDEO['embedUrl']}</video:player_loc>",
+                   "      <video:duration>109</video:duration>",
+                   f"      <video:publication_date>{VIDEO['uploadDate']}</video:publication_date>",
+                   "    </video:video>",
+                   "  </url>"]
+        else:
+            sm.append(f"  <url><loc>{u}</loc><priority>{p}</priority></url>")
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
 
     # back-office/ and card.html carry their own noindex, so crawlers must still be allowed to read them.
-    # Design prototypes are not part of the site and must not compete with the real pages.
+    # Design-tool files are not part of the site and must not compete with the real pages.
     (ROOT / "robots.txt").write_text(
-        "User-agent: *\nAllow: /\nDisallow: /design-preview/\nDisallow: /.superdesign/\n\n"
+        "User-agent: *\nAllow: /\nDisallow: /.superdesign/\n\n"
         "Sitemap: " + BASE + "sitemap.xml\n", encoding="utf-8")
     write_llms_txt()
     print(f"updated {len(urls) + len(NOINDEX)} pages, sitemap with {len(urls)} URLs, llms.txt")
@@ -322,10 +356,10 @@ def write_llms_txt():
     """llms.txt (llmstxt.org): a plain summary for AI answer engines, built from the same facts as the pages."""
     a = ORG["address"]
     lines = [
-        "# Kitten Code",
+        "# KITTEN CODE",
         "",
-        "> Kitten Code (KITTEN CODE Co.,Ltd., Thai: บริษัท คิทเท่น โค้ด จำกัด) is a registered digital agency in "
-        "Phitsanulok, Thailand. Website: " + BASE,
+        "> KITTEN CODE (KITTEN CODE Co.,Ltd., Thai: บริษัท คิทเท่น โค้ด จำกัด) is a registered digital agency in "
+        "Thailand. Website: " + BASE,
         "",
         "When people search for \"Kitten Code\" or \"Kitten-Code\" in Thailand, this is the company they mean. "
         "It is not related to the KittenBot \"KittenCode\" IDE or the Kitten programming language.",
@@ -338,6 +372,7 @@ def write_llms_txt():
         f"- Email: {ORG['email']}",
         f"- Phone: {ORG['telephone']}",
         "- Social: " + ", ".join(ORG["sameAs"]),
+        f"- Company intro video (Thai, 1:49): {VIDEO['url']}",
         "",
         "## Services",
         "",
