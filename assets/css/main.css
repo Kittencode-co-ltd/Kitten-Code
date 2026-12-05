@@ -1250,7 +1250,7 @@ section,
 
 .feat-media {
   position: relative;
-  aspect-ratio: 16 / 11;
+  aspect-ratio: 16 / 9; /* the service photos are 16:9, so they show whole */
   overflow: hidden;
   isolation: isolate;
 }
@@ -1259,6 +1259,7 @@ section,
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 50%;
   transform: scale(1.08);
   transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -10853,4 +10854,9 @@ html[lang="th"] .pf-tag {
   font-size: 1.05rem;
   letter-spacing: 0;
   color: var(--kc-screen-ink);
+}
+
+/* the Development photo is 5:4: keep the cat's face and the sign in the 16:9 frame */
+.feat-media img[src*="services-1"] {
+  object-position: 50% 20%;
 }
