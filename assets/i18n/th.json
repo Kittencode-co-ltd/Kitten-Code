@@ -260,7 +260,8 @@
       "nav_label": "บริการของเรา",
       "what_we_offer": "บริการที่เราให้",
       "contact_cta": "ขอใบเสนอราคา",
-      "contact_cta_desc": "พร้อมเริ่มต้นแล้วหรือยัง? ติดต่อเราวันนี้เพื่อรับใบเสนอราคาที่ปรับแต่งพิเศษ"
+      "contact_cta_desc": "พร้อมเริ่มต้นแล้วหรือยัง? ติดต่อเราวันนี้เพื่อรับใบเสนอราคาที่ปรับแต่งพิเศษ",
+      "ready": "พร้อมเริ่มงานกับเราไหม?"
     }
   },
   "portfolio": {
@@ -284,7 +285,12 @@
       "fufu": "แอป FUFU Pet Care",
       "kitt_edge": "Kitt-EDGE",
       "yanil_jel": "YANIL JEL",
-      "td_pet": "เว็บไซต์ TD Pet Clinic"
+      "td_pet": "เว็บไซต์ TD Pet Clinic",
+      "copyright_chatbot": "ลิขสิทธิ์โปรแกรม Smart AI Veterinary Assistant Chatbot",
+      "copyright_partner": "ลิขสิทธิ์โปรแกรม FUFU Partner Portal: Pet Business Management System",
+      "ipmart": "IP MART SHOWBIZ 2026: Pitching ideas For IP SHOWBIZ 2025",
+      "iso_natchanon": "หลักสูตรการพัฒนาระบบการจัดการนวัตกรรมตามมาตรฐาน ISO 56001:2024 (Innovation Capability Building Program): ณัฐชนน จารุฑีฆัมพร",
+      "iso_pimsiree": "หลักสูตรการพัฒนาระบบการจัดการนวัตกรรมตามมาตรฐาน ISO 56001:2024 (Innovation Capability Building Program): พิมพ์สิริ อนุรักษ์ชนะชัย"
     }
   },
   "team": {
@@ -335,7 +341,10 @@
     "email_title": "อีเมลของเรา",
     "email_hint": "ส่งรายละเอียดงาน ขอใบเสนอราคา หรือสอบถาม",
     "follow_title": "ติดตามเรา",
-    "map_link": "เปิดใน Google Maps"
+    "map_link": "เปิดใน Google Maps",
+    "map_label": "แผนที่สำนักงาน",
+    "map_note": "แผนที่โหลดจาก OpenStreetMap ซึ่งจะเห็น IP address ของคุณ",
+    "map_show": "แสดงแผนที่"
   },
   "footer": {
     "useful_links": "ลิงก์ที่มีประโยชน์",
@@ -553,22 +562,29 @@
     "depa": {
       "highlight": "1 ใน 19 ดิจิทัลสตาร์ทอัพ",
       "title": "depa Digital Startup Fund",
-      "date": "ก.ค. 2569"
+      "date": "ก.ค. 2569",
+      "note": "ผ่านการคัดเลือกจากผู้สมัครทั่วประเทศ ในมาตรการ depa Digital Startup Fund ครั้งที่ 4 ประจำปี 2569",
+      "source": "ดูประกาศของ depa"
     },
     "ipmart": {
       "highlight": "1 ใน 10 ผลงานบนเวที Pitching",
       "title": "IP MART SHOWBIZ 2026",
-      "date": "ส.ค. 2569"
+      "date": "ส.ค. 2569",
+      "note": "FUFU Pet Care: Intelligent Pet Healthcare Ecosystem Platform ผ่านการคัดเลือกขึ้นเวที Pitching Ideas ณ โซน IP Mart ในงาน IP X Venture Rise Thailand 2026 อิมแพ็ค เมืองทองธานี",
+      "source": "ดูประกาศของ IP Mart"
     },
     "asean": {
       "highlight": "FUFU Pet Care",
-      "title": "ASEAN Digital Awards 2027: ผ่านการคัดเลือกเป็นผู้มีสิทธิ์นำเสนอผลงาน รอบคัดเลือกระดับประเทศ สาขา Digital Startup (depa)",
-      "date": "พ.ย. 2569"
+      "title": "ASEAN Digital Awards 2027: 1 ใน 14 ผลงาน สาขา Digital Startup ที่ผ่านเข้ารอบคัดเลือกระดับประเทศ (depa)",
+      "date": "พ.ย. 2569",
+      "note": "ประกาศโดยสำนักงานส่งเสริมเศรษฐกิจดิจิทัล (depa) เป็นรอบคัดเลือกตัวแทนประเทศไทยเพื่อประกวดระดับอาเซียน",
+      "source": "ดูประกาศของ depa"
     },
     "vote": {
       "highlight": "Popular Vote",
-      "title": "รางวัล Popular Vote กับ FUFU Pet Care",
-      "date": "มี.ค. 2569"
+      "title": "รางวัล Popular Vote กับ FUFU Pet Care ในโครงการ TED Youth Startup - IGNITE Forum 2026 ภาคอีสาน (TED Fund)",
+      "date": "มี.ค. 2569",
+      "note": "ขอขอบคุณผู้ให้การสนับสนุนอย่างเป็นทางการ TED Fellow: คณะบริหารธุรกิจและการบัญชี (KKBS) มหาวิทยาลัยขอนแก่น"
     }
   },
   "timeline": {
@@ -585,7 +601,7 @@
     },
     "t3": {
       "date": "มี.ค. 2569",
-      "text": "รางวัล Popular Vote กับ FUFU Pet Care"
+      "text": "รางวัล Popular Vote กับ FUFU Pet Care ใน TED Youth Startup - IGNITE Forum 2026 ภาคอีสาน"
     },
     "t4": {
       "date": "พ.ค. 2569",
@@ -601,7 +617,7 @@
     },
     "t7": {
       "date": "พ.ย. 2569",
-      "text": "จดแจ้งลิขสิทธิ์โปรแกรมครบ 4 ผลงาน และ FUFU ผ่านการคัดเลือกรอบระดับประเทศ ASEAN Digital Awards 2027"
+      "text": "จดแจ้งลิขสิทธิ์โปรแกรมครบ 4 ผลงาน และ FUFU เป็น 1 ใน 14 ผลงานที่ผ่านเข้ารอบคัดเลือกระดับประเทศ ASEAN Digital Awards 2027"
     }
   },
   "legal": {
@@ -715,7 +731,7 @@
     "pref_title": "การตั้งค่าเพิ่มเติม",
     "pref_desc": "จำเพลงประจำเว็บและคะแนนสูงสุดของเกม",
     "media_title": "สื่อภายนอก",
-    "media_desc": "เปิดวิดีโอ YouTube บนหน้าเว็บ YouTube อาจตั้งคุกกี้",
+    "media_desc": "เปิดวิดีโอ YouTube และแผนที่สำนักงานบนหน้าเว็บ YouTube อาจตั้งคุกกี้ และผู้ให้บริการแผนที่จะเห็น IP address ของคุณ",
     "always_on": "เปิดตลอด",
     "policy": "นโยบายคุกกี้"
   },
@@ -883,5 +899,15 @@
       "อุ๊ย เรื่องนี้เกินความรู้น้องไปหน่อยครับ 😺 ทีมงานช่วยตอบทางอีเมลได้นะครับ",
       "เรื่องนี้น้องยังตอบไม่ได้ครับ ลองพิมพ์คำอื่นดู หรือส่งอีเมลหาทีมงาน แล้วจะมีคนตัวจริงตอบกลับครับ"
     ]
+  },
+  "mail": {
+    "kicker": "ส่งอีเมลคุยงาน",
+    "title": "ส่งจากอีเมลที่คุณใช้อยู่",
+    "gmail": "Gmail",
+    "outlook": "Outlook / Hotmail",
+    "app": "แอปอีเมลในเครื่องนี้",
+    "copy": "คัดลอกอีเมล",
+    "copied": "คัดลอกแล้ว",
+    "body": "สวัสดีทีม KITTEN CODE\n\nชื่อ:\nบริษัท / หน่วยงาน:\nเบอร์โทร:\nสิ่งที่ต้องการ:\nงบประมาณ (ถ้ามี):\nต้องการใช้งานเมื่อ:\n\nขอบคุณครับ/ค่ะ"
   }
 }

@@ -91,7 +91,7 @@
     ['contact', 'contact.heading', ['contact.email_hint', 'contact.call_title', 'contact.address_title'], 'bi-envelope']
   ];
   var EXTRA_WORDS = {
-    contact: 'email mail kittencode.co.ltd@gmail.com phone call +66 080 885 0555 0808850555 phitsanulok พิษณุโลก อีเมล เบอร์ โทร',
+    contact: 'email mail kittencode.co.ltd@gmail.com phone call +66 080 885 0555 0808850555 083 330 3393 0833303393 phitsanulok พิษณุโลก อีเมล เบอร์ โทร',
     team: 'Pimsiree Supawit Chaiyakan Paphawadee Yanisa Chanon Patcharee Natchanon CEO CTO',
     product: 'FUFU Pet Care app แอป',
     payment: 'kbank kasikorn krungthai ktb alipay paypal bank transfer qr กสิกร กรุงไทย โอน',
@@ -1111,7 +1111,7 @@
           return p('contact') + '<p class="kc-msg-strong">kittencode.co.ltd@gmail.com<br>+66 80 885 0555</p>' + links([emailLink(), callLink()]);
         case 'where':
           return p('where') + links([{ label: t('chat.map_btn', 'Open map'), icon: 'bi-geo-alt', external: true,
-            href: 'https://www.google.com/maps/search/?api=1&query=347%2F11+Moo+3+Tha+Pho+Phitsanulok+65000+Thailand' }]);
+            href: 'https://www.google.com/maps/search/?api=1&query=16.768030%2C100.223462' }]);
         case 'process':
           return p('process') + '<ol class="kc-msg-steps">' + [1, 2, 3, 4, 5].map(function (n) {
             return '<li><strong>' + escapeHtml(t('process.s' + n + '.title', '')) + '</strong> ' + escapeHtml(t('process.s' + n + '.desc', '')) + '</li>';

@@ -260,7 +260,8 @@
       "nav_label": "Our Services",
       "what_we_offer": "What We Offer",
       "contact_cta": "Get a Quote",
-      "contact_cta_desc": "Ready to start your project? Contact us today for a custom quote."
+      "contact_cta_desc": "Ready to start your project? Contact us today for a custom quote.",
+      "ready": "Ready to start?"
     }
   },
   "portfolio": {
@@ -284,7 +285,12 @@
       "fufu": "FUFU Pet Care app",
       "kitt_edge": "Kitt-EDGE",
       "yanil_jel": "YANIL JEL",
-      "td_pet": "TD Pet Clinic website"
+      "td_pet": "TD Pet Clinic website",
+      "copyright_chatbot": "Copyright: Smart AI Veterinary Assistant Chatbot",
+      "copyright_partner": "Copyright: FUFU Partner Portal: Pet Business Management System",
+      "ipmart": "IP MART SHOWBIZ 2026: Pitching ideas For IP SHOWBIZ 2025",
+      "iso_natchanon": "ISO 56001:2024 (Innovation Capability Building Program): Natchanon Jaruteekampron",
+      "iso_pimsiree": "ISO 56001:2024 (Innovation Capability Building Program): Pimsiree Anurakchanachai"
     }
   },
   "team": {
@@ -335,7 +341,10 @@
     "email_title": "Email Us",
     "email_hint": "Project briefs, quotes and questions",
     "follow_title": "Follow us",
-    "map_link": "Open in Google Maps"
+    "map_link": "Open in Google Maps",
+    "map_label": "Office map",
+    "map_note": "The map loads from OpenStreetMap, which can see your IP address.",
+    "map_show": "Show map"
   },
   "footer": {
     "useful_links": "Useful Links",
@@ -553,22 +562,29 @@
     "depa": {
       "highlight": "1 of 19 digital startups",
       "title": "depa Digital Startup Fund",
-      "date": "Jul 2026"
+      "date": "Jul 2026",
+      "note": "Selected from applicants nationwide in the 4th depa Digital Startup Fund call of 2026",
+      "source": "See depa's announcement"
     },
     "ipmart": {
       "highlight": "1 of 10 on the pitching stage",
       "title": "IP MART SHOWBIZ 2026",
-      "date": "Aug 2026"
+      "date": "Aug 2026",
+      "note": "FUFU Pet Care: Intelligent Pet Healthcare Ecosystem Platform was selected for the Pitching Ideas stage in the IP Mart zone of IP X Venture Rise Thailand 2026 at IMPACT Muang Thong Thani",
+      "source": "See IP Mart's announcement"
     },
     "asean": {
       "highlight": "FUFU Pet Care",
-      "title": "ASEAN Digital Awards 2027: selected to present in the national selection round, Digital Startup category (depa)",
-      "date": "Nov 2026"
+      "title": "ASEAN Digital Awards 2027: 1 of 14 entries through to the national selection round, Digital Startup category (depa)",
+      "date": "Nov 2026",
+      "note": "Announced by the Digital Economy Promotion Agency (depa). This round selects Thailand's entries for the ASEAN-level awards",
+      "source": "See depa's announcement"
     },
     "vote": {
       "highlight": "Popular Vote",
-      "title": "Popular Vote award for FUFU Pet Care",
-      "date": "Mar 2026"
+      "title": "Popular Vote award for FUFU Pet Care at TED Youth Startup - IGNITE Forum 2026, Northeast region (TED Fund)",
+      "date": "Mar 2026",
+      "note": "With thanks to our official supporter, TED Fellow: Khon Kaen Business School (KKBS), Khon Kaen University"
     }
   },
   "timeline": {
@@ -585,7 +601,7 @@
     },
     "t3": {
       "date": "Mar 2026",
-      "text": "Popular Vote award for FUFU Pet Care"
+      "text": "Popular Vote award for FUFU Pet Care at TED Youth Startup - IGNITE Forum 2026, Northeast region"
     },
     "t4": {
       "date": "May 2026",
@@ -601,7 +617,7 @@
     },
     "t7": {
       "date": "Nov 2026",
-      "text": "4 software copyrights registered; FUFU selected for the ASEAN Digital Awards 2027 national round"
+      "text": "4 software copyrights registered; FUFU one of 14 entries in the ASEAN Digital Awards 2027 national round"
     }
   },
   "legal": {
@@ -715,7 +731,7 @@
     "pref_title": "Preferences",
     "pref_desc": "Remember the theme song and your best game score.",
     "media_title": "External media",
-    "media_desc": "Play our YouTube video on the page. YouTube may set cookies.",
+    "media_desc": "Play our YouTube video and show the office map on the page. YouTube may set cookies; the map providers see your IP address.",
     "always_on": "Always on",
     "policy": "Cookie Policy"
   },
@@ -883,5 +899,15 @@
       "Oops, that one's beyond what I know! 😺 The team can answer it by email.",
       "I don't have an answer for that yet. Try other words, or email the team and a real person will reply."
     ]
+  },
+  "mail": {
+    "kicker": "Email us",
+    "title": "Send from the email you use",
+    "gmail": "Gmail",
+    "outlook": "Outlook / Hotmail",
+    "app": "Mail app on this device",
+    "copy": "Copy address",
+    "copied": "Copied",
+    "body": "Hello KITTEN CODE team,\n\nName:\nCompany / organisation:\nPhone:\nWhat I need:\nBudget (if known):\nWhen I need it:\n\nThank you"
   }
 }

@@ -260,7 +260,8 @@
       "nav_label": "我们的服务",
       "what_we_offer": "服务内容",
       "contact_cta": "获取报价",
-      "contact_cta_desc": "准备好开始您的项目了吗？立即联系我们获取定制报价。"
+      "contact_cta_desc": "准备好开始您的项目了吗？立即联系我们获取定制报价。",
+      "ready": "准备好开始了吗？"
     }
   },
   "portfolio": {
@@ -284,7 +285,12 @@
       "fufu": "FUFU Pet Care 应用",
       "kitt_edge": "Kitt-EDGE",
       "yanil_jel": "YANIL JEL",
-      "td_pet": "TD Pet Clinic 网站"
+      "td_pet": "TD Pet Clinic 网站",
+      "copyright_chatbot": "软件著作权：Smart AI Veterinary Assistant Chatbot",
+      "copyright_partner": "软件著作权：FUFU Partner Portal: Pet Business Management System",
+      "ipmart": "IP MART SHOWBIZ 2026: Pitching ideas For IP SHOWBIZ 2025",
+      "iso_natchanon": "ISO 56001:2024 (Innovation Capability Building Program)：Natchanon Jaruteekampron",
+      "iso_pimsiree": "ISO 56001:2024 (Innovation Capability Building Program)：Pimsiree Anurakchanachai"
     }
   },
   "team": {
@@ -335,7 +341,10 @@
     "email_title": "发送邮件",
     "email_hint": "项目需求、报价与咨询",
     "follow_title": "关注我们",
-    "map_link": "在 Google 地图中打开"
+    "map_link": "在 Google 地图中打开",
+    "map_label": "办公室地图",
+    "map_note": "地图从 OpenStreetMap 加载，对方可以看到您的 IP 地址。",
+    "map_show": "显示地图"
   },
   "footer": {
     "useful_links": "快速链接",
@@ -553,22 +562,29 @@
     "depa": {
       "highlight": "19 家数字初创企业之一",
       "title": "depa Digital Startup Fund",
-      "date": "2026 年 7 月"
+      "date": "2026 年 7 月",
+      "note": "在 2026 年第 4 期 depa Digital Startup Fund 中从全国申请者中入选",
+      "source": "查看 depa 公告"
     },
     "ipmart": {
       "highlight": "路演舞台 10 强之一",
       "title": "IP MART SHOWBIZ 2026",
-      "date": "2026 年 8 月"
+      "date": "2026 年 8 月",
+      "note": "FUFU Pet Care：Intelligent Pet Healthcare Ecosystem Platform 入选 Pitching Ideas 路演，地点为 IMPACT 蒙通他尼 IP X Venture Rise Thailand 2026 展会 IP Mart 区",
+      "source": "查看 IP Mart 公告"
     },
     "asean": {
       "highlight": "FUFU Pet Care",
-      "title": "ASEAN Digital Awards 2027：入选国家级选拔赛路演资格，Digital Startup 类别（depa）",
-      "date": "2026 年 11 月"
+      "title": "ASEAN Digital Awards 2027：Digital Startup 类别 14 个入围作品之一，进入国家级选拔赛（depa）",
+      "date": "2026 年 11 月",
+      "note": "由泰国数字经济促进局（depa）公布。该环节选拔泰国代表参加东盟级别评选",
+      "source": "查看 depa 公告"
     },
     "vote": {
       "highlight": "Popular Vote",
-      "title": "FUFU Pet Care 获得 Popular Vote 奖",
-      "date": "2026 年 3 月"
+      "title": "FUFU Pet Care 荣获 TED Youth Startup - IGNITE Forum 2026 东北部赛区 Popular Vote 奖（TED Fund）",
+      "date": "2026 年 3 月",
+      "note": "感谢官方支持单位 TED Fellow：孔敬大学工商管理与会计学院（KKBS）"
     }
   },
   "timeline": {
@@ -585,7 +601,7 @@
     },
     "t3": {
       "date": "2026 年 3 月",
-      "text": "FUFU Pet Care 获得 Popular Vote 奖"
+      "text": "FUFU Pet Care 荣获 TED Youth Startup - IGNITE Forum 2026 东北部赛区 Popular Vote 奖"
     },
     "t4": {
       "date": "2026 年 5 月",
@@ -601,7 +617,7 @@
     },
     "t7": {
       "date": "2026 年 11 月",
-      "text": "完成 4 项软件著作权登记；FUFU 入选 ASEAN Digital Awards 2027 国家级选拔赛"
+      "text": "完成 4 项软件著作权登记；FUFU 成为 ASEAN Digital Awards 2027 国家级选拔赛 14 个入围作品之一"
     }
   },
   "legal": {
@@ -715,7 +731,7 @@
     "pref_title": "偏好设置",
     "pref_desc": "记住主题曲和游戏最高分。",
     "media_title": "外部媒体",
-    "media_desc": "在页面上播放 YouTube 视频，YouTube 可能会设置 Cookie。",
+    "media_desc": "在页面上播放我们的 YouTube 视频并显示办公室地图。YouTube 可能会设置 Cookie，地图服务商可以看到您的 IP 地址。",
     "always_on": "始终开启",
     "policy": "Cookie 政策"
   },
@@ -883,5 +899,15 @@
       "哎呀，这个超出我的知识范围了！😺 团队可以通过邮件回答。",
       "这个问题我暂时答不上来。换个说法试试，或者发邮件给团队，会有真人回复你。"
     ]
+  },
+  "mail": {
+    "kicker": "发邮件给我们",
+    "title": "用您常用的邮箱发送",
+    "gmail": "Gmail",
+    "outlook": "Outlook / Hotmail",
+    "app": "本设备的邮件应用",
+    "copy": "复制邮箱地址",
+    "copied": "已复制",
+    "body": "KITTEN CODE 团队您好，\n\n姓名：\n公司 / 机构：\n电话：\n需求：\n预算（如有）：\n希望完成时间：\n\n谢谢"
   }
 }

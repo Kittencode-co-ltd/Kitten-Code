@@ -63,6 +63,12 @@ ORG = {
         "postalCode": "65000",
         "addressCountry": "TH",
     },
+    "location": {
+        "@type": "Place",
+        "name": "KITTEN CODE office",
+        "geo": {"@type": "GeoCoordinates", "latitude": 16.768030, "longitude": 100.223462},
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=16.768030%2C100.223462",
+    },
     "areaServed": {"@type": "Country", "name": "Thailand"},
     "sameAs": [
         "https://www.facebook.com/people/Kitten-Code/61578657051567/",

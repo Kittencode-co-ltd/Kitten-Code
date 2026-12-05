@@ -2374,154 +2374,6 @@ section,
 }
 
 /*--------------------------------------------------------------
-# Service Details Section
---------------------------------------------------------------*/
-.service-details .services-list {
-  background-color: var(--surface-color);
-  padding: 10px 30px;
-  border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-  margin-bottom: 20px;
-}
-
-.service-details .services-list a {
-  display: block;
-  line-height: 1;
-  padding: 8px 0 8px 15px;
-  border-left: 3px solid
-    color-mix(in srgb, var(--default-color), transparent 70%);
-  margin: 20px 0;
-  color: color-mix(in srgb, var(--default-color), transparent 20%);
-  transition: 0.3s;
-}
-
-.service-details .services-list a.active {
-  color: var(--heading-color);
-  font-weight: 700;
-  border-color: var(--accent-color);
-}
-
-.service-details .services-list a:hover {
-  border-color: var(--accent-color);
-}
-
-.service-details .services-img {
-  margin-bottom: 20px;
-}
-
-.service-details h3 {
-  font-size: 26px;
-  font-weight: 700;
-}
-
-.service-details h4 {
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.service-details p {
-  font-size: 15px;
-}
-
-.service-details ul {
-  list-style: none;
-  padding: 0;
-  font-size: 15px;
-}
-
-.service-details ul li {
-  padding: 5px 0;
-  display: flex;
-  align-items: center;
-}
-
-.service-details ul i {
-  font-size: 20px;
-  margin-right: 8px;
-  color: var(--accent-color);
-}
-
-/*--------------------------------------------------------------
-# Starter Section Section
---------------------------------------------------------------*/
-.starter-section {
-  /* Add your styles here */
-}
-
-/*--------------------------------------------------------------
-# Service More Detail Button (Check Our Services Cards)
---------------------------------------------------------------*/
-.services-2 .service-more-detail {
-  display: inline-block;
-  color: var(--accent-color);
-  font-weight: 600;
-  font-size: 14px;
-  text-decoration: none;
-  position: relative;
-  z-index: 2;
-  transition: opacity 0.2s;
-}
-
-.services-2 .service-more-detail:hover {
-  opacity: 0.75;
-}
-
-/*--------------------------------------------------------------
-# Service Detail Sub-item Cards
---------------------------------------------------------------*/
-.service-details .service-sub-item {
-  background-color: var(--surface-color);
-  padding: 24px 20px;
-  border-radius: 8px;
-  border-left: 4px solid var(--accent-color);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
-  display: inline-block;
-  width: 100%;
-}
-
-.service-details .service-sub-item .sub-icon {
-  font-size: 26px;
-  color: var(--accent-color);
-  margin-bottom: 10px;
-}
-
-.service-details .service-sub-item h5 {
-  font-weight: 700;
-  font-size: 16px;
-  margin-bottom: 8px;
-}
-
-.service-details .service-sub-item p {
-  font-size: 14px;
-  color: color-mix(in srgb, var(--default-color), transparent 20%);
-  margin-bottom: 0;
-}
-
-.service-details .service-sub-item .sub-price {
-  color: var(--accent-color);
-  font-weight: 700;
-  font-size: 15px;
-  margin-top: 12px;
-  margin-bottom: 0;
-}
-
-.service-details .service-contact-btn {
-  display: inline-block;
-  background: var(--accent-color);
-  color: var(--contrast-color);
-  padding: 10px 28px;
-  border-radius: 25px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 15px;
-  transition: opacity 0.2s;
-}
-
-.service-details .service-contact-btn:hover {
-  opacity: 0.85;
-  color: var(--contrast-color);
-}
-
-/*--------------------------------------------------------------
 # i18n Language Switch Animation
 --------------------------------------------------------------*/
 .main {
@@ -2557,8 +2409,7 @@ section,
 .contact .info-item,
 .contact .php-email-form,
 .features .nav-link,
-.portfolio-details .portfolio-info,
-.service-details .services-list {
+.portfolio-details .portfolio-info {
   transition:
     background-color 0.35s ease,
     color 0.35s ease,
@@ -2693,11 +2544,6 @@ section,
 [data-theme="dark"] .portfolio-details .portfolio-info {
   box-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
   border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-/* ── Service details ──────────────────────────────────────── */
-[data-theme="dark"] .service-details .services-list {
-  border-color: rgba(255, 255, 255, 0.08);
 }
 
 /*--------------------------------------------------------------
@@ -3163,52 +3009,6 @@ html[lang="zh-Hans"] .hero.hero-minimal .hero-slogan,
 html[lang="ja"] .hero.hero-minimal .hero-slogan,
 html[lang="ko"] .hero.hero-minimal .hero-slogan {
   letter-spacing: 1px;
-}
-
-.minimal-tech-btn {
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  text-decoration: none;
-  padding: 16px 36px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.02);
-  border-radius: 0;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
-  overflow: hidden;
-  backdrop-filter: blur(5px);
-}
-
-.minimal-tech-btn::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 0%;
-  height: 2px;
-  background-color: var(--accent-color);
-  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.minimal-tech-btn:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.4);
-}
-
-.minimal-tech-btn:hover::after {
-  width: 100%;
-}
-
-.minimal-tech-btn i {
-  transition: transform 0.3s ease;
-}
-
-.minimal-tech-btn:hover i {
-  transform: translateX(4px);
 }
 
 /*--------------------------------------------------------------
@@ -5462,8 +5262,7 @@ html[lang="en"] .vision-local {
 }
 
 /* Buttons: a light sweep across on hover */
-.btn-kc,
-.service-details .service-contact-btn {
+.btn-kc {
   background-image: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
   background-size: 250% 100%;
   background-position: 150% 0;
@@ -5471,8 +5270,7 @@ html[lang="en"] .vision-local {
   transition: background-position 0.8s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.btn-kc:hover,
-.service-details .service-contact-btn:hover {
+.btn-kc:hover {
   background-position: -60% 0;
   transform: translateY(-2px);
   box-shadow: 0 12px 26px -12px var(--accent-color);
@@ -6070,37 +5868,6 @@ body.i18n-loading .main {
   gap: 14px;
   justify-content: center;
   flex-wrap: wrap;
-}
-
-.hero-mail-btn {
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  padding: 16px 30px;
-  background: var(--accent-color);
-  background-image: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
-  background-size: 250% 100%;
-  background-position: 150% 0;
-  background-repeat: no-repeat;
-  box-shadow: 0 12px 30px -12px var(--accent-color);
-  transition: background-position 0.8s ease, transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.hero-mail-btn:hover {
-  color: #fff;
-  background-position: -60% 0;
-  transform: translateY(-2px);
-  box-shadow: 0 18px 36px -12px var(--accent-color);
-}
-
-html[lang="th"] .hero-mail-btn,
-html[lang="zh-Hans"] .hero-mail-btn,
-html[lang="ja"] .hero-mail-btn,
-html[lang="ko"] .hero-mail-btn {
-  letter-spacing: 0.5px;
-  font-size: 0.9rem;
 }
 
 @media (max-width: 575px) {
@@ -7320,46 +7087,44 @@ html.kc-lock {
   }
 }
 
-/* theme song pill, bottom-left */
+/* theme song: a small round button, bottom-left, the same size as the game button.
+   Its name shows beside it only on hover; while the song plays the bars replace the icon. */
 .kc-music {
   position: fixed;
-  left: 20px;
-  bottom: 20px;
+  left: 24px;
+  bottom: 24px;
   z-index: 996;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  height: 46px;
-  padding: 0 18px 0 16px;
-  border-radius: 999px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
   border: 1px solid color-mix(in srgb, var(--default-color), transparent 86%);
   background: color-mix(in srgb, var(--surface-color), transparent 8%);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.35);
   color: var(--heading-color);
-  font-size: 0.85rem;
-  font-weight: 600;
   cursor: pointer;
   transition: border-color 0.25s, transform 0.25s;
 }
 
-.kc-music:hover {
+.kc-music:hover,
+.kc-music:focus-visible {
   border-color: color-mix(in srgb, var(--accent-color), transparent 50%);
   transform: translateY(-2px);
 }
 
 .kc-music .bi {
+  grid-area: 1 / 1;
   font-size: 1.05rem;
-}
-
-.kc-music.is-on .bi {
-  color: var(--accent-color);
 }
 
 /* four small bars that move only while the song plays */
 .kc-eq {
-  display: inline-flex;
+  grid-area: 1 / 1;
+  display: none;
   align-items: flex-end;
   gap: 2px;
   height: 14px;
@@ -7369,12 +7134,18 @@ html.kc-lock {
   width: 3px;
   height: 4px;
   border-radius: 2px;
-  background: color-mix(in srgb, var(--default-color), transparent 55%);
-  transition: background 0.25s;
+  background: var(--accent-color);
+}
+
+.kc-music.is-on .bi {
+  display: none;
+}
+
+.kc-music.is-on .kc-eq {
+  display: inline-flex;
 }
 
 .kc-music.is-on .kc-eq i {
-  background: var(--accent-color);
   animation: kcEq 0.9s ease-in-out infinite;
 }
 
@@ -7387,24 +7158,40 @@ html.kc-lock {
   50% { height: 14px; }
 }
 
+/* the song name: a quiet label to the right, on hover or keyboard focus only */
+.kc-music-name {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--heading-color);
+  color: var(--surface-color);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-6px, -50%);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.kc-music:hover .kc-music-name,
+.kc-music:focus-visible .kc-music-name {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (hover: none) {
+  .kc-music-name {
+    display: none;
+  }
+}
+
 @media (max-width: 575px) {
   .kc-music {
     left: 16px;
     bottom: 16px;
-    height: 46px;
-    width: 46px;
-    padding: 0;
-    justify-content: center;
-    gap: 0;
-  }
-
-  .kc-music .kc-music-name,
-  .kc-music .kc-eq {
-    display: none;
-  }
-
-  .kc-music.is-on .kc-eq {
-    display: none;
   }
 }
 
@@ -10864,4 +10651,1089 @@ html[lang="th"] .pf-tag {
 /* the Development photo is 5:4: keep the cat's face and the sign in the 16:9 frame */
 .feat-media img[src*="services-1"] {
   object-position: 50% 20%;
+}
+
+/*--------------------------------------------------------------
+# Service pages (svc-*), built by scripts/service_pages.py
+# A light hero that matches the home page (title, short lead,
+# price, quote by email, photo), then what we offer, how we work
+# and a sticky list of every service. Quiet motion only: text
+# rises in, the photo unveils, the step line draws itself.
+--------------------------------------------------------------*/
+.svc-page {
+  background: var(--background-color);
+}
+
+/* hero */
+.svc-hero {
+  padding: 150px 0 72px;
+  background: color-mix(in srgb, var(--default-color), transparent 97%);
+  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  overflow: hidden;
+}
+
+.svc-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 34px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+  color: color-mix(in srgb, var(--default-color), transparent 40%);
+}
+
+.svc-crumbs li + li::before {
+  content: "/";
+  margin-right: 8px;
+  color: color-mix(in srgb, var(--default-color), transparent 70%);
+}
+
+.svc-crumbs a {
+  color: inherit;
+}
+
+.svc-crumbs a:hover {
+  color: var(--accent-color);
+}
+
+.svc-crumbs .current {
+  color: var(--heading-color);
+}
+
+.svc-badge {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 22px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 60%);
+  color: var(--accent-color);
+  font-size: 1.6rem;
+}
+
+.svc-hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  color: var(--heading-color);
+}
+
+html[lang="th"] .svc-hero h1 {
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.svc-lead {
+  max-width: 34em;
+  margin: 0 0 18px;
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--default-color), transparent 15%);
+}
+
+.svc-price {
+  display: inline-block;
+  margin: 0 0 28px;
+  padding-left: 12px;
+  border-left: 3px solid var(--accent-color);
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+.svc-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+}
+
+.svc-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+.svc-cta-link .bi {
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.svc-cta-link:hover {
+  color: var(--accent-color);
+}
+
+.svc-cta-link:hover .bi {
+  transform: translateY(3px);
+}
+
+.svc-hero-img {
+  margin: 0;
+  aspect-ratio: 16 / 9; /* matches the service photos, so nothing is cut */
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -45px rgba(0, 0, 0, 0.45);
+}
+
+.svc-hero-img img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.svc-hero-img img[src*="services-1"] {
+  object-position: 50% 20%; /* the 5:4 development photo: keep the cat and the sign */
+}
+
+/* body */
+.svc-body {
+  padding: 80px 0 90px;
+}
+
+.svc-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 22px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent-color);
+}
+
+html[lang="th"] .svc-kicker,
+html[lang="zh"] .svc-kicker,
+html[lang="ja"] .svc-kicker,
+html[lang="ko"] .svc-kicker {
+  letter-spacing: 0.5px;
+}
+
+.svc-kicker::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--default-color), transparent 86%);
+}
+
+.svc-block {
+  margin-bottom: 64px;
+}
+
+/* what we offer: two columns of plain rows */
+.svc-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.svc-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+  background: var(--surface-color);
+  line-height: 1.55;
+  color: var(--heading-color);
+  transition: border-color 0.3s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.svc-features li .bi {
+  flex: none;
+  margin-top: 1px;
+  font-size: 1.15rem;
+  color: var(--accent-color);
+}
+
+.svc-features li:hover {
+  border-color: color-mix(in srgb, var(--accent-color), transparent 55%);
+  transform: translateY(-2px);
+}
+
+/* how we work: a vertical line with five steps */
+.svc-steps {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 34px;
+  list-style: none;
+}
+
+.svc-steps::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: color-mix(in srgb, var(--accent-color), transparent 70%);
+  transform-origin: top;
+}
+
+.svc-steps li {
+  position: relative;
+  padding-bottom: 26px;
+}
+
+.svc-steps li:last-child {
+  padding-bottom: 0;
+}
+
+.svc-step-dot {
+  position: absolute;
+  left: -34px;
+  top: 6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid var(--accent-color);
+  background: var(--background-color);
+}
+
+.svc-steps h3 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.svc-steps p {
+  margin: 0;
+  line-height: 1.65;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+}
+
+/* the closing contact card */
+.svc-cta-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 30px 32px;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+  border-left: 4px solid var(--accent-color);
+  background: var(--surface-color);
+}
+
+.svc-cta-card h2 {
+  margin: 0 0 6px;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.svc-cta-card p {
+  margin: 0;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+}
+
+.svc-cta-card .btn-kc {
+  flex: none;
+}
+
+/* every service, with the current one marked */
+.svc-nav {
+  position: sticky;
+  top: 110px;
+}
+
+.svc-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.svc-nav-list a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--default-color), transparent 15%);
+  transition: background 0.25s, color 0.25s, padding 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.svc-nav-list a .bi {
+  width: 20px;
+  text-align: center;
+  color: color-mix(in srgb, var(--default-color), transparent 45%);
+  transition: color 0.25s;
+}
+
+.svc-nav-list a:hover {
+  padding-left: 18px;
+  background: color-mix(in srgb, var(--default-color), transparent 95%);
+  color: var(--heading-color);
+}
+
+.svc-nav-list a.active {
+  background: color-mix(in srgb, var(--accent-color), transparent 90%);
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+.svc-nav-list a.active .bi,
+.svc-nav-list a:hover .bi {
+  color: var(--accent-color);
+}
+
+.svc-nav-list a.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent-color);
+}
+
+/* motion: rise in, unveil, draw (main.js adds .in-view) */
+.svc-hero-text > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.svc-hero.in-view .svc-hero-text > * {
+  opacity: 1;
+  transform: none;
+}
+
+.svc-hero.in-view .svc-hero-text > :nth-child(2) { transition-delay: 0.08s; }
+.svc-hero.in-view .svc-hero-text > :nth-child(3) { transition-delay: 0.16s; }
+.svc-hero.in-view .svc-hero-text > :nth-child(4) { transition-delay: 0.24s; }
+.svc-hero.in-view .svc-hero-text > :nth-child(5) { transition-delay: 0.32s; }
+
+.svc-hero-img {
+  clip-path: inset(0 0 100% 0 round 24px);
+  transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.2s;
+}
+
+.svc-hero-img img {
+  transform: scale(1.14);
+  transition: transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s;
+}
+
+.svc-hero.in-view .svc-hero-img {
+  clip-path: inset(0 0 0 0 round 24px);
+}
+
+.svc-hero.in-view .svc-hero-img img {
+  transform: scale(1.02);
+}
+
+.svc-block .svc-features li,
+.svc-block .svc-steps li {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s;
+}
+
+.svc-block.in-view .svc-features li,
+.svc-block.in-view .svc-steps li {
+  opacity: 1;
+  transform: none;
+}
+
+.svc-block.in-view .svc-features li:hover {
+  transform: translateY(-2px);
+}
+
+.svc-block .svc-features li:nth-child(2) { transition-delay: 0.06s; }
+.svc-block .svc-features li:nth-child(3) { transition-delay: 0.12s; }
+.svc-block .svc-features li:nth-child(4) { transition-delay: 0.18s; }
+.svc-block .svc-features li:nth-child(5) { transition-delay: 0.24s; }
+.svc-block .svc-features li:nth-child(6) { transition-delay: 0.3s; }
+.svc-block .svc-features li:nth-child(7) { transition-delay: 0.36s; }
+.svc-block .svc-features li:nth-child(n+8) { transition-delay: 0.42s; }
+.svc-block .svc-steps li { transition-delay: calc(0.2s + var(--i, 0) * 0.12s); }
+
+.svc-steps::before {
+  transform: scaleY(0);
+  transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
+}
+
+.svc-block.in-view .svc-steps::before {
+  transform: scaleY(1);
+}
+
+.svc-cta-card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.svc-cta-card.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+/* tablets and phones: one column of offers, the service list as two columns */
+@media (max-width: 991px) {
+  .svc-hero {
+    padding: 120px 0 56px;
+  }
+
+  .svc-nav {
+    position: static;
+  }
+
+  .svc-nav-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  .svc-features {
+    grid-template-columns: 1fr;
+  }
+
+  .svc-cta-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+  }
+
+  .svc-nav-list {
+    grid-template-columns: 1fr;
+  }
+
+  .svc-body {
+    padding: 56px 0 70px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-hero-text > *,
+  .svc-hero-img,
+  .svc-hero-img img,
+  .svc-block .svc-features li,
+  .svc-block .svc-steps li,
+  .svc-steps::before,
+  .svc-cta-card {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}
+
+/* service pages open on a light hero, so the header wears its scrolled (dark pill) look from the top */
+.service-details-page .header {
+  --background-color: rgba(14, 22, 30, 0.55);
+  top: 14px;
+  left: 0;
+  right: 0;
+  width: min(1140px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 6px 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 40px -18px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+}
+
+.service-details-page .header .header-inner {
+  padding-left: 22px;
+  padding-right: 10px;
+}
+
+.service-details-page .header .logo h1 {
+  font-size: 20px;
+}
+
+/* Office map under the contact sheet (contact-map.js). Until the visitor allows external
+   media or presses "Show map", a quiet card stands in; nothing loads from outside. */
+.kc-map {
+  position: relative;
+  height: 380px;
+  margin-top: 28px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 86%);
+  background: color-mix(in srgb, var(--default-color), transparent 96%);
+  isolation: isolate;
+}
+
+.kc-map-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.kc-map.is-live .kc-map-canvas {
+  opacity: 1;
+}
+
+.kc-map-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 24px;
+  text-align: center;
+  /* a faint street grid, drawn in CSS so nothing loads */
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--default-color), transparent 93%) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--default-color), transparent 93%) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+.kc-map.is-live .kc-map-cover {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.kc-map-cover > .bi {
+  font-size: 2rem;
+  color: var(--accent-color);
+}
+
+.kc-map-title {
+  margin: 0;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+.kc-map-note {
+  max-width: 30em;
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+}
+
+.kc-map.is-loading .kc-map-load {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.kc-map.is-failed .kc-map-load {
+  display: none;
+}
+
+/* the pin: the company logo in a round badge with an orange ring and a short pointer */
+.kc-pin span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--accent-color);
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.kc-pin span img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.kc-pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 53px;
+  margin-left: -8px;
+  border: 8px solid transparent;
+  border-top: 10px solid var(--accent-color);
+  border-bottom: 0;
+}
+
+/* Leaflet controls in the site's type and colours */
+.kc-map .leaflet-container {
+  font-family: var(--default-font);
+  background: color-mix(in srgb, var(--default-color), transparent 94%);
+}
+
+.kc-map .leaflet-bar a {
+  color: var(--heading-color);
+}
+
+.kc-map .leaflet-popup-content-wrapper {
+  border-radius: 12px;
+}
+
+.kc-map .leaflet-popup-content {
+  font-family: var(--default-font);
+  line-height: 1.5;
+}
+
+[data-theme="dark"] .kc-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.85) saturate(0.6);
+}
+
+[data-theme="dark"] .kc-map .leaflet-bar a {
+  background: #1f2731;
+  color: #e8edf2;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .kc-map .leaflet-control-attribution {
+  background: rgba(16, 21, 27, 0.75);
+  color: #aab4bf;
+}
+
+[data-theme="dark"] .kc-map .leaflet-control-attribution a {
+  color: #ffb08f;
+}
+
+@media (max-width: 575px) {
+  .kc-map {
+    height: 300px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Hero buttons: Get Started + Email
+  Same size and shape as the site's other buttons. They come in one
+  after the other, the outline button draws its orange edge on hover,
+  icons slide out and back in, and the email button sweeps a light
+  once when it arrives. No loops.
+--------------------------------------------------------------*/
+@property --hc-turn {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.minimal-tech-btn,
+.hero-mail-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 220px;
+  padding: 16px 30px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+  isolation: isolate;
+  overflow: hidden;
+  opacity: 0;
+  animation: hcIn 0.65s cubic-bezier(0.77, 0, 0.18, 1) forwards;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), translate 0.25s ease-out, background-color 0.35s, box-shadow 0.35s, color 0.35s;
+}
+
+/* the labels are decoded by hero-cta.js; keep the line from jumping while glyphs show */
+.minimal-tech-btn [data-i18n],
+.hero-mail-btn [data-i18n] {
+  display: inline-block;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.minimal-tech-btn .is-decoding,
+.hero-mail-btn .is-decoding {
+  overflow: hidden;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* a soft light that follows the pointer (hero-cta.js sets --mx / --my) */
+.minimal-tech-btn,
+.hero-mail-btn {
+  --mx: 50%;
+  --my: 50%;
+}
+
+.minimal-tech-btn {
+  background-image: radial-gradient(160px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.14), transparent 70%);
+}
+
+.hero-mail-btn {
+  background-image: radial-gradient(140px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.28), transparent 70%);
+}
+
+.minimal-tech-btn,
+.hero-mail-btn {
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.minimal-tech-btn { animation-delay: 0.9s; }
+.hero-mail-btn { animation-delay: 1.05s; }
+
+@keyframes hcIn {
+  0% { opacity: 1; transform: none; clip-path: inset(0 100% 0 0 round 50px); }
+  100% { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 50px); }
+}
+
+/* the two icons sit on top of each other: the first leaves, the second arrives */
+.hc-ico {
+  position: relative;
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.hc-ico i {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hc-ico i + i {
+  transform: translateX(-130%);
+}
+
+.minimal-tech-btn:hover .hc-ico i:first-child,
+.minimal-tech-btn:focus-visible .hc-ico i:first-child,
+.hero-mail-btn:hover .hc-ico i:first-child,
+.hero-mail-btn:focus-visible .hc-ico i:first-child {
+  transform: translateX(130%);
+}
+
+.minimal-tech-btn:hover .hc-ico i + i,
+.minimal-tech-btn:focus-visible .hc-ico i + i,
+.hero-mail-btn:hover .hc-ico i + i,
+.hero-mail-btn:focus-visible .hc-ico i + i {
+  transform: none;
+}
+
+/* Get Started: glass outline; on hover an orange edge runs once around it */
+.minimal-tech-btn {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.minimal-tech-btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from 0deg, var(--accent-color) var(--hc-turn), transparent 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: --hc-turn 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.minimal-tech-btn:hover,
+.minimal-tech-btn:focus-visible {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+.minimal-tech-btn:hover::before,
+.minimal-tech-btn:focus-visible::before {
+  --hc-turn: 360deg;
+}
+
+/* Email: solid orange, a light sweeps across once on arrival and on hover */
+.hero-mail-btn {
+  background-color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.7);
+}
+
+.hero-mail-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.32) 50%, transparent 65%);
+  transform: translateX(-110%);
+  animation: hcSweep 1s ease 1.7s 1 both;
+}
+
+.hero-mail-btn:hover::after,
+.hero-mail-btn:focus-visible::after {
+  animation: hcSweep 0.8s ease both;
+}
+
+@keyframes hcSweep {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(110%); }
+}
+
+.hero-mail-btn:hover,
+.hero-mail-btn:focus-visible {
+  color: #fff;
+  background-color: color-mix(in srgb, var(--accent-color), #000 8%);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -14px rgba(0, 0, 0, 0.8);
+}
+
+.minimal-tech-btn:active,
+.hero-mail-btn:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.1s;
+}
+
+.minimal-tech-btn:focus-visible,
+.hero-mail-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+html[lang="th"] .hero-mail-btn,
+html[lang="zh-Hans"] .hero-mail-btn,
+html[lang="ja"] .hero-mail-btn,
+html[lang="ko"] .hero-mail-btn,
+html[lang="th"] .minimal-tech-btn,
+html[lang="zh-Hans"] .minimal-tech-btn,
+html[lang="ja"] .minimal-tech-btn,
+html[lang="ko"] .minimal-tech-btn {
+  letter-spacing: 0.5px;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 575px) {
+  .minimal-tech-btn,
+  .hero-mail-btn {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .minimal-tech-btn,
+  .hero-mail-btn {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .hero-mail-btn::after {
+    animation: none !important;
+    display: none;
+  }
+
+  .minimal-tech-btn::before {
+    transition: none;
+  }
+}
+
+/*--------------------------------------------------------------
+# Email chooser (mail.js): opens from every company "Email us" button
+--------------------------------------------------------------*/
+.kc-mail {
+  width: min(420px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 86%);
+  border-radius: 20px;
+  background: var(--surface-color, #fff);
+  color: var(--default-color);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45);
+}
+
+.kc-mail[open] {
+  animation: kcMailIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kc-mail::backdrop {
+  background: rgba(10, 14, 20, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+@keyframes kcMailIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+}
+
+.kc-mail-box {
+  position: relative;
+  padding: 26px 24px 22px;
+}
+
+.kc-mail-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: color-mix(in srgb, var(--default-color), transparent 35%);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.kc-mail-x:hover {
+  background: color-mix(in srgb, var(--default-color), transparent 92%);
+  color: var(--heading-color);
+}
+
+.kc-mail-kicker {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--accent-color);
+}
+
+.kc-mail-title {
+  margin: 0 40px 6px 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.kc-mail-subject {
+  margin: 0 0 18px;
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--default-color), transparent 35%);
+}
+
+.kc-mail-list {
+  display: grid;
+  gap: 8px;
+}
+
+.kc-mail-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 86%);
+  border-radius: 12px;
+  color: var(--heading-color);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.kc-mail-opt span {
+  flex: 1;
+}
+
+.kc-mail-opt > i:first-child {
+  font-size: 1.1rem;
+  color: var(--accent-color);
+}
+
+.kc-mail-opt > i:last-child {
+  color: color-mix(in srgb, var(--default-color), transparent 45%);
+  transition: transform 0.25s;
+}
+
+.kc-mail-opt:hover,
+.kc-mail-opt:focus-visible {
+  border-color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color), transparent 94%);
+  color: var(--heading-color);
+}
+
+.kc-mail-opt:hover > i:last-child {
+  transform: translate(2px, -2px);
+}
+
+.kc-mail-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+}
+
+.kc-mail-copy code {
+  min-width: 0;
+  font-size: 0.8rem;
+  color: var(--default-color);
+  background: none;
+  word-break: break-all;
+}
+
+.kc-mail-copybtn {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 82%);
+  border-radius: 50px;
+  background: transparent;
+  color: var(--heading-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.kc-mail-copybtn:hover,
+.kc-mail-copybtn.is-done {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+[data-theme="dark"] .kc-mail {
+  background: #161c23;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-mail[open] {
+    animation: none;
+  }
+}
+
+/* a quieter line under an award title: when, where, who supported it */
+.rec-note {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+}
+
+/* TED Fund's mark is black type on clear; light it up on the dark theme */
+[data-theme="dark"] .rec-issuer img[src*="ted-fund"] {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* link to the organiser's own announcement */
+.rec-source {
+  align-self: flex-start;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-color), transparent 60%);
+  transition: border-color 0.2s;
+}
+
+.rec-source:hover {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
 }

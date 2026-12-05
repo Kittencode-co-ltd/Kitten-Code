@@ -156,7 +156,7 @@
 
       '<div class="kc-foot-col" style="--i:3"><h4 data-i18n="nav.contact">Contact</h4><ul class="kc-foot-contact">' +
       '<li><i class="bi bi-geo-alt"></i><span>347/11 M.3 Tha Pho,<br>Phitsanulok 65000, Thailand</span></li>' +
-      '<li><i class="bi bi-telephone"></i><a href="tel:+66808850555">+66 8 0885 0555</a></li>' +
+      '<li><i class="bi bi-telephone"></i><span><a href="tel:+66808850555">+66 8 0885 0555</a><br><a href="tel:+66833303393">+66 8 3330 3393</a></span></li>' +
       '<li><i class="bi bi-envelope"></i><a href="mailto:kittencode.co.ltd@gmail.com">kittencode.co.ltd@gmail.com</a></li>' +
       '</ul></div>' +
 

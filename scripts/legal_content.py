@@ -28,6 +28,7 @@ COOKIES = [
     ('i18n_*', 'necessary', 'เก็บข้อความแปลไว้ชั่วคราวให้หน้าเว็บโหลดเร็วขึ้น', 'Keeps translations for a moment so pages load faster', 'จนกว่าจะปิดแท็บ', 'Until you close the tab'),
     ('kc-music, kc-music-time', 'preferences', 'จำว่าคุณเปิดเพลงไว้หรือไม่ และเล่นต่อจากจุดเดิมเมื่อเปลี่ยนหน้า', 'Remembers whether the theme song is on and resumes it on the next page', 'จนกว่าจะล้างข้อมูลเบราว์เซอร์ / จนกว่าจะปิดแท็บ', 'Until you clear your browser data / until you close the tab'),
     ('kc-bughunt-best, kc-snake-best', 'preferences', 'จำคะแนนสูงสุดของเกมจับบั๊กและเกมงู', 'Remembers your best Bug Hunt and Snake scores', 'จนกว่าจะล้างข้อมูลเบราว์เซอร์', 'Until you clear your browser data'),
+    ('OpenStreetMap / Leaflet', 'media', 'เมื่อคุณเปิดแผนที่สำนักงาน ระบบโหลด Leaflet (unpkg) และภาพแผนที่ (OpenStreetMap) ซึ่งจะเห็น IP address ของคุณ ไม่ตั้งคุกกี้', 'When you open the office map, Leaflet (unpkg) and the map tiles (OpenStreetMap) load and see your IP address; no cookies are set', 'ไม่เก็บไว้ในเบราว์เซอร์', 'Nothing stored in your browser'),
     ('YouTube', 'media', 'เมื่อคุณเปิดวิดีโอแนะนำบริษัท YouTube (Google) อาจตั้งคุกกี้ของตนเอง', 'When you open our intro video, YouTube (Google) may set its own cookies', 'ตามนโยบายของ Google', 'Set by Google'),
     ('firebase:*', 'necessary', 'เฉพาะพนักงานที่เข้าสู่ระบบหลังบ้าน: รักษาสถานะการเข้าสู่ระบบ', 'Staff who sign in to the back office only: keeps them signed in', 'จนกว่าจะออกจากระบบ', 'Until they sign out'),
 ]
@@ -216,7 +217,7 @@ COOKIE_DOC = {
  ('kinds', 'ประเภทที่เราใช้',
   '<p><strong>จำเป็น</strong>: ทำให้เว็บไซต์ทำงานตามที่คุณเลือก เช่น จำภาษาและโหมดสี เปิดไว้ตลอดและปิดไม่ได้</p>'
   '<p><strong>การตั้งค่าเพิ่มเติม</strong>: จำว่าคุณเปิดเพลงไว้หรือไม่ และคะแนนสูงสุดของเกม</p>'
-  '<p><strong>สื่อภายนอก</strong>: เมื่อคุณเปิดวิดีโอแนะนำบริษัทบนหน้าเว็บ YouTube อาจตั้งคุกกี้ของตนเอง หากคุณปิดส่วนนี้ วิดีโอจะเปิดบน YouTube ในแท็บใหม่แทน</p>'),
+  '<p><strong>สื่อภายนอก</strong>: เมื่อคุณเปิดวิดีโอแนะนำบริษัทบนหน้าเว็บ YouTube อาจตั้งคุกกี้ของตนเอง ส่วนแผนที่สำนักงานจะโหลดจาก OpenStreetMap ซึ่งเห็น IP address ของคุณ หากคุณปิดส่วนนี้ วิดีโอจะเปิดบน YouTube ในแท็บใหม่แทน และแผนที่จะแสดงเมื่อคุณกด "แสดงแผนที่" เท่านั้น</p>'),
  ('table', 'รายการทั้งหมด', '{table}'),
  ('others', 'บริการภายนอกอื่น',
   '<p>ทุกหน้าโหลดฟอนต์จาก Google Fonts ซึ่ง Google จะได้รับ IP address ของคุณเพื่อส่งไฟล์ฟอนต์ โดยไม่ตั้งคุกกี้ '
@@ -238,7 +239,7 @@ COOKIE_DOC = {
  ('kinds', 'What we use',
   '<p><strong>Necessary</strong>: makes the site work the way you set it, such as remembering language and colour mode. Always on.</p>'
   '<p><strong>Preferences</strong>: remembers whether the theme song is on and your best game score.</p>'
-  '<p><strong>External media</strong>: when you open our intro video on the page, YouTube may set its own cookies. If you switch this off, the video opens on YouTube in a new tab instead.</p>'),
+  '<p><strong>External media</strong>: when you open our intro video on the page, YouTube may set its own cookies. The office map loads from OpenStreetMap, which see your IP address. If you switch this off, the video opens on YouTube in a new tab instead, and the map shows only when you press "Show map".</p>'),
  ('table', 'Full list', '{table}'),
  ('others', 'Other outside services',
   '<p>Every page loads fonts from Google Fonts, so Google receives your IP address to send the font files; no cookies are set. '

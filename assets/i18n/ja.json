@@ -260,7 +260,8 @@
       "nav_label": "サービス一覧",
       "what_we_offer": "提供内容",
       "contact_cta": "見積もりを依頼",
-      "contact_cta_desc": "プロジェクトを始める準備はできましたか？お見積もりはお気軽にお問い合わせください。"
+      "contact_cta_desc": "プロジェクトを始める準備はできましたか？お見積もりはお気軽にお問い合わせください。",
+      "ready": "始める準備はできましたか？"
     }
   },
   "portfolio": {
@@ -284,7 +285,12 @@
       "fufu": "FUFU Pet Care アプリ",
       "kitt_edge": "Kitt-EDGE",
       "yanil_jel": "YANIL JEL",
-      "td_pet": "TD Pet Clinic ウェブサイト"
+      "td_pet": "TD Pet Clinic ウェブサイト",
+      "copyright_chatbot": "著作権登録：Smart AI Veterinary Assistant Chatbot",
+      "copyright_partner": "著作権登録：FUFU Partner Portal: Pet Business Management System",
+      "ipmart": "IP MART SHOWBIZ 2026: Pitching ideas For IP SHOWBIZ 2025",
+      "iso_natchanon": "ISO 56001:2024 (Innovation Capability Building Program)：Natchanon Jaruteekampron",
+      "iso_pimsiree": "ISO 56001:2024 (Innovation Capability Building Program)：Pimsiree Anurakchanachai"
     }
   },
   "team": {
@@ -335,7 +341,10 @@
     "email_title": "メール",
     "email_hint": "ご依頼内容・お見積り・ご質問",
     "follow_title": "フォローする",
-    "map_link": "Google マップで開く"
+    "map_link": "Google マップで開く",
+    "map_label": "オフィスの地図",
+    "map_note": "地図は OpenStreetMap から読み込まれ、お客様の IP アドレスが相手に伝わります。",
+    "map_show": "地図を表示"
   },
   "footer": {
     "useful_links": "リンク",
@@ -553,22 +562,29 @@
     "depa": {
       "highlight": "デジタルスタートアップ 19 社のひとつ",
       "title": "depa Digital Startup Fund",
-      "date": "2026 年 7 月"
+      "date": "2026 年 7 月",
+      "note": "2026 年第 4 回 depa Digital Startup Fund で全国の応募者から選出",
+      "source": "depa の発表を見る"
     },
     "ipmart": {
       "highlight": "ピッチステージ 10 作品のひとつ",
       "title": "IP MART SHOWBIZ 2026",
-      "date": "2026 年 8 月"
+      "date": "2026 年 8 月",
+      "note": "FUFU Pet Care：Intelligent Pet Healthcare Ecosystem Platform が Pitching Ideas に選出。会場は IMPACT ムアントンターニー、IP X Venture Rise Thailand 2026 内の IP Mart ゾーン",
+      "source": "IP Mart の発表を見る"
     },
     "asean": {
       "highlight": "FUFU Pet Care",
-      "title": "ASEAN Digital Awards 2027：国内選考ラウンドでの発表資格を獲得、Digital Startup 部門（depa）",
-      "date": "2026 年 11 月"
+      "title": "ASEAN Digital Awards 2027：Digital Startup 部門で国内選考ラウンドに進んだ 14 作品の 1 つ（depa）",
+      "date": "2026 年 11 月",
+      "note": "タイ・デジタル経済振興庁（depa）が発表。ASEAN レベルの表彰に向けたタイ代表の選考ラウンド",
+      "source": "depa の発表を見る"
     },
     "vote": {
       "highlight": "Popular Vote",
-      "title": "FUFU Pet Care が Popular Vote 賞を受賞",
-      "date": "2026 年 3 月"
+      "title": "TED Youth Startup - IGNITE Forum 2026 東北部大会で FUFU Pet Care が Popular Vote 賞を受賞（TED Fund）",
+      "date": "2026 年 3 月",
+      "note": "公式サポーターの TED Fellow：コンケン大学 経営・会計学部（KKBS）に感謝いたします"
     }
   },
   "timeline": {
@@ -585,7 +601,7 @@
     },
     "t3": {
       "date": "2026 年 3 月",
-      "text": "FUFU Pet Care が Popular Vote 賞を受賞"
+      "text": "TED Youth Startup - IGNITE Forum 2026 東北部大会で FUFU Pet Care が Popular Vote 賞を受賞"
     },
     "t4": {
       "date": "2026 年 5 月",
@@ -601,7 +617,7 @@
     },
     "t7": {
       "date": "2026 年 11 月",
-      "text": "ソフトウェア著作権 4 件を登録。FUFU が ASEAN Digital Awards 2027 国内選考ラウンドに選出"
+      "text": "ソフトウェア著作権 4 件を登録。FUFU が ASEAN Digital Awards 2027 国内選考ラウンドの 14 作品に選出"
     }
   },
   "legal": {
@@ -715,7 +731,7 @@
     "pref_title": "設定の記憶",
     "pref_desc": "テーマソングとゲームのベストスコアを記憶します。",
     "media_title": "外部メディア",
-    "media_desc": "ページ上で YouTube 動画を再生します。YouTube が Cookie を設定する場合があります。",
+    "media_desc": "ページ上で YouTube 動画とオフィスの地図を表示します。YouTube は Cookie を設定する場合があり、地図の提供元には IP アドレスが伝わります。",
     "always_on": "常にオン",
     "policy": "Cookie ポリシー"
   },
@@ -883,5 +899,15 @@
       "おっと、それは私の知識を超えています！😺 チームがメールでお答えします。",
       "その質問にはまだ答えられません。別の言葉で試すか、チームにメールすると担当者が返信します。"
     ]
+  },
+  "mail": {
+    "kicker": "メールで相談",
+    "title": "お使いのメールから送信",
+    "gmail": "Gmail",
+    "outlook": "Outlook / Hotmail",
+    "app": "この端末のメールアプリ",
+    "copy": "アドレスをコピー",
+    "copied": "コピーしました",
+    "body": "KITTEN CODE ご担当者様\n\nお名前：\n会社 / 団体名：\n電話番号：\nご依頼内容：\nご予算（お決まりの場合）：\nご希望の時期：\n\nよろしくお願いいたします"
   }
 }
