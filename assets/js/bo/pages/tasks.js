@@ -6,7 +6,7 @@ import { requireUser, esc, toast, isoDate, thDate, openModal, closeModal } from 
 const $ = (id) => document.getElementById(id);
 const COLS = [['todo', 'รอทำ'], ['doing', 'กำลังทำ'], ['review', 'รอตรวจ'], ['done', 'เสร็จแล้ว']];
 const PRI = { low: 'ต่ำ', med: 'กลาง', high: 'สูง' };
-const COLORS = ['#b4530a', '#6b4aa8', '#2f7a3d', '#2b6cb0', '#c2255c', '#2b2118'];
+const COLORS = ['#e03f0f', '#6b4aa8', '#2f7a3d', '#2b6cb0', '#c2255c', '#273d4e'];
 const REPEAT = { '': 'ไม่ซ้ำ', daily: 'ทุกวัน', weekly: 'ทุกสัปดาห์', monthly: 'ทุกเดือน' };
 const LIMITS = { title: 200, notes: 3000, comment: 1000 };
 
@@ -195,7 +195,7 @@ function renderTl(a) {
     const head = days.map((d, i) => `<div class="pm-tl-d${isoDate(d) === t0 ? ' today' : ''}${d.getDay() === 0 || d.getDay() === 6 ? ' we' : ''}" style="grid-column:${i + 2}">${d.getDate() === 1 || i === 0 ? `<small>${d.toLocaleDateString('th-TH', { month: 'short' })}</small>` : ''}${d.getDate()}</div>`).join('');
     const rows = dated.sort((x, y) => sd(x).localeCompare(sd(y)) || byOrder(x, y)).map((t) => {
         const s0 = idx(sd(t)), e0 = Math.max(s0, idx(ed(t))), p = pj(t.projectId);
-        return `<div class="pm-tl-row"><button type="button" class="pm-tl-nm${t.status === 'done' ? ' done' : ''}" data-id="${esc(t.id)}" title="${esc(t.title)}">${blockers(t).length ? '<i class="bi bi-lock"></i> ' : ''}${esc(t.title)}</button><i class="pm-tl-bar${t.status === 'done' ? ' done' : ''}${isLate(t) ? ' late' : ''}" data-id="${esc(t.id)}" style="grid-column:${s0 + 2} / ${e0 + 3};--c:${esc(p ? p.color : '#b4530a')}"><span>${esc(thDate(sd(t)))}${ed(t) !== sd(t) ? ' – ' + esc(thDate(ed(t))) : ''}</span></i></div>`;
+        return `<div class="pm-tl-row"><button type="button" class="pm-tl-nm${t.status === 'done' ? ' done' : ''}" data-id="${esc(t.id)}" title="${esc(t.title)}">${blockers(t).length ? '<i class="bi bi-lock"></i> ' : ''}${esc(t.title)}</button><i class="pm-tl-bar${t.status === 'done' ? ' done' : ''}${isLate(t) ? ' late' : ''}" data-id="${esc(t.id)}" style="grid-column:${s0 + 2} / ${e0 + 3};--c:${esc(p ? p.color : '#e03f0f')}"><span>${esc(thDate(sd(t)))}${ed(t) !== sd(t) ? ' – ' + esc(thDate(ed(t))) : ''}</span></i></div>`;
     }).join('');
     const ti = Math.round((parseD(t0) - from) / dayMs);
     $('pm-body').innerHTML = `<div class="pm-tl" style="--n:${n}"><div class="pm-tl-grid"><div class="pm-tl-row pm-tl-hd"><div class="pm-tl-nm"></div>${head}</div>${rows}${ti >= 0 && ti < n ? `<i class="pm-tl-now" style="--i:${ti}"></i>` : ''}</div></div>${none.length ? `<p class="pm-hid" style="margin-top:0.6rem">ยังไม่มีวันที่ ${none.length} งาน (ไม่แสดงบนไทม์ไลน์)</p>` : ''}`;

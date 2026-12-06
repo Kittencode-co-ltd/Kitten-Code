@@ -141,6 +141,7 @@ function payload() {
     return o;
 }
 window.saveResume = () => doSave(false);
+window.kcResume = { payload: () => payload(), uid: () => uid };
 async function doSave(silent) {
     if (saving) return; if (!S.name.trim()) { if (!silent) toast('กรุณากรอกชื่อ–นามสกุลก่อนบันทึก', false); return; }
     saving = true; const btn = $('btn-save-cloud'); if (!silent) btn.disabled = true;

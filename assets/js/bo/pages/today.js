@@ -20,7 +20,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0
 function go(hash) {
     const inShell = window.parent !== window && window.parent.location.pathname.endsWith('back-office.html');
     if (inShell) window.parent.location.hash = '#' + hash;
-    else window.location.href = { calendar: 'calendar.html', financial: 'financial.html', 'document-record': 'document-record.html' }[hash] || hash + '.html';
+    else { const [page, type] = hash.split(':'); window.location.href = ({ qr: 'qr-gen.html' }[page] || page + '.html') + (type ? '?type=' + type : ''); }
 }
 document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-go]');
@@ -30,8 +30,8 @@ document.addEventListener('click', (e) => {
 });
 
 const PENDING = [
-    { col: 'quotations', label: 'ใบเสนอราคารออนุมัติ', status: 'Pending' },
-    { col: 'invoices', label: 'ใบแจ้งหนี้รอชำระ', status: 'Pending' },
+    { col: 'quotations', label: 'ใบเสนอราคารออนุมัติ', status: 'Pending', go: 'document-record:quotations' },
+    { col: 'invoices', label: 'ใบแจ้งหนี้รอชำระ', status: 'Pending', go: 'document-record:invoices' },
     { col: 'vouchers', label: 'ใบเบิก/ซื้อ/จ้างรออนุมัติ', status: 'Pending' }
 ];
 
@@ -56,6 +56,7 @@ onAuthStateChanged(auth, async (user) => {
     loadAnnouncement();
     loadTasks(user.uid);
     loadPending(isAdmin);
+    loadFlow();
 });
 
 async function loadAnnouncement() {
@@ -191,4 +192,38 @@ function showDailyValue() {
     const v = vals[dayOfYear % vals.length];
     box.innerHTML = `<span class="tv-letter">${esc(v.letter || '')}</span><div><small>ค่านิยมวันนี้ · KITTEN VALUES</small><b>${esc(v.en)}</b><p>${esc(v.th)}</p></div>`;
     box.hidden = false;
+}
+
+// Tiles lean toward the pointer, like picking up a card.
+(function lean() {
+    if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let el = null;
+    const reset = () => { if (el) { el.style.transform = ''; el = null; } };
+    document.addEventListener('pointermove', (e) => {
+        const t = e.target.closest && e.target.closest('.today-stat, .quick-grid a, .today-value');
+        if (t !== el) reset();
+        if (!t) return;
+        el = t; const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        t.style.transform = `perspective(700px) rotateX(${(-y * 4).toFixed(1)}deg) rotateY(${(x * 5).toFixed(1)}deg) translateY(-2px)`;
+    });
+    document.addEventListener('pointerleave', reset);
+})();
+
+// The finder lives in the shell; the big box on the home page opens it.
+document.getElementById('today-find').addEventListener('click', () => { const find = window.parent !== window && window.parent.KCFind; if (find) find(); });
+
+// Sales documents in the order they are made, with what is waiting at each step.
+async function loadFlow() {
+    const month = iso(new Date()).slice(0, 7);
+    const text = {
+        quotations: (rows) => `รออนุมัติ ${rows.filter((d) => (d.status || 'Pending') === 'Pending').length}`,
+        invoices: (rows) => `รอชำระ ${rows.filter((d) => (d.status || 'Pending') === 'Pending').length}`,
+        deliveries: (rows) => `เดือนนี้ ${rows.filter((d) => String(d.docDate || '').startsWith(month)).length}`,
+        receipts: (rows) => `เดือนนี้ ${rows.filter((d) => String(d.docDate || '').startsWith(month)).length}`
+    };
+    await Promise.all([...document.querySelectorAll('#flow li')].map(async (li) => {
+        const small = li.querySelector('small');
+        try { small.textContent = text[li.dataset.col]((await getDocs(collection(db, li.dataset.col))).docs.map((d) => d.data())); }
+        catch (e) { small.textContent = 'โหลดจำนวนไม่ได้'; }
+    }));
 }

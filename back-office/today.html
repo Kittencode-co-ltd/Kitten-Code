@@ -23,11 +23,7 @@
             <p id="today-date"></p>
         </section>
 
-        <section class="today-stats" id="today-stats">
-            <div class="today-stat"><i class="bi bi-people"></i><b id="st-team">–</b><span>ทีมเข้างานวันนี้</span></div>
-            <div class="today-stat"><i class="bi bi-check2-square"></i><b id="st-tasks">–</b><span>งานของฉันที่ค้าง</span></div>
-            <div class="today-stat"><i class="bi bi-file-earmark-text"></i><b id="st-docs">–</b><span>เอกสารที่ออกเดือนนี้</span></div>
-        </section>
+        <button type="button" class="today-find" id="today-find"><i class="bi bi-search"></i><span>อยากทำอะไร? เช่น ออกใบเสนอราคา ขอลา บีบอัดไฟล์</span></button>
 
         <div class="today-pair">
         <section class="today-card today-clock">
@@ -40,21 +36,17 @@
         </section>
 
         <section class="today-card">
-            <h2>ทางลัด</h2>
+            <h2>ทำบ่อย</h2>
             <div class="quick-grid">
+                <a href="#" data-go="tasks"><i class="bi bi-kanban"></i>เพิ่มงาน</a>
                 <a href="#" data-go="attendance"><i class="bi bi-calendar2-x"></i>ขอลางาน</a>
-                <a href="#" data-go="equipment"><i class="bi bi-camera-reels"></i>ยืม-คืนอุปกรณ์</a>
+                <a href="#" data-go="filetools"><i class="bi bi-file-earmark-zip"></i>บีบอัดไฟล์</a>
+                <a href="#" data-go="qr"><i class="bi bi-qr-code-scan"></i>สร้าง QR</a>
+                <a href="#" data-go="equipment"><i class="bi bi-camera-reels"></i>ยืมอุปกรณ์</a>
+                <a href="#" data-go="namecard"><i class="bi bi-person-vcard"></i>นามบัตร</a>
             </div>
-            <p class="task-meta" style="margin-top:.7rem">ออกเอกสารทุกชนิดได้จากปุ่ม “สร้างเอกสาร” มุมขวาบน</p>
         </section>
         </div>
-
-        <section class="today-value" id="today-value" hidden></section>
-
-        <section class="today-card" id="ann-card" hidden>
-            <h2>ประกาศล่าสุด <a href="#" data-go="announcements">ดูทั้งหมด</a></h2>
-            <div id="ann"></div>
-        </section>
 
         <div class="today-grid">
             <section class="today-card">
@@ -67,6 +59,30 @@
                 <div id="pending"><div class="today-empty">กำลังโหลด…</div></div>
             </section>
         </div>
+
+        <section class="today-card">
+            <h2>เส้นทางเอกสารขาย <a href="#" data-go="document-record">ทะเบียนเอกสาร</a></h2>
+            <ol class="flow" id="flow">
+                <li data-col="quotations"><span class="flow-n">1</span><b>ใบเสนอราคา</b><small>กำลังโหลด…</small><div><a href="#" class="btn btn-sm btn-primary" data-go="quotation">+ สร้าง</a><a href="#" class="flow-list" data-go="document-record:quotations">ดูรายการ</a></div></li>
+                <li data-col="invoices"><span class="flow-n">2</span><b>ใบแจ้งหนี้</b><small>กำลังโหลด…</small><div><a href="#" class="btn btn-sm" data-go="invoice">+ สร้าง</a><a href="#" class="flow-list" data-go="document-record:invoices">ดูรายการ</a></div></li>
+                <li data-col="deliveries"><span class="flow-n">3</span><b>ใบส่งของ</b><small>กำลังโหลด…</small><div><a href="#" class="btn btn-sm" data-go="delivery">+ สร้าง</a><a href="#" class="flow-list" data-go="document-record:deliveries">ดูรายการ</a></div></li>
+                <li data-col="receipts"><span class="flow-n">4</span><b>ใบเสร็จรับเงิน</b><small>กำลังโหลด…</small><div><a href="#" class="btn btn-sm" data-go="receipt">+ สร้าง</a><a href="#" class="flow-list" data-go="document-record:receipts">ดูรายการ</a></div></li>
+            </ol>
+            <p class="task-meta flow-tip">มีเอกสารขั้นก่อนหน้าอยู่แล้ว ให้เปิดจาก "ดูรายการ" แล้วทำเอกสารขั้นถัดไปต่อ ไม่ต้องกรอกใหม่</p>
+        </section>
+
+        <section class="today-card" id="ann-card" hidden>
+            <h2>ประกาศล่าสุด <a href="#" data-go="company">ดูทั้งหมด</a></h2>
+            <div id="ann"></div>
+        </section>
+
+        <section class="today-stats" id="today-stats">
+            <div class="today-stat"><i class="bi bi-people"></i><b id="st-team">–</b><span>ทีมเข้างานวันนี้</span></div>
+            <div class="today-stat"><i class="bi bi-check2-square"></i><b id="st-tasks">–</b><span>งานของฉันที่ค้าง</span></div>
+            <div class="today-stat"><i class="bi bi-file-earmark-text"></i><b id="st-docs">–</b><span>เอกสารที่ออกเดือนนี้</span></div>
+        </section>
+
+        <section class="today-value" id="today-value" hidden></section>
     </div>
     <script type="module" src="../assets/js/bo/pages/today.js"></script>
 </body>

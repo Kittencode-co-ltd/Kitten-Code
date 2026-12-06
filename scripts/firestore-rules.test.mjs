@@ -174,6 +174,23 @@ await t('CV with a bad density is refused', () => assertFails(setDoc(doc(staff, 
 await t('CV with an unknown template is refused', () => assertFails(setDoc(doc(staff, 'resumes/staff'), { ...cv, template: 'evil' })));
 await t('staff deletes own CV', () => assertSucceeds(deleteDoc(doc(staff, 'resumes/staff'))));
 
+console.log('CV share links');
+const tok = 'Ab3Ab3Ab3Ab3Ab3Ab3Ab3Ab3', soon = new Date(Date.now() + 7 * 864e5);
+const share = { uid: 'staff', template: 'brand', name: 'ทดสอบ', email: 's@x.co', expiresAt: soon, updatedAt: serverTimestamp() };
+await t('staff creates a share link', () => assertSucceeds(setDoc(doc(staff, `cv_shares/${tok}`), share)));
+await t('anyone with the link opens it', () => assertSucceeds(getDoc(doc(anon, `cv_shares/${tok}`))));
+await t('nobody outside can list share links', () => assertFails(getDocs(collection(anon, 'cv_shares'))));
+await t('staff cannot list other people\'s links', () => assertFails(getDocs(collection(staff2, 'cv_shares'))));
+await t('owner lists own links', () => assertSucceeds(getDocs(query(collection(staff, 'cv_shares'), where('uid', '==', 'staff')))));
+await t('a short token is refused', () => assertFails(setDoc(doc(staff, 'cv_shares/short'), share)));
+await t('an expiry in the past is refused', () => assertFails(setDoc(doc(staff, 'cv_shares/Cd4Cd4Cd4Cd4Cd4Cd4Cd4Cd4'), { ...share, expiresAt: new Date(Date.now() - 1000) })));
+await t('an expiry beyond 92 days is refused', () => assertFails(setDoc(doc(staff, 'cv_shares/Ef5Ef5Ef5Ef5Ef5Ef5Ef5Ef5'), { ...share, expiresAt: new Date(Date.now() + 120 * 864e5) })));
+await t('unknown fields are refused in a share', () => assertFails(setDoc(doc(staff, 'cv_shares/Gh6Gh6Gh6Gh6Gh6Gh6Gh6Gh6'), { ...share, role: 'admin' })));
+await t('someone else cannot change or remove a share', async () => { await assertFails(updateDoc(doc(staff2, `cv_shares/${tok}`), { name: 'x' })); await assertFails(deleteDoc(doc(staff2, `cv_shares/${tok}`))); });
+await t('an expired share is closed to the public', async () => { await env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'cv_shares/Jk7Jk7Jk7Jk7Jk7Jk7Jk7Jk7'), { uid: 'staff', name: 'x', expiresAt: new Date(Date.now() - 1000) })); await assertFails(getDoc(doc(anon, 'cv_shares/Jk7Jk7Jk7Jk7Jk7Jk7Jk7Jk7'))); });
+await t('owner closes the link', () => assertSucceeds(deleteDoc(doc(staff, `cv_shares/${tok}`))));
+await t('a public visitor reads nothing else in the back office', async () => { for (const c of ['users', 'resumes', 'quotations', 'invoices', 'fin_transactions', 'attendance', 'pm_tasks', 'contracts']) await assertFails(getDocs(collection(anon, c))); });
+
 console.log('Business cards');
 const card = { uid: 'staff', published: true, name: 'ทดสอบ', position: 'dev', accent: 'blue', updatedAt: serverTimestamp() };
 await t('staff creates own card', () => assertSucceeds(setDoc(doc(staff, 'cards/somchai'), card)));

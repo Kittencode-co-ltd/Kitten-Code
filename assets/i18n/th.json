@@ -344,7 +344,9 @@
     "map_link": "เปิดใน Google Maps",
     "map_label": "แผนที่สำนักงาน",
     "map_note": "แผนที่โหลดจาก OpenStreetMap ซึ่งจะเห็น IP address ของคุณ",
-    "map_show": "แสดงแผนที่"
+    "map_show": "แสดงแผนที่",
+    "reach_title": "เล่าให้เราฟังว่าคุณอยากสร้างอะไร",
+    "call_now": "โทรหาเรา"
   },
   "footer": {
     "useful_links": "ลิงก์ที่มีประโยชน์",

@@ -403,3 +403,15 @@ body.bo-page > *:not(script):not(style):not(.kc-fab-group):not(.modal-overlay):n
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .btn:hover, .kc-fab:hover, .row-btn:hover, .cert-card:hover, .eq-card:hover { transform: none !important; }
 }
+
+/* Primary actions use the public site's orange; ink (slate) stays for dark blocks */
+.btn-primary, .btn-success, .btn-add, .btn-save-evt, .kc-btn-primary, .kc-fab, .btn-print, .btn-studio-primary, .header-create {
+  background-color: var(--kc-primary); border-color: var(--kc-primary); color: var(--kc-on-primary);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--kc-primary) 62%, #000);
+}
+.btn-primary:hover:not(:disabled), .btn-success:hover:not(:disabled), .btn-add:hover, .btn-save-evt:hover, .kc-btn-primary:hover, .kc-fab:hover, .btn-print:hover, .btn-studio-primary:hover, .header-create:hover {
+  background-color: color-mix(in srgb, var(--kc-primary) 90%, #000); box-shadow: 0 3px 0 color-mix(in srgb, var(--kc-primary) 62%, #000);
+}
+.btn-primary:active:not(:disabled), .btn-success:active:not(:disabled), .btn-add:active, .btn-save-evt:active, .kc-btn-primary:active, .kc-fab:active, .btn-print:active, .btn-studio-primary:active, .header-create:active { box-shadow: 0 0 0 transparent; }
+.btn-primary:disabled { box-shadow: none; }
+h1, h2, h3, .page-title, .modal-title { font-family: var(--kc-font-head); }

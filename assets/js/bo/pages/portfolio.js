@@ -8,7 +8,7 @@ const $ = (id) => document.getElementById(id);
 const BASIC = [['name', 'ชื่อ–นามสกุล *', 'text', 1, 80], ['headline', 'ตำแหน่ง / หัวข้อแนะนำตัว', 'text', 1, 120], ['bio', 'แนะนำตัวสั้นๆ', 'textarea', 1, 600], ['email', 'อีเมล', 'email', 0, 100], ['phone', 'เบอร์โทร', 'tel', 0, 30],
     ['website', 'เว็บไซต์', 'text', 0, 200], ['linkedin', 'LinkedIn', 'text', 0, 200], ['github', 'GitHub / Behance', 'text', 0, 200], ['skills', 'ทักษะ (คั่นด้วยจุลภาค)', 'text', 1, 400]];
 const ITEM_F = [['title', 'ชื่อผลงาน', 'text', 1, 100], ['role', 'บทบาท', 'text', 0, 80], ['year', 'ปี', 'text', 0, 20], ['link', 'ลิงก์ผลงาน', 'text', 1, 200], ['tags', 'แท็ก (คั่นด้วยจุลภาค)', 'text', 1, 120], ['desc', 'รายละเอียด', 'textarea', 1, 500]];
-const AC_BG = { blue: '#0a72e8', violet: '#5b3cc4', green: '#16803c', amber: '#a15c00', rose: '#c2255c', ink: '#1c1b19' };
+const AC_BG = { brand: '#ff4a17', blue: '#0a72e8', violet: '#5b3cc4', green: '#16803c', amber: '#a15c00', rose: '#c2255c', ink: '#1c1b19' };
 const BASE = new URL('../folio.html', location.href);
 const urlOf = (slug) => `${BASE.origin}${BASE.pathname}?u=${slug}`;
 const draftKey = () => `kc_folio_draft_${uid}`;

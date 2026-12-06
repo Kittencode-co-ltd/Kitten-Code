@@ -110,6 +110,9 @@ const VOUCHER_NEXT = {
 
 document.addEventListener('DOMContentLoaded', () => {
     window.switchTab = switchTab;
+    // "#document-record:invoices" opens straight on that tab.
+    const wanted = new URLSearchParams(location.search).get('type');
+    if (wanted) { const b = [...document.querySelectorAll('.tabs .tab')].find((x) => (x.getAttribute('onclick') || '').includes(`'${wanted}'`)); if (b) setTimeout(() => switchTab(wanted, b), 0); }
     window.createNewDocument = createNewDocument;
     window.deleteDocument = deleteDocument;
     window.printDocument = printDocument;

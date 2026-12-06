@@ -32,3 +32,14 @@
 .ft-th { width: 2.6rem; height: 2.6rem; flex: 0 0 2.6rem; object-fit: cover; border-radius: 8px; border: 1px solid var(--kc-line); background: var(--kc-bg); }
 .ft-sum { margin: 0; text-align: right; font-size: 0.86rem; font-weight: 600; color: var(--kc-green); } .ft-sum:empty { display: none; }
 .ft-tabs { border-radius: 14px; }
+
+/* Three steps: only what is needed at each one */
+.ft-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; }
+.ft-steps li { display: flex; align-items: center; gap: 0.5rem; color: var(--kc-muted); font-size: 0.86rem; }
+.ft-steps b { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 8px; border: 1px solid var(--kc-line-strong); font-size: 0.8rem; transition: background-color var(--dur-base), color var(--dur-base), transform var(--dur-base) var(--ease-spring); }
+.ft-steps li.on { color: var(--kc-text); font-weight: 600; } .ft-steps li.on b { background: var(--kc-primary); border-color: var(--kc-primary); color: var(--kc-on-primary); transform: scale(1.08); }
+.ft-steps li.done b { background: var(--kc-green-soft); border-color: transparent; color: var(--kc-green); }
+.ft-card[data-step="1"] .ft-opts, .ft-card[data-step="1"] .ft-actions { display: none; }
+.ft-card[data-step="1"] .ft-drop { padding: 3rem 1rem; }
+.ft-card[data-step="3"] .ft-opts, .ft-card[data-step="3"] .ft-drop, .ft-card[data-step="3"] #ft-run { display: none; }
+#ft-clear { margin-right: auto; }

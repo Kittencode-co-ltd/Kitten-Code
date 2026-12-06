@@ -53,3 +53,24 @@ body.fo-page { margin: 0; padding: 1.6rem 1.1rem 2.5rem; background: #f4f4f2; mi
   .fo-head, .fo-sec, .fo-item { animation: none !important; } .fo-item { box-shadow: none !important; transform: none !important; }
   .fo-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ── Signature look: brand cover and cards that arrive as you scroll ── */
+.fo[data-accent="brand"] { --a: #e03f0f; }
+.fo.fo-dark[data-accent="brand"] { --a: #ff6b42; }
+@media (prefers-color-scheme: dark) { .fo.fo-auto[data-accent="brand"] { --a: #ff6b42; } }
+.fo-head { position: relative; padding: 1.8rem 1.6rem; border-bottom: 0; border-radius: 1.1rem; background: #15222b; color: #fff; overflow: hidden; }
+.fo-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--a); }
+.fo-head::before { content: ""; position: absolute; right: -5rem; top: -6rem; width: 17rem; height: 17rem; border-radius: 50%; border: 1.6rem solid color-mix(in srgb, var(--a) 75%, transparent); opacity: .22; transform: rotate(-24deg) scaleY(.52); }
+.fo-head > * { position: relative; }
+.fo-head h1 { color: #fff; } .fo-head .fo-hl { color: color-mix(in srgb, var(--a) 55%, #fff); } .fo-head .fo-bio { color: #d5dee5; }
+.fo-head .fo-links a { color: #b9c8d3; border-color: rgba(255,255,255,.18); } .fo-head .fo-links a:hover { color: #fff; border-color: #fff; }
+.fo-head .fo-photo { border: 3px solid rgba(255,255,255,.85); }
+.fo-item img { cursor: zoom-in; transition: filter .2s; } .fo-item:hover img { filter: saturate(1.12); }
+.fo-wait { opacity: 0; transform: translateY(22px); }
+.fo-item.fo-wait, .fo-item.fo-seen { animation: none; transition: opacity .55s cubic-bezier(.22,1,.36,1), transform .55s cubic-bezier(.34,1.3,.64,1), box-shadow .3s; }
+.fo-zoom { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1.2rem; background: rgba(10,18,26,.9); cursor: zoom-out; animation: fo-in .25s; }
+.fo-zoom img { max-width: min(60rem, 100%); max-height: 82vh; width: 100%; object-fit: contain; border-radius: .6rem; }
+.fo-zoom p { margin: .8rem 0 0; color: #e5eaee; font: 600 .9rem "IBM Plex Sans Thai", system-ui, sans-serif; text-align: center; }
+@media print { .fo-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .fo-head::before { display: none; } .fo-wait { opacity: 1 !important; transform: none !important; } .fo-zoom { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .fo-wait { opacity: 1; transform: none; } }
+.fo-bar button:not(.ghost) { background: #e03f0f; color: #fff; box-shadow: 0 2px 0 #8f2807; }

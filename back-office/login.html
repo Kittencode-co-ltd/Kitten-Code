@@ -16,10 +16,16 @@
   <link rel="stylesheet" href="../assets/css/bo/base.css">
   <link rel="stylesheet" href="../assets/css/bo/components.css">
   <link rel="stylesheet" href="../assets/css/bo/pages/login.css">
+  <link rel="stylesheet" href="../assets/css/bo/mobius.css">
 </head>
 
 <body class="bo-login">
   <div class="login-bg" aria-hidden="true"><div class="login-paws"><i class="lp" style="--i:0;--x:8vw;--y:78vh;--r:70deg"></i><i class="lp" style="--i:1;--x:14vw;--y:70vh;--r:100deg"></i><i class="lp" style="--i:2;--x:21vw;--y:77vh;--r:72deg"></i><i class="lp" style="--i:3;--x:28vw;--y:69vh;--r:98deg"></i><i class="lp" style="--i:4;--x:35vw;--y:76vh;--r:74deg"></i><i class="lp" style="--i:5;--x:62vw;--y:24vh;--r:-110deg"></i><i class="lp" style="--i:6;--x:69vw;--y:31vh;--r:-80deg"></i><i class="lp" style="--i:7;--x:76vw;--y:23vh;--r:-108deg"></i><i class="lp" style="--i:8;--x:83vw;--y:30vh;--r:-78deg"></i><i class="lp" style="--i:9;--x:90vw;--y:22vh;--r:-106deg"></i></div></div>
+  <section class="login-stage" aria-hidden="true">
+    <canvas id="mobius"></canvas>
+    <div class="stage-copy"><strong>KITTEN CODE</strong><span>ระบบหลังบ้านของทีม</span></div>
+  </section>
+
   <main class="login-card" id="loginCard">
     <svg class="login-cat" id="cat" viewBox="0 0 160 96" aria-hidden="true">
       <g class="cat-tail"><path class="tail-o" d="M122 91 Q152 92 151 66 Q150 54 141 52"/><path class="tail-f" d="M122 91 Q152 92 151 66 Q150 54 141 52"/></g>
@@ -74,6 +80,7 @@
     <div class="login-foot" style="--n:7"><a href="../index.html"><i class="bi bi-arrow-left"></i> กลับหน้าเว็บไซต์</a></div>
   </main>
 
+  <script src="../assets/js/bo/core/mobius.js"></script>
   <script type="module">
     import { auth, db, signInWithEmailAndPassword, setPersistence, browserLocalPersistence, browserSessionPersistence, doc, getDoc } from '../assets/js/bo/core/firebase-config.js';
 
@@ -167,7 +174,11 @@
         document.body.classList.add('is-ok');
         window.catMood && window.catMood('happy'); document.getElementById('cat').classList.remove('shy');
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        setTimeout(() => { window.location.href = 'back-office.html#today'; }, reduce ? 0 : 650);
+        const go = () => { window.location.href = 'back-office.html#today'; };
+        if (reduce || !window.KCMobius) { go(); return; }
+        // Let the check mark and the happy cat land, then twist away along the Möbius strip.
+        strip && strip.boost(9);
+        setTimeout(() => { const r = ok.getBoundingClientRect(); window.KCMobius.enter(go, { x: r.left + r.width / 2, y: r.top + r.height / 2 }); }, 620);
       } catch (error) {
         console.error("Login error:", error);
         if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
@@ -178,6 +189,10 @@
       }
     };
   
+    const strip = window.KCMobius ? window.KCMobius.ambient(document.getElementById('mobius')) : null;
+    // Returning users land straight in the password field.
+    if (document.getElementById('username').value) setTimeout(() => document.getElementById('password').focus(), 350);
+
     // The cat: eyes and head follow the pointer, a nod for each key typed, paws over the eyes for the
     // password, ears twitch, falls asleep when left alone, startled by Caps Lock, happy on success.
     const cat = document.getElementById('cat');

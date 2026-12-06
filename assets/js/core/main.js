@@ -800,7 +800,7 @@
   });
 
   if (reduce) {
-    document.querySelectorAll('.section-title, .process-list, .stats, .timeline, .product-card, .vision-statement, .about-media, .about-facts, .mission-list, .feat-card, .kc-footer, .kc-sheet, .rec-card, .proof-card, .tm-group, .svc-hero, .svc-block, .svc-cta-card').forEach(function(el) { el.classList.add('in-view'); });
+    document.querySelectorAll('.section-title, .process-list, .stats, .timeline, .product-card, .vision-statement, .about-media, .about-facts, .mission-list, .feat-card, .kc-footer, .kc-sheet, .kc-sheet-foot, .rec-card, .proof-card, .tm-group, .svc-hero, .svc-block, .svc-cta-card').forEach(function(el) { el.classList.add('in-view'); });
     return;
   }
 
@@ -847,7 +847,7 @@
   });
 
   /* Add .in-view once an element scrolls into view (drives line draws and pops in CSS) */
-  var watch = document.querySelectorAll('.section-title, .process-list, .stats, .timeline, .product-card, .vision-statement, .about-media, .about-facts, .mission-list, .feat-card, .kc-footer, .kc-sheet, .rec-card, .proof-card, .tm-group, .svc-hero, .svc-block, .svc-cta-card');
+  var watch = document.querySelectorAll('.section-title, .process-list, .stats, .timeline, .product-card, .vision-statement, .about-media, .about-facts, .mission-list, .feat-card, .kc-footer, .kc-sheet, .kc-sheet-foot, .rec-card, .proof-card, .tm-group, .svc-hero, .svc-block, .svc-cta-card');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(entries) {
       entries.forEach(function(en) {

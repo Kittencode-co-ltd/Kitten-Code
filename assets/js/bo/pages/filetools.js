@@ -21,6 +21,7 @@ requireUser().then(() => { build(); });
 
 function build() {
     $('ft-tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) setTool(b.dataset.t); });
+    $('ft-qr').addEventListener('click', () => { if (window.parent !== window) window.parent.location.hash = '#qr'; else window.location.href = 'qr-gen.html'; });
     const drop = $('ft-drop');
     ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
     ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
@@ -33,7 +34,8 @@ function build() {
     $('ft-zip').addEventListener('click', downloadZip);
     $('ft-list').addEventListener('click', onList);
     $('ft-opts').addEventListener('input', onOpt); $('ft-opts').addEventListener('click', onOpt);
-    setTool('pdf');
+    const wanted = new URLSearchParams(location.search).get('type');
+    setTool(TOOLS[wanted] ? wanted : 'pdf');
 }
 function setTool(t) {
     tool = t; files = []; results = [];
@@ -83,7 +85,10 @@ function onList(e) {
     else if (b.dataset.dl) download(results[Number(b.dataset.dl) - 1]);
 }
 function paint() {
-    $('ft-clear').hidden = !files.length; $('ft-run').disabled = busy || !files.length || (tool === 'merge' && files.length < 2); $('ft-run').hidden = busy; $('ft-cancel').hidden = !busy; $('ft-cancel').disabled = false; $('ft-zip').hidden = results.length < 2 || !window.JSZip;
+    const step = results.length ? 3 : files.length ? 2 : 1;
+    $('ft-steps').querySelectorAll('li').forEach((li, i) => { li.classList.toggle('on', i + 1 === step); li.classList.toggle('done', i + 1 < step); });
+    document.querySelector('.ft-card').dataset.step = step;
+    $('ft-clear').hidden = !files.length; $('ft-clear').textContent = results.length ? 'ทำไฟล์ใหม่' : 'ล้างรายการ'; $('ft-run').disabled = busy || !files.length || (tool === 'merge' && files.length < 2); $('ft-run').hidden = busy; $('ft-cancel').hidden = !busy; $('ft-cancel').disabled = false; $('ft-zip').hidden = results.length < 2 || !window.JSZip;
     if (results.length) {
         const tb = results.reduce((n, r) => n + (r.before || 0), 0), ta = results.reduce((n, r) => n + r.after, 0);
         $('ft-sum').textContent = tb && ['pdf', 'img'].includes(tool) ? `รวม ${fmt(tb)} → ${fmt(ta)}${ta < tb ? ` · ประหยัด ${fmt(tb - ta)} (${Math.round((1 - ta / tb) * 100)}%)` : ''}` : '';

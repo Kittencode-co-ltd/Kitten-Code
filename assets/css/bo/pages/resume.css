@@ -157,3 +157,18 @@
 #resume-form .rs-lsec.rs-collapsed > [id^="rs-list-"] { display: none; }
 #resume-form .rs-lsec.rs-collapsed > .flex-between { margin-bottom: 0; }
 .rs-cnt { color: var(--kc-muted); font-weight: 400; font-size: 0.8rem; margin-left: 0.3rem; }
+
+/* KITTEN CODE template: the public site's slate and orange on the corporate layout */
+.rs-brand .rs-band { background: #15222b !important; border-bottom: 5px solid #ff4a17; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.rs-sheet.rs-brand { --ac: #e03f0f !important; }
+.rs-brand .rs-sec h2 { border-left: 0; padding-left: 0; display: flex; align-items: center; gap: 7px; color: #273d4e; }
+.rs-brand .rs-sec h2::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: #ff4a17; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.rs-brand .rs-photo { border-color: #ff4a17; }
+.rs-mini.brand { background: linear-gradient(to bottom, #15222b 28%, #ff4a17 28% 33%, #fff 33%); } .rs-mini.brand::before { top: 7px; background: #fff; right: 40%; } .rs-mini.brand::after { top: 33px; }
+
+/* Share panel */
+.sh-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem 0.8rem; margin: 0.6rem 0; }
+.sh-link { display: grid; gap: 0.4rem; padding: 0.7rem; margin-top: 0.6rem; border: 1px solid var(--kc-line); border-radius: var(--kc-radius-sm); background: var(--kc-surface-2); }
+.sh-link input { font-size: 0.76rem; }
+.sh-row { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.sh-qr { justify-self: start; padding: 8px; background: #fff; border-radius: 8px; }

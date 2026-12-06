@@ -302,7 +302,7 @@ service cloud.firestore {
              && d.get('youtube', '') is string && d.get('youtube', '').size() <= 200
              && d.get('portfolio', '') is string && d.get('portfolio', '').size() <= 200
              && d.get('showLogo', true) is bool
-             && d.get('accent', 'blue') in ['blue', 'ink', 'violet', 'green', 'amber', 'rose'];
+             && d.get('accent', 'blue') in ['brand', 'blue', 'ink', 'violet', 'green', 'amber', 'rose'];
     }
     match /cards/{slug} {
       allow get:    if resource.data.published == true || (isStaff() && (resource.data.uid == request.auth.uid || isAdmin()));
@@ -372,7 +372,7 @@ service cloud.firestore {
              && d.get('linkedin', '') is string && d.get('linkedin', '').size() <= 200
              && d.get('github', '') is string && d.get('github', '').size() <= 200
              && d.get('skills', '') is string && d.get('skills', '').size() <= 400
-             && d.get('accent', 'blue') in ['blue', 'ink', 'violet', 'green', 'amber', 'rose']
+             && d.get('accent', 'blue') in ['brand', 'blue', 'ink', 'violet', 'green', 'amber', 'rose']
              && d.get('lang', 'th') in ['th', 'en']
              && d.get('layout', 'grid') in ['grid', 'list']
              && d.get('photo', '') is string && d.get('photo', '').size() <= 70000
@@ -389,13 +389,9 @@ service cloud.firestore {
     }
 
     // ── Personal CV / resume (one per person; the owner edits it, admins can read) ──
-    function validResume(d) {
-      return d.keys().hasOnly(['uid', 'template', 'lang', 'accent', 'photo', 'showPhoto', 'showPersonal', 'name', 'position', 'phone', 'email',
-                               'address', 'website', 'linkedin', 'birthDate', 'nationality', 'summary', 'education', 'experience', 'projects',
-                               'skills', 'languages', 'certs', 'awards', 'publications', 'grants', 'teaching', 'references',
-                               'positions', 'department', 'membership', 'ip', 'interests', 'density', 'updatedAt'])
-             && d.uid is string
-             && d.get('template', 'formal') in ['formal', 'academic', 'modern']
+    function resumeValues(d) {
+      return d.uid is string
+             && d.get('template', 'formal') in ['formal', 'corporate', 'academic', 'modern', 'executive', 'brand']
              && d.get('lang', 'th') in ['th', 'en']
              && d.get('density', 'normal') in ['compact', 'normal', 'relaxed']
              && d.get('photo', '') is string && d.get('photo', '').size() <= 70000
@@ -418,10 +414,35 @@ service cloud.firestore {
              && d.get('ip', []) is list && d.get('ip', []).size() <= 100
              && d.get('interests', []) is list && d.get('interests', []).size() <= 100;
     }
+    function validResume(d) {
+      return d.keys().hasOnly(['uid', 'template', 'lang', 'accent', 'photo', 'showPhoto', 'showPersonal', 'name', 'position', 'phone', 'email',
+                               'address', 'website', 'linkedin', 'birthDate', 'nationality', 'summary', 'education', 'experience', 'projects',
+                               'skills', 'languages', 'certs', 'awards', 'publications', 'grants', 'teaching', 'references',
+                               'positions', 'department', 'membership', 'ip', 'interests', 'density', 'updatedAt'])
+             && resumeValues(d);
+    }
     match /resumes/{uid} {
       allow read:   if isStaff() && (request.auth.uid == uid || isAdmin());
       allow create, update: if isStaff() && request.auth.uid == uid && request.resource.data.uid == uid && validResume(request.resource.data);
       allow delete: if isStaff() && request.auth.uid == uid;
+    }
+
+    // ── CV share links: a separate, trimmed copy made on purpose by the owner. The private CV above stays private.
+    // The document id is a 24-character random token; anyone holding the link may open it until it expires.
+    function validShare(d) {
+      return d.keys().hasOnly(['uid', 'expiresAt', 'updatedAt', 'template', 'lang', 'density', 'accent', 'photo', 'showPhoto', 'showPersonal', 'name', 'position',
+                               'phone', 'email', 'address', 'website', 'linkedin', 'birthDate', 'nationality', 'summary', 'education', 'experience', 'projects',
+                               'skills', 'languages', 'certs', 'awards', 'publications', 'grants', 'teaching', 'references', 'positions', 'department',
+                               'membership', 'ip', 'interests'])
+             && d.expiresAt is timestamp && d.expiresAt > request.time && d.expiresAt < request.time + duration.value(92, 'd')
+             && resumeValues(d);
+    }
+    match /cv_shares/{token} {
+      allow get:    if resource.data.expiresAt > request.time || (isStaff() && (resource.data.uid == request.auth.uid || isAdmin()));
+      allow list:   if isStaff() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isStaff() && token.matches('^[A-Za-z0-9]{24}$') && request.resource.data.uid == request.auth.uid && validShare(request.resource.data);
+      allow update: if isStaff() && resource.data.uid == request.auth.uid && request.resource.data.uid == resource.data.uid && validShare(request.resource.data);
+      allow delete: if isStaff() && (resource.data.uid == request.auth.uid || isAdmin());
     }
 
     // Read-only from the app; the company identity now lives in assets/js/bo/pages/company-info.js.

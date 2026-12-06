@@ -1,0 +1,6 @@
+/* Overlay and loader for the Möbius hand-off (assets/js/bo/core/mobius.js) */
+.mb-over canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mb-label { position: absolute; left: 0; right: 0; bottom: 12vh; margin: 0; text-align: center; opacity: 0; font-size: 1rem; font-weight: 600; letter-spacing: 0.02em; color: var(--kc-text); pointer-events: none; }
+.mb-label:not(:empty) { width: fit-content; margin-inline: auto; padding: 0.5rem 1.1rem; border: 1px solid var(--kc-line-strong); border-radius: 12px; background: var(--kc-surface); box-shadow: 0 2px 0 var(--kc-line-strong); }
+.mb-skip { position: absolute; right: 1rem; bottom: 1rem; min-height: 2.2rem; padding: 0 0.9rem; border: 1px solid var(--kc-line-strong); border-radius: 10px; background: var(--kc-surface); color: var(--kc-muted); font: inherit; font-size: 0.8rem; cursor: pointer; }
+.mb-skip:hover { color: var(--kc-text); }

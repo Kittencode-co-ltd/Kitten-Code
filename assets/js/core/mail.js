@@ -111,4 +111,20 @@
     e.preventDefault();
     open(href);
   });
+
+  // the small copy button beside the address in the contact section
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-copy-email]');
+    if (!b) return;
+    var mark = function () { b.classList.add('is-done'); setTimeout(function () { b.classList.remove('is-done'); }, 1600); };
+    var legacy = function () {
+      var t = document.createElement('textarea'); t.value = ADDRESS; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { if (document.execCommand('copy')) mark(); } catch (err) { /* nothing */ }
+      t.remove();
+    };
+    // the async clipboard can refuse (no focus, permissions): fall back to the old way
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(ADDRESS).then(mark, legacy);
+    else legacy();
+  });
 })();

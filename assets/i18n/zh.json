@@ -344,7 +344,9 @@
     "map_link": "在 Google 地图中打开",
     "map_label": "办公室地图",
     "map_note": "地图从 OpenStreetMap 加载，对方可以看到您的 IP 地址。",
-    "map_show": "显示地图"
+    "map_show": "显示地图",
+    "reach_title": "告诉我们您想打造什么",
+    "call_now": "给我们打电话"
   },
   "footer": {
     "useful_links": "快速链接",

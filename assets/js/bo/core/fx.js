@@ -1,6 +1,6 @@
 // Small shared effects for the back office. Everything is skipped when the user prefers reduced motion.
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const PAPER = ['#b4530a', '#f39a3d', '#2b2118', '#2f7a3d', '#e8d9b8', '#c2255c'];
+const PAPER = ['#ff4a17', '#ffb36b', '#273d4e', '#1b7f4b', '#9db0bd', '#ff8a4c'];
 
 // A handful of paper confetti bits pop out of an element (task done, goal reached).
 export function burst(el, n = 14) {

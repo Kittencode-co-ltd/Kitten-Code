@@ -83,6 +83,21 @@
                     <p class="rs-hint">ดูและพิมพ์ได้อย่างเดียว ไม่แก้ไขของคนอื่น</p>
                 </div>
 
+                <div class="form-section" id="rs-share">
+                    <h3><i class="fas fa-link"></i> แชร์ให้คนอื่นเปิดดู</h3>
+                    <p class="rs-hint">สร้าง "สำเนาสำหรับแชร์" แยกจาก CV ตัวจริง เฉพาะคนที่มีลิงก์เปิดได้ ลิงก์หมดอายุเอง และปิดได้ทุกเมื่อ แก้ CV ภายหลังจะยังไม่เปลี่ยนในลิงก์จนกว่าจะกดอัปเดต</p>
+                    <div class="sh-opts">
+                        <label class="rs-check"><input type="checkbox" id="sh-email" checked> อีเมล</label>
+                        <label class="rs-check"><input type="checkbox" id="sh-phone"> เบอร์โทร</label>
+                        <label class="rs-check"><input type="checkbox" id="sh-address"> ที่อยู่</label>
+                        <label class="rs-check"><input type="checkbox" id="sh-photo" checked> รูปถ่าย</label>
+                        <label class="rs-check"><input type="checkbox" id="sh-personal"> วันเกิด / สัญชาติ</label>
+                        <label class="rs-check"><input type="checkbox" id="sh-references"> บุคคลอ้างอิง</label>
+                    </div>
+                    <div class="sh-row"><label for="sh-days">หมดอายุใน</label><select id="sh-days" style="width:auto"><option value="7">7 วัน</option><option value="30" selected>30 วัน</option><option value="90">90 วัน</option></select><button type="button" class="btn btn-primary btn-sm" id="sh-make">สร้างลิงก์แชร์</button></div>
+                    <div id="sh-list"></div>
+                </div>
+
                 <div class="form-section print-section">
                     <button type="button" id="btn-print" class="btn btn-primary btn-large full-width-btn" onclick="window.print()"><i class="fas fa-print"></i> พิมพ์ / บันทึกเป็น PDF</button>
                     <button type="button" id="btn-save-cloud" class="btn btn-success btn-large full-width-btn" onclick="saveResume()"><i class="fas fa-check"></i> บันทึก</button>
@@ -110,7 +125,9 @@
     </script>
 
     <script src="../assets/js/bo/documents/resume-template.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script type="module" src="../assets/js/bo/pages/resume.js"></script>
+    <script type="module" src="../assets/js/bo/pages/resume-share.js"></script>
     <script type="module">
         import { onAuthStateChanged, auth } from '../assets/js/bo/core/firebase-config.js';
         onAuthStateChanged(auth, (user) => {

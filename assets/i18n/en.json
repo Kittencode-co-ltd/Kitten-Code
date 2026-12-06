@@ -344,7 +344,9 @@
     "map_link": "Open in Google Maps",
     "map_label": "Office map",
     "map_note": "The map loads from OpenStreetMap, which can see your IP address.",
-    "map_show": "Show map"
+    "map_show": "Show map",
+    "reach_title": "Tell us what you want to build",
+    "call_now": "Call us"
   },
   "footer": {
     "useful_links": "Useful Links",

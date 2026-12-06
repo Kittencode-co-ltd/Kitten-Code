@@ -69,3 +69,22 @@ body.kc-page { margin: 0; min-height: 100vh; display: grid; align-content: cente
 .kc-state i { display: block; font-size: 2rem; margin-bottom: .6rem; }
 .kc-toast { position: fixed; left: 50%; bottom: 1.4rem; transform: translate(-50%, 14px); padding: .6rem 1.1rem; border-radius: 99px; background: #1c1b19; color: #fff; font-size: .85rem; opacity: 0; pointer-events: none; transition: opacity .25s, transform .3s cubic-bezier(.34,1.4,.64,1); z-index: 20; }
 .kc-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── Signature look: brand band, orange accent, lift toward the pointer ── */
+.kc-card[data-accent="brand"] { --a: #e03f0f; }
+.kc-card.kc-dark[data-accent="brand"] { --a: #ff6b42; }
+@media (prefers-color-scheme: dark) { .kc-card.kc-auto[data-accent="brand"] { --a: #ff6b42; } }
+.kc-front::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 7.4rem; background: #15222b; border-bottom: 4px solid var(--a); }
+.kc-front > * { position: relative; }
+.kc-front .kc-brand { color: #e5eaee; } .kc-front .kc-lang { background: rgba(255,255,255,.12); color: #e5eaee; box-shadow: none; }
+.kc-front .kc-avatar { width: 6.2rem; height: 6.2rem; margin-top: 1.5rem; border: 4px solid var(--surf); background: color-mix(in srgb, var(--a) 14%, var(--surf)); box-shadow: 0 8px 18px -8px rgba(21,34,43,.55); }
+.kc-main { background: var(--a); color: #fff; box-shadow: 0 3px 0 color-mix(in srgb, var(--a) 62%, #000); }
+.kc-main:active { transform: translateY(3px); box-shadow: none; }
+/* Public page: the card floats on the brand's night sky with a slowly turning strip behind it */
+body.kc-page.kc-stage { position: relative; overflow-x: hidden; background: #15222b; }
+.kc-stage #mobius { position: fixed; inset: 0; width: 100vw; height: 100vh; opacity: .38; pointer-events: none; }
+.kc-stage #card, .kc-stage .kc-state, .kc-stage .kc-foot { position: relative; z-index: 1; }
+.kc-stage .kc-state, .kc-stage .kc-foot { color: #9db0bd; }
+.kc-stage .kc-card .kc-face { box-shadow: 0 30px 60px -28px rgba(0,0,0,.75); }
+.kc-stage #card { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; }
+@media (prefers-reduced-motion: reduce) { .kc-stage #card { transform: none; transition: none; } }

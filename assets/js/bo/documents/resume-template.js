@@ -17,6 +17,7 @@
     const ACCENTS = { blue: '#1f5fbf', violet: '#5b3cc4', green: '#16803c', amber: '#a15c00', rose: '#c2255c', ink: '#1c1b19' };
     const ACCENT_NAMES = [['blue', 'น้ำเงิน'], ['violet', 'ม่วง'], ['green', 'เขียว'], ['amber', 'ส้ม'], ['rose', 'ชมพู'], ['ink', 'ดำ']];
     const TEMPLATES = {
+        brand: { th: 'KITTEN CODE', desc: 'หัวกระดาษสีเข้มคาดส้มแบบแบรนด์บริษัท อ่านง่าย พิมพ์สวย', photo: true, personal: true },
         formal: { th: 'ทางการ', desc: 'หน้าเดียวอ่านง่าย แบบสมัครงานทั่วไป มีช่องรูปถ่าย', photo: true, personal: true },
         corporate: { th: 'คอร์ปอเรต', desc: 'แถบหัวสีเข้ม ตัวหัวข้อมีขีดสี เหมาะงานบริษัท', photo: true, personal: true },
         academic: { th: 'วิชาการ', desc: 'แบบ CV มหาวิทยาลัย: หัวข้อคั่นด้วยเส้น รายการเลขข้อ วันที่ชิดซ้าย มีรูปมุมซ้ายบน', photo: true, personal: false },
@@ -53,7 +54,7 @@
         academic: ['summary', 'positions', 'education', 'department', 'membership', 'experience', 'grants', 'projects', 'ip', 'publications', 'teaching', 'certs', 'skills', 'languages', 'awards', 'interests', 'references'],
         modern: ['summary', 'positions', 'experience', 'education', 'projects', 'certs', 'awards', 'ip', 'publications', 'grants', 'teaching', 'membership', 'interests', 'references']
     };
-    ORDER.corporate = ORDER.executive = ORDER.formal;
+    ORDER.corporate = ORDER.executive = ORDER.brand = ORDER.formal;
     const SIDE = ['contact', 'personal', 'skills', 'languages'];   // modern: shown in the left column
 
     const list = (d, k) => (Array.isArray(d[k]) ? d[k] : []).filter((it) => it && Object.values(it).some((v) => String(v || '').trim()));
@@ -164,7 +165,7 @@
             const side = secs(SIDE), main = secs(ORDER.modern);
             body = `<div class="rs-cols"><aside class="rs-side">${photo ? `<div class="rs-photo"><img src="${photo}" alt=""></div>` : ''}${side}</aside>`
                 + `<main class="rs-main"><h1>${esc(d.name || '—')}</h1>${d.position ? `<div class="rs-pos">${esc(d.position)}</div>` : ''}${main}</main></div>`;
-        } else if (tpl === 'corporate') {
+        } else if (tpl === 'corporate' || tpl === 'brand') {
             const contact = contactLines(d, L).map(([k, v]) => `<span${k === L.addr ? '' : ' class="nw"'}>${esc(v)}</span>`).join('<i>·</i>');
             body = `<header class="rs-band"><div class="rs-head-t"><h1>${esc(d.name || '—')}</h1>${d.position ? `<div class="rs-pos">${esc(d.position)}</div>` : ''}<div class="rs-contact">${contact}</div></div>${photo ? `<div class="rs-photo"><img src="${photo}" alt=""></div>` : ''}</header><div class="rs-body">${secs(ORDER.corporate)}</div>`;
         } else {
@@ -173,7 +174,7 @@
         }
         container.innerHTML = '';
         const sheet = document.createElement('div');
-        sheet.className = `rs-sheet rs-${tpl} rs-d-${['compact', 'relaxed'].includes(d.density) ? d.density : 'normal'}${sample ? ' rs-sample' : ''}`; sheet.lang = lang;
+        sheet.className = `rs-sheet rs-${tpl}${tpl === 'brand' ? ' rs-corporate' : ''} rs-d-${['compact', 'relaxed'].includes(d.density) ? d.density : 'normal'}${sample ? ' rs-sample' : ''}`; sheet.lang = lang;
         sheet.style.setProperty('--ac', ACCENTS[d.accent] || ACCENTS.blue);
         sheet.innerHTML = `<table class="rs-flow"><thead><tr><td><div class="rs-sp"></div></td></tr></thead><tbody><tr><td>${body}</td></tr></tbody><tfoot><tr><td><div class="rs-sp"></div></td></tr></tfoot></table>`;
         container.appendChild(sheet);

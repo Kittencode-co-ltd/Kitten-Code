@@ -37,6 +37,20 @@
             $('root').innerHTML = folioHtml(d); $('root').firstElementChild.classList.add('fo-auto');
             $('b-copy').textContent = L.copy; $('b-share').textContent = L.share; $('b-print').textContent = L.print;
             const url = location.origin + location.pathname + '?u=' + slug;
+            // Work cards arrive as you reach them; pictures open large.
+            const cards = [...document.querySelectorAll('.fo-item')];
+            if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                const seen = new IntersectionObserver((es) => es.forEach((en, i) => { if (!en.isIntersecting) return; setTimeout(() => { en.target.classList.remove('fo-wait'); en.target.classList.add('fo-seen'); }, i * 70); seen.unobserve(en.target); }), { threshold: 0.12 });
+                cards.forEach((c) => { c.classList.add('fo-wait'); seen.observe(c); });
+                addEventListener('beforeprint', () => cards.forEach((c) => c.classList.remove('fo-wait')));
+            }
+            $('root').addEventListener('click', (e) => {
+                const img = e.target.closest('.fo-item img'); if (!img) return;
+                const z = document.createElement('div'); z.className = 'fo-zoom'; const box = document.createElement('div'), big = document.createElement('img'), cap = document.createElement('p');
+                big.src = img.src; big.alt = ''; cap.textContent = img.closest('.fo-item').querySelector('h3')?.textContent || ''; box.append(big, cap); z.append(box); document.body.append(z);
+                const close = () => { z.remove(); removeEventListener('keydown', key); }, key = (k) => { if (k.key === 'Escape') close(); };
+                z.addEventListener('click', close); addEventListener('keydown', key);
+            });
             $('b-print').onclick = () => window.print();
             $('b-copy').onclick = async () => { try { await navigator.clipboard.writeText(url); $('b-copy').textContent = L.copied; setTimeout(() => { $('b-copy').textContent = L.copy; }, 1800); } catch (e) { prompt('Link', url); } };
             $('b-share').onclick = async () => { try { if (navigator.share) { await navigator.share({ title: d.name, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; } $('b-copy').click(); };

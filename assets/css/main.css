@@ -11737,3 +11737,311 @@ html[lang="ko"] .minimal-tech-btn {
   color: var(--accent-color);
   border-bottom-color: var(--accent-color);
 }
+
+/*--------------------------------------------------------------
+# Contact: the invitation panel on top of the sheet
+  A soft orange-tinted panel with a clear headline, the address you can
+  copy, and two actions (email, call). Phone and address sit below with
+  small outlined icons. No glow, no gradients.
+--------------------------------------------------------------*/
+.kc-sheet {
+  grid-template-columns: 1fr 1fr;
+  border-top: 0;
+}
+
+.kc-sheet .kc-reach {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 48px;
+  padding: 40px 44px;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 78%);
+  background: color-mix(in srgb, var(--accent-color), transparent 94%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* a big quiet "@" set in the corner, type rather than decoration */
+.kc-sheet .kc-reach::after {
+  content: "@";
+  position: absolute;
+  right: -18px;
+  bottom: -70px;
+  z-index: -1;
+  font-family: "Inter", var(--heading-font);
+  font-size: 15rem;
+  font-weight: 800;
+  line-height: 1;
+  color: color-mix(in srgb, var(--accent-color), transparent 93%);
+  pointer-events: none;
+}
+
+.kc-reach-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent-color);
+}
+
+.kc-reach-kicker::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: var(--accent-color);
+}
+
+.kc-reach-title {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--heading-color);
+}
+
+.kc-reach .kc-sheet-note {
+  margin-top: 8px;
+  font-size: 0.98rem;
+}
+
+.kc-reach-mail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.kc-reach-copy {
+  position: relative;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 80%);
+  background: var(--surface-color);
+  color: var(--heading-color);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.kc-reach-copy i {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.2s, transform 0.25s;
+}
+
+.kc-reach-copy .bi-check2,
+.kc-reach-copy.is-done .bi-copy {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.kc-reach-copy.is-done .bi-check2 {
+  opacity: 1;
+  transform: none;
+  color: var(--accent-color);
+}
+
+.kc-reach-copy:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.kc-reach-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+  min-width: 220px;
+}
+
+.kc-reach-actions .kc-sheet-send {
+  margin-top: 0;
+  justify-content: center;
+}
+
+.kc-reach-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 50px;
+  border: 1px solid color-mix(in srgb, var(--heading-color), transparent 70%);
+  color: var(--heading-color);
+  font-weight: 600;
+  transition: border-color 0.25s, color 0.25s, transform 0.25s;
+}
+
+.kc-reach-call:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+.kc-reach-call i {
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.kc-reach-call:hover i {
+  transform: rotate(-14deg);
+}
+
+/* phone and address: a small outlined icon above each label */
+.kc-sheet-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 70%);
+  color: var(--accent-color);
+  font-size: 1.1rem;
+}
+
+.kc-sheet .kc-reach + .kc-sheet-col {
+  padding-left: 0;
+}
+
+.kc-sheet .kc-reach + .kc-sheet-col::before {
+  display: none;
+}
+
+.kc-sheet .kc-reach ~ .kc-sheet-col {
+  padding-top: 36px;
+}
+
+[data-theme="dark"] .kc-sheet .kc-reach {
+  background: color-mix(in srgb, var(--accent-color), transparent 90%);
+}
+
+@media (max-width: 991px) {
+  .kc-sheet .kc-reach {
+    flex-direction: column;
+    align-items: stretch;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent-color), transparent 78%);
+  }
+
+  .kc-reach-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .kc-reach-actions > * {
+    flex: 1 1 180px;
+  }
+}
+
+@media (max-width: 575px) {
+  .kc-sheet .kc-reach,
+  .kc-sheet .kc-reach:first-child {
+    padding: 28px 22px;
+  }
+
+  .kc-sheet .kc-reach + .kc-sheet-col {
+    border-top: 0;
+  }
+
+  .kc-sheet .kc-reach::after {
+    font-size: 10rem;
+    bottom: -46px;
+  }
+}
+
+/* ---- Contact: follow-us links (icon tiles, staggered arrival, brand colour on hover) ---- */
+@media (min-width: 992px) { .kc-sheet-foot { align-items: center; } }
+.kc-sheet-social { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.kc-social-label {
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+}
+.kc-social-list { display: flex; gap: 10px; flex-wrap: wrap; }
+.kc-sheet-social a.kc-social {
+  --brand: var(--accent-color);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 14px 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 82%);
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--heading-color);
+  overflow: hidden;
+  isolation: isolate;
+  transition: color .3s, border-color .3s, transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.kc-social-fb { --brand: #1877f2; }
+.kc-social-ig { --brand: #e1306c; }
+.kc-social-tt { --brand: #111; }
+.kc-social-yt { --brand: #ff0000; }
+/* fill that rises from the bottom on hover */
+.kc-sheet-social a.kc-social::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--brand);
+  transform: translateY(101%);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.kc-social > .bi:first-child {
+  font-size: 1.1rem;
+  color: var(--brand);
+  transition: color .3s, transform .4s cubic-bezier(.3,1.6,.5,1);
+}
+.kc-social-go {
+  font-size: .75rem;
+  width: 0;
+  margin-left: -8px;
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: width .3s, margin .3s, opacity .3s, transform .3s;
+}
+.kc-sheet-social a.kc-social:hover,
+.kc-sheet-social a.kc-social:focus-visible {
+  color: #fff;
+  border-color: var(--brand);
+  transform: translateY(-3px);
+}
+.kc-sheet-social a.kc-social:hover::before,
+.kc-sheet-social a.kc-social:focus-visible::before { transform: translateY(0); }
+.kc-social:hover > .bi:first-child,
+.kc-social:focus-visible > .bi:first-child { color: #fff; transform: rotate(-10deg) scale(1.15); }
+.kc-social:hover .kc-social-go,
+.kc-social:focus-visible .kc-social-go { width: 12px; margin-left: 0; opacity: 1; transform: none; }
+[data-theme="dark"] .kc-social-tt { --brand: #f2f2f2; }
+[data-theme="dark"] .kc-sheet-social a.kc-social-tt:hover,
+[data-theme="dark"] .kc-social-tt:hover > .bi:first-child { color: #111; }
+
+/* staggered arrival when the strip scrolls into view */
+@media (prefers-reduced-motion: no-preference) {
+  .kc-sheet-foot:not(.in-view) .kc-social { opacity: 0; }
+  .kc-sheet-foot.in-view .kc-social {
+    animation: kcSocialIn .55s cubic-bezier(.2,.8,.2,1) backwards;
+    animation-delay: calc(var(--i) * 90ms + 150ms);
+  }
+  .kc-sheet-foot.in-view .kc-social > .bi:first-child {
+    animation: kcSocialPop .6s cubic-bezier(.3,1.6,.5,1) backwards;
+    animation-delay: calc(var(--i) * 90ms + 350ms);
+  }
+}
+@keyframes kcSocialIn { from { opacity: 0; transform: translateY(14px); } }
+@keyframes kcSocialPop { from { transform: scale(0) rotate(-30deg); } to { transform: none; } }
+
+@media (max-width: 575px) {
+  .kc-sheet-social { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .kc-social-list { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .kc-sheet-social a.kc-social { justify-content: flex-start; }
+}

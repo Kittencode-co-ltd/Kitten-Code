@@ -12,7 +12,7 @@ const FIELDS = [
     ['instagram', 'Instagram (@ชื่อ)', 'text'], ['tiktok', 'TikTok (@ชื่อ)', 'text'], ['youtube', 'YouTube (@ชื่อช่อง หรือลิงก์)', 'text'], ['address', 'ที่อยู่', 'text', 1]
 ];
 const LIMITS = { name: 80, nameEn: 80, position: 80, positionEn: 80, tagline: 200, phone: 30, phone2: 30, linkedin: 200, portfolio: 200, tiktok: 200, youtube: 200, email: 100, line: 50, website: 200, facebook: 200, instagram: 200, address: 200 };
-const ACC_BG = { blue: '#0a72e8', violet: '#5b3cc4', green: '#16803c', amber: '#a15c00', rose: '#c2255c', ink: '#1c1b19' };
+const ACC_BG = { brand: '#ff4a17', blue: '#0a72e8', violet: '#5b3cc4', green: '#16803c', amber: '#a15c00', rose: '#c2255c', ink: '#1c1b19' };
 const BASE = new URL('../card.html', location.href);
 const urlOf = (slug) => `${BASE.origin}${BASE.pathname}?u=${slug}`;
 

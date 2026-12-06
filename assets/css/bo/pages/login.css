@@ -1,4 +1,4 @@
-/* Login: a paper card on a warm desk. */
+/* Login: the public site's slate and orange. Brand panel on the left, one clear form on the right. */
 body.bo-login {
   position: relative;
   overflow: hidden;
@@ -10,6 +10,19 @@ body.bo-login {
   background: var(--kc-bg) var(--kc-grain);
 }
 
+/* ── Stage: the turning strip beside the card ─────────────── */
+.login-stage { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.login-stage canvas { width: 100%; height: 100%; display: block; opacity: 0.2; animation: login-fade 1.2s var(--ease-out) backwards; }
+.stage-copy { display: none; }
+@media (min-width: 960px) {
+  body.bo-login { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem; padding: 7rem 3rem 2rem; justify-items: center; }
+  .login-stage { position: relative; inset: auto; z-index: 0; align-self: stretch; justify-self: stretch; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+  .login-stage canvas { flex: 1 1 0; min-height: 0; max-height: 34rem; opacity: 1; }
+  .stage-copy { display: grid; justify-items: center; gap: 0.1rem; animation: login-rise 0.8s var(--ease-out) 0.5s backwards; }
+  .stage-copy strong { font-size: clamp(1.8rem, 3.6vw, 3rem); font-weight: 700; letter-spacing: 0.04em; }
+  .stage-copy span { color: var(--kc-muted); font-size: 0.95rem; }
+}
+
 /* ── Card ─────────────────────────────────────────────────── */
 .login-card {
   width: 100%;
@@ -18,7 +31,7 @@ body.bo-login {
   background: var(--kc-surface) var(--kc-grain);
   border: 1px solid var(--kc-line-strong);
   border-radius: 22px;
-  box-shadow: 0 1px 0 var(--kc-hi) inset, 0 2px 3px rgba(54, 36, 16, 0.08), 0 18px 40px -12px rgba(54, 36, 16, 0.28);
+  box-shadow: 0 1px 0 var(--kc-hi) inset, 0 2px 3px rgba(21, 34, 43, 0.08), 0 18px 40px -12px rgba(21, 34, 43, 0.28);
   position: relative;
   animation: login-card-in 0.8s var(--ease-out) backwards;
   transition: border-color var(--dur-base), box-shadow var(--dur-base);
@@ -73,23 +86,23 @@ body.bo-login {
 
 /* ── The cat: orange tabby, flat colour, thin ink line ─────── */
 .login-cat { --lx: 0px; --ly: 0px; --tilt: 0deg; position: absolute; left: 50%; bottom: calc(100% - 1px); width: 10.4rem; margin-left: -5.2rem; overflow: visible; pointer-events: none; animation: cat-in 0.9s var(--ease-spring) 0.1s backwards; }
-.login-cat .fur, .login-cat .tail-o { stroke: #3a2414; stroke-linejoin: round; }
-.login-cat .fur { fill: #f39a3d; stroke-width: 2.2; }
+.login-cat .fur, .login-cat .tail-o { stroke: #273d4e; stroke-linejoin: round; }
+.login-cat .fur { fill: #ff8a4c; stroke-width: 2.2; }
 .login-cat .tail-o { fill: none; stroke-width: 13; stroke-linecap: round; }
-.login-cat .tail-f { fill: none; stroke: #f39a3d; stroke-width: 8.6; stroke-linecap: round; }
+.login-cat .tail-f { fill: none; stroke: #ff8a4c; stroke-width: 8.6; stroke-linecap: round; }
 .login-cat .ear { fill: #f6b5a6; }
-.login-cat .cat-paw .fur { fill: #fff2dc; }
-.login-cat .stripe { fill: none; stroke: #c9651a; stroke-width: 3; stroke-linecap: round; }
-.login-cat .cream { fill: #fff2dc; }
+.login-cat .cat-paw .fur { fill: #fff6f0; }
+.login-cat .stripe { fill: none; stroke: #e2511f; stroke-width: 3; stroke-linecap: round; }
+.login-cat .cream { fill: #fff6f0; }
 .login-cat .blush { fill: #f08c80; opacity: 0.5; }
-.login-cat .iris { fill: #c97a1c; }
-.login-cat .eyeball { fill: #2b1a0e; }
+.login-cat .iris { fill: #e8721f; }
+.login-cat .eyeball { fill: #15222b; }
 .login-cat .shine { fill: #fff; }
 .login-cat .nose { fill: #e0766a; stroke: #e0766a; stroke-width: 1.5; stroke-linejoin: round; }
-.login-cat .mouth, .login-cat .whisk path, .login-cat .toe, .login-cat .cat-shut path, .login-cat .cat-joy path { fill: none; stroke: #3a2414; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.login-cat .mouth, .login-cat .whisk path, .login-cat .toe, .login-cat .cat-shut path, .login-cat .cat-joy path { fill: none; stroke: #273d4e; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .login-cat .whisk path { stroke-width: 1.2; opacity: 0.5; }
 .login-cat .toe { stroke: #e0766a; stroke-width: 1.4; opacity: 0.9; }
-.login-cat .zz text, .login-cat .bang { font: 700 11px 'Fredoka', 'Prompt', sans-serif; fill: #b4530a; }
+.login-cat .zz text, .login-cat .bang { font: 700 11px 'Fredoka', 'Prompt', sans-serif; fill: #d63a0b; }
 .login-cat .bang { font-size: 20px; text-anchor: middle; }
 .login-cat .heart { fill: #e0766a; }
 .login-cat .cat-shut, .login-cat .cat-joy, .login-cat .zz text, .login-cat .bang, .login-cat .heart { opacity: 0; }
@@ -156,12 +169,12 @@ body.bo-login {
 .login-notice b { display: block; color: var(--kc-text); font-size: 0.82rem; }
 
 /* ── Entry / exit and the sign-in button ──────────────────── */
-body.is-ok .login-card { animation: login-out 0.7s var(--ease-out) 0.15s forwards; pointer-events: none; }
+body.is-ok .login-card { animation: login-out 0.55s var(--ease-out) 0.3s forwards; pointer-events: none; }
 @keyframes login-card-in { from { opacity: 0; transform: translateY(22px) scale(0.97); } }
 @keyframes login-rise { from { opacity: 0; transform: translateY(12px); } }
 @keyframes login-pop { from { opacity: 0; transform: scale(0.5) rotate(-12deg); } }
 @keyframes login-fade { from { opacity: 0; } }
-@keyframes login-out { 40% { opacity: 1; transform: translateY(-4px) scale(1.01); } to { opacity: 0; transform: translateY(-20px) scale(0.95); } }
+@keyframes login-out { 30% { opacity: 1; transform: perspective(900px) rotateY(-8deg) scale(1.02); } to { opacity: 0; transform: perspective(900px) rotateY(80deg) rotateZ(14deg) scale(0.5); } }
 @keyframes kc-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
 /* Button feedback: wrong = red shake + cross, right = green + drawn check + ring burst */
@@ -182,4 +195,20 @@ body.is-ok .login-card { animation: login-out 0.7s var(--ease-out) 0.15s forward
   .login-card.shake, .btn.login-submit.is-err, .btn.login-submit.is-ok, .btn.login-submit.is-ok::before, .lb-ic { animation: none !important; }
   .lb-ic { stroke-dashoffset: 0; }
   .lp { display: none; }
+}
+
+/* ── Brand panel and quieter backdrop ─────────────────────── */
+.lp { display: none; }
+.login-submit { min-height: 3.1rem; font-size: 1rem; }
+.login-field input { min-height: 2.9rem; }
+.stage-copy strong { font-family: var(--kc-font-head); }
+@media (min-width: 960px) {
+  body.bo-login { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0; padding: 0; }
+  .login-bg { left: 52.4%; }
+  .login-stage { height: 100vh; padding: 3rem 2rem; background: var(--kc-night); color: #fff; }
+  .login-stage::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 4px; background: var(--kc-brand); }
+  .stage-copy span { color: #b9c8d3; }
+  .stage-copy strong { color: #fff; }
+  .stage-copy strong::after { content: ""; display: block; width: 3rem; height: 3px; margin: 0.5rem auto 0.3rem; background: var(--kc-brand); }
+  .login-card { margin-top: 5rem; }
 }

@@ -5,7 +5,7 @@ export const COMPANY = {
     taglineTh: 'ก้าวข้ามขีดจำกัดของเทคโนโลยี เพื่อสร้างความเป็นไปได้ใหม่', taglineEn: 'Beyond Technology, Creating Possibilities.',
     address: '347/11 M.3 THAPHO PHITSANULOK 65000', phone: '+66 8 0885 0555', email: 'kittencode.co.ltd@gmail.com'
 };
-export const ACCENTS = [['blue', 'น้ำเงิน'], ['violet', 'ม่วง'], ['green', 'เขียว'], ['amber', 'ส้ม'], ['rose', 'ชมพู'], ['ink', 'ดำ']];
+export const ACCENTS = [['brand', 'ส้มแบรนด์'], ['blue', 'น้ำเงิน'], ['violet', 'ม่วง'], ['green', 'เขียว'], ['amber', 'ส้ม'], ['rose', 'ชมพู'], ['ink', 'ดำ']];
 const LOGO = new URL('../../img/LOGO-KittenCode.png', import.meta.url).href;
 
 const T = {

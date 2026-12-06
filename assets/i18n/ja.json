@@ -344,7 +344,9 @@
     "map_link": "Google マップで開く",
     "map_label": "オフィスの地図",
     "map_note": "地図は OpenStreetMap から読み込まれ、お客様の IP アドレスが相手に伝わります。",
-    "map_show": "地図を表示"
+    "map_show": "地図を表示",
+    "reach_title": "作りたいものを聞かせてください",
+    "call_now": "電話する"
   },
   "footer": {
     "useful_links": "リンク",

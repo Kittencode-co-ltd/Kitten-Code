@@ -26,7 +26,7 @@
   ];
   var CODES = LANGS.map(function (l) { return l.code; });
   var STORAGE_KEY = 'appLang';
-  var CACHE_VERSION = 'v62'; // bump whenever assets/i18n/*.json changes
+  var CACHE_VERSION = 'v63'; // bump whenever assets/i18n/*.json changes
 
   function store(kind, key, value) {
     try { (kind === 'local' ? localStorage : sessionStorage).setItem(key, value); } catch (e) { }

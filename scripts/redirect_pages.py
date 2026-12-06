@@ -20,7 +20,7 @@ BASE = "https://kitten-code.com/"
 REPO_PATH = "/Kitten-Code/"  # the project-site prefix on github.io
 
 # The same public pages Vercel serves (.vercelignore allowlist)
-PAGES = ["index.html", "trust.html", "privacy.html", "terms.html", "cookies.html", "card.html", "folio.html"]
+PAGES = ["index.html", "trust.html", "privacy.html", "terms.html", "cookies.html", "card.html", "folio.html", "cv.html"]
 FOLDERS = ["services", "team-profile", "back-office"]
 
 
