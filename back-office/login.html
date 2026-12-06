@@ -16,46 +16,25 @@
   <link rel="stylesheet" href="../assets/css/bo/base.css">
   <link rel="stylesheet" href="../assets/css/bo/components.css">
   <link rel="stylesheet" href="../assets/css/bo/pages/login.css">
-  <link rel="stylesheet" href="../assets/css/bo/mobius.css">
+  <link rel="stylesheet" href="../assets/css/glyphs.css">
 </head>
 
 <body class="bo-login">
-  <div class="login-bg" aria-hidden="true"><div class="login-paws"><i class="lp" style="--i:0;--x:8vw;--y:78vh;--r:70deg"></i><i class="lp" style="--i:1;--x:14vw;--y:70vh;--r:100deg"></i><i class="lp" style="--i:2;--x:21vw;--y:77vh;--r:72deg"></i><i class="lp" style="--i:3;--x:28vw;--y:69vh;--r:98deg"></i><i class="lp" style="--i:4;--x:35vw;--y:76vh;--r:74deg"></i><i class="lp" style="--i:5;--x:62vw;--y:24vh;--r:-110deg"></i><i class="lp" style="--i:6;--x:69vw;--y:31vh;--r:-80deg"></i><i class="lp" style="--i:7;--x:76vw;--y:23vh;--r:-108deg"></i><i class="lp" style="--i:8;--x:83vw;--y:30vh;--r:-78deg"></i><i class="lp" style="--i:9;--x:90vw;--y:22vh;--r:-106deg"></i></div></div>
-  <section class="login-stage" aria-hidden="true">
-    <canvas id="mobius"></canvas>
-    <div class="stage-copy"><strong>KITTEN CODE</strong><span>ระบบหลังบ้านของทีม</span></div>
-  </section>
+  <div class="kc-glyphs" aria-hidden="true"><span style="--x:7%;--d:0s;--s:1">&lt;/&gt;</span><span style="--x:15%;--d:-5s;--s:0.75">{ }</span><span style="--x:24%;--d:-9s;--s:0.9">01</span><span style="--x:33%;--d:-3s;--s:0.7">AI</span><span style="--x:43%;--d:-12s;--s:0.8">=&gt;</span><span style="--x:52%;--d:-7s;--s:1">&lt;/&gt;</span><span style="--x:61%;--d:-1s;--s:0.75">( )</span><span style="--x:70%;--d:-10s;--s:0.85">#</span><span style="--x:79%;--d:-4s;--s:0.7">0x</span><span style="--x:88%;--d:-8s;--s:0.9">{ }</span><span style="--x:95%;--d:-13s;--s:0.75">01</span><span style="--x:3%;--d:-6s;--s:0.7">&amp;&amp;</span></div>
+
+  <header class="login-top">
+    <a class="login-home" href="../index.html"><img src="../assets/img/LOGO-KittenCode.png" alt=""><span>KITTEN CODE</span></a>
+    <nav aria-label="ลิงก์"><a href="../index.html"><i class="bi bi-house"></i><span>หน้าเว็บไซต์</span></a><a href="../trust.html"><i class="bi bi-patch-check"></i><span>ความน่าเชื่อถือ</span></a>
+      <button type="button" id="themeBtn" aria-label="สลับธีมสว่าง/มืด"><i class="bi bi-moon-stars"></i></button></nav>
+  </header>
 
   <main class="login-card" id="loginCard">
-    <svg class="login-cat" id="cat" viewBox="0 0 160 96" aria-hidden="true">
-      <g class="cat-tail"><path class="tail-o" d="M122 91 Q152 92 151 66 Q150 54 141 52"/><path class="tail-f" d="M122 91 Q152 92 151 66 Q150 54 141 52"/></g>
-      <g class="cat-head">
-        <g class="ear-l"><path class="fur" d="M34 54 Q29 22 40 10 Q44 6 49 10 L72 34Z"/><path class="ear" d="M43 22 Q45 19 48 23 L60 34 L45 40Z"/></g>
-        <g class="ear-r"><path class="fur" d="M126 54 Q131 22 120 10 Q116 6 111 10 L88 34Z"/><path class="ear" d="M117 22 Q115 19 112 23 L100 34 L115 40Z"/></g>
-        <ellipse class="fur" cx="80" cy="62" rx="50" ry="33"/>
-        <path class="stripe" d="M80 31 v10 M71 33 l2 9 M89 33 l-2 9 M31 62 l10 2 M33 71 l10 -1 M129 62 l-10 2 M127 71 l-10 -1"/>
-        <ellipse class="cream" cx="80" cy="75" rx="17" ry="11"/>
-        <ellipse class="blush" cx="44" cy="74" rx="7" ry="4"/><ellipse class="blush" cx="116" cy="74" rx="7" ry="4"/>
-        <g class="cat-eyes">
-          <g class="eye"><ellipse class="iris" cx="60" cy="62" rx="7.4" ry="8.6"/><ellipse class="eyeball" cx="60" cy="62.8" rx="4.4" ry="6.2"/><circle class="shine" cx="57.8" cy="59.4" r="2.7"/><circle class="shine" cx="62.4" cy="65.4" r="1.2"/></g>
-          <g class="eye"><ellipse class="iris" cx="100" cy="62" rx="7.4" ry="8.6"/><ellipse class="eyeball" cx="100" cy="62.8" rx="4.4" ry="6.2"/><circle class="shine" cx="97.8" cy="59.4" r="2.7"/><circle class="shine" cx="102.4" cy="65.4" r="1.2"/></g>
-        </g>
-        <g class="cat-shut"><path d="M52 63 Q60 69 68 63"/><path d="M92 63 Q100 69 108 63"/></g>
-        <g class="cat-joy"><path d="M52 66 Q60 55 68 66"/><path d="M92 66 Q100 55 108 66"/></g>
-        <path class="nose" d="M76.8 70.4 H83.2 L80 74Z"/>
-        <path class="mouth" d="M80 74 V76.6 Q76 80.4 72.5 76.8 M80 76.6 Q84 80.4 87.5 76.8"/>
-        <g class="whisk"><path d="M38 72 L16 67 M38 77 L17 82"/><path d="M122 72 L144 67 M122 77 L143 82"/></g>
-      </g>
-      <g class="cat-paw l"><ellipse class="fur" cx="56" cy="91" rx="12" ry="8"/><path class="toe" d="M51 92 v-3.6 M56 93.6 v-3.6 M61 92 v-3.6"/></g>
-      <g class="cat-paw r"><ellipse class="fur" cx="104" cy="91" rx="12" ry="8"/><path class="toe" d="M99 92 v-3.6 M104 93.6 v-3.6 M109 92 v-3.6"/></g>
-      <g class="zz"><text x="118" y="28">z</text><text x="128" y="17">z</text><text x="137" y="7">Z</text></g>
-      <g class="hearts"><path class="heart" d="M0 -3 C-4 -8 -10 -2 0 5 C10 -2 4 -8 0 -3Z" transform="translate(34 24)"/><path class="heart" d="M0 -3 C-4 -8 -10 -2 0 5 C10 -2 4 -8 0 -3Z" transform="translate(80 14)"/><path class="heart" d="M0 -3 C-4 -8 -10 -2 0 5 C10 -2 4 -8 0 -3Z" transform="translate(126 24)"/></g>
-      <text class="bang" x="80" y="20">!</text>
-    </svg>
     <div class="login-brand">
       <div class="login-logo"><img src="../assets/img/LOGO-KittenCode.png" alt="KITTEN CODE"></div>
-      <h1 style="--n:1">KITTEN CODE Co.,Ltd</h1>
-      <p style="--n:2">บริษัท คิทเท่น โค้ด จำกัด · ระบบหลังบ้าน</p>
+      <p class="login-hello" id="hello" style="--n:1">สวัสดี</p>
+      <p class="login-date" id="today" style="--n:1"></p>
+      <h1 style="--n:2">เข้าสู่ระบบหลังบ้าน</h1>
+      <p class="login-co" style="--n:2">KITTEN CODE Co.,Ltd · บริษัท คิทเท่น โค้ด จำกัด</p>
     </div>
     <div class="login-notice" style="--n:3" role="note"><i class="bi bi-shield-lock"></i><p><b>สำหรับพนักงานบริษัทของเราเท่านั้น</b> ระบบนี้เก็บข้อมูลภายในของบริษัท ผู้ที่ไม่ได้รับอนุญาตไม่สามารถเข้าใช้งานได้</p></div>
 
@@ -76,11 +55,10 @@
       <button type="submit" class="btn btn-primary login-submit" id="signInBtn" style="--n:6">เข้าสู่ระบบ</button>
       <div id="loginError" class="login-error" role="alert" hidden><i class="bi bi-exclamation-circle"></i> <span id="errorText"></span></div>
     </form>
-
-    <div class="login-foot" style="--n:7"><a href="../index.html"><i class="bi bi-arrow-left"></i> กลับหน้าเว็บไซต์</a></div>
   </main>
 
-  <script src="../assets/js/bo/core/mobius.js"></script>
+  <footer class="login-foot">© KITTEN CODE Co.,Ltd</footer>
+
   <script type="module">
     import { auth, db, signInWithEmailAndPassword, setPersistence, browserLocalPersistence, browserSessionPersistence, doc, getDoc } from '../assets/js/bo/core/firebase-config.js';
 
@@ -121,7 +99,6 @@
       box.hidden = false;
       const card = document.querySelector('.login-card');
       card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
-      window.catMood && window.catMood('sad');
       setBusy(false);
       const btn = document.getElementById('signInBtn');
       clearTimeout(btn._t);
@@ -172,13 +149,17 @@
         ok.classList.remove('busy'); ok.disabled = false; ok.classList.add('is-ok');
         ok.innerHTML = '<svg class="lb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> สำเร็จ';
         document.body.classList.add('is-ok');
-        window.catMood && window.catMood('happy'); document.getElementById('cat').classList.remove('shy');
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const go = () => { window.location.href = 'back-office.html#today'; };
-        if (reduce || !window.KCMobius) { go(); return; }
-        // Let the check mark and the happy cat land, then twist away along the Möbius strip.
-        strip && strip.boost(9);
-        setTimeout(() => { const r = ok.getBoundingClientRect(); window.KCMobius.enter(go, { x: r.left + r.width / 2, y: r.top + r.height / 2 }); }, 620);
+        if (reduce) { go(); return; }
+        // The card lifts away, the sky rushes up and a night-blue circle opens from the button, then we go in.
+        setTimeout(() => {
+          const r = ok.getBoundingClientRect(), wipe = document.createElement('div');
+          wipe.className = 'login-wipe'; wipe.style.setProperty('--x', (r.left + r.width / 2) + 'px'); wipe.style.setProperty('--y', (r.top + r.height / 2) + 'px');
+          document.body.appendChild(wipe); void wipe.offsetWidth; wipe.classList.add('on');
+          try { sessionStorage.setItem('kc_arrive', '1'); } catch (_) { /* storage blocked */ }
+          setTimeout(go, 560);
+        }, 520);
       } catch (error) {
         console.error("Login error:", error);
         if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
@@ -189,56 +170,24 @@
       }
     };
   
-    const strip = window.KCMobius ? window.KCMobius.ambient(document.getElementById('mobius')) : null;
     // Returning users land straight in the password field.
     if (document.getElementById('username').value) setTimeout(() => document.getElementById('password').focus(), 350);
 
-    // The cat: eyes and head follow the pointer, a nod for each key typed, paws over the eyes for the
-    // password, ears twitch, falls asleep when left alone, startled by Caps Lock, happy on success.
-    const cat = document.getElementById('cat');
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const uEl = document.getElementById('username'), pEl = document.getElementById('password'), caps = document.getElementById('capsHint');
-    const look = (x, y, tilt) => { cat.style.setProperty('--lx', x.toFixed(2) + 'px'); cat.style.setProperty('--ly', y.toFixed(2) + 'px'); if (tilt !== undefined) cat.style.setProperty('--tilt', tilt.toFixed(1) + 'deg'); };
-    let idleT = 0;
-    const wake = () => { if (cat.classList.contains('sleep')) cat.classList.remove('sleep'); clearTimeout(idleT); idleT = setTimeout(() => { if (!document.body.classList.contains('is-ok')) cat.classList.add('sleep'); }, 14000); };
-    wake();
-    ['keydown', 'pointerdown', 'focusin'].forEach((ev) => addEventListener(ev, wake));
-    if (!calm && matchMedia('(pointer: fine)').matches) {
-      let raf = 0;
-      addEventListener('pointermove', (e) => {
-        wake();
-        if (raf || cat.classList.contains('shy')) return;
-        raf = requestAnimationFrame(() => {
-          raf = 0;
-          const r = cat.getBoundingClientRect();
-          const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.65);
-          const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260);
-          look(dx / d * 3 * k, dy / d * 2.2 * k, Math.max(-5, Math.min(5, dx / 90)));
-        });
-      });
-    }
-    uEl.addEventListener('focus', () => look(0, 2.2, 0));
-    uEl.addEventListener('input', () => {
-      look(Math.max(-3, Math.min(3, (uEl.value.length - 8) * 0.45)), 2.2, Math.max(-4, Math.min(4, (uEl.value.length - 8) * 0.4)));
-      cat.classList.remove('bob'); void cat.getBoundingClientRect(); cat.classList.add('bob');
-    });
-    pEl.addEventListener('focus', () => { cat.classList.add('shy'); cat.classList.remove('peek'); look(0, 0, 0); });
-    pEl.addEventListener('blur', () => { cat.classList.remove('shy'); caps.hidden = true; cat.classList.remove('wow'); });
-    const capsCheck = (e) => { const on = !!(e.getModifierState && e.getModifierState('CapsLock')); caps.hidden = !on; cat.classList.toggle('wow', on); };
-    pEl.addEventListener('keydown', capsCheck); pEl.addEventListener('keyup', capsCheck);
-    window.catMood = (m) => {
-      cat.classList.remove('sad', 'happy');
-      void cat.getBoundingClientRect();
-      if (m) cat.classList.add(m);
-      if (m === 'sad') setTimeout(() => cat.classList.remove('sad'), 1500);
-    };
+    // Greeting and date follow the clock; the theme button matches the back office setting.
+    const greet = () => { const d = new Date(), h = d.getHours(); document.getElementById('hello').textContent = h < 12 ? 'สวัสดีตอนเช้า' : h < 17 ? 'สวัสดีตอนบ่าย' : 'สวัสดีตอนเย็น'; document.getElementById('today').textContent = d.toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.'; };
+    greet(); setInterval(greet, 20000);
+    const themeBtn = document.getElementById('themeBtn'), paintTheme = () => { themeBtn.innerHTML = '<i class="bi bi-' + (window.KCTheme && window.KCTheme.get() === 'dark' ? 'sun' : 'moon-stars') + '"></i>'; };
+    themeBtn.addEventListener('click', () => { window.KCTheme && window.KCTheme.toggle(); paintTheme(); }); paintTheme();
+    const pEl = document.getElementById('password'), caps = document.getElementById('capsHint');
+    pEl.addEventListener('keydown', (e) => { caps.hidden = !(e.getModifierState && e.getModifierState('CapsLock')); });
+    pEl.addEventListener('keyup', (e) => { caps.hidden = !(e.getModifierState && e.getModifierState('CapsLock')); });
+    pEl.addEventListener('blur', () => { caps.hidden = true; });
 
     document.getElementById('pwToggle').addEventListener('click', () => {
       const i = document.getElementById('password');
       const show = i.type === 'password';
       i.type = show ? 'text' : 'password';
       document.querySelector('#pwToggle i').className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
-      cat.classList.toggle('peek', show);
     });
   </script>
 </body>

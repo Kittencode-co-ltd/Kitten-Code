@@ -714,7 +714,6 @@ button.header-profile-pill:focus-visible { outline: 2px solid var(--kc-accent); 
 
 /* ── Page loader, quick jump ──────────────────────────────── */
 .iframe-wrapper { position: relative; }
-.page-loader { position: absolute; left: 50%; top: 50%; width: 10rem; height: 10rem; margin: -5rem 0 0 -5rem; pointer-events: none; animation: kc-fade 0.2s; }
 .header-search { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 0.7rem 0 0.9rem; border: 1px solid var(--kc-line-strong); border-radius: 12px; background: var(--kc-surface); color: var(--kc-muted); font: inherit; font-size: 0.82rem; cursor: pointer; box-shadow: 0 2px 0 var(--kc-line-strong); transition: transform var(--dur-base) var(--ease-spring), color var(--dur-fast); }
 .header-search:hover { color: var(--kc-text); transform: translateY(-1px); } .header-search:active { transform: translateY(2px); box-shadow: none; }
 .header-search kbd { padding: 0.05rem 0.4rem; border: 1px solid var(--kc-line-strong); border-radius: 6px; font: 600 0.68rem var(--kc-font-mono); }
@@ -726,11 +725,9 @@ button.header-profile-pill:focus-visible { outline: 2px solid var(--kc-accent); 
 .qj-item { display: flex; align-items: center; gap: 0.75rem; min-height: 2.6rem; padding: 0 0.8rem; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--kc-text); font: inherit; text-align: left; cursor: pointer; animation: kc-rise 0.28s var(--ease-out) backwards; }
 .qj-item i { width: 1.2rem; color: var(--kc-accent); }
 .qj-item:hover, .qj-item.on { background: var(--kc-accent-soft); border-color: color-mix(in srgb, var(--kc-accent) 35%, transparent); }
-@media (prefers-reduced-motion: reduce) { .qj-item, .page-loader { animation: none; } }
-
+@media (prefers-reduced-motion: reduce) { .qj-item, 
 .menu-ind::before { content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 3px; background: var(--kc-brand, #ff4a17); }
 .route-bar { background: var(--kc-brand, #ff4a17); }
-.page-loader { width: 8rem; height: 8rem; margin: -4rem 0 0 -4rem; }
 
 /* ── Finder groups and the help drawer ────────────────────── */
 .qj .kb-box { width: min(34rem, 100%); }
@@ -751,3 +748,8 @@ button.header-profile-pill:focus-visible { outline: 2px solid var(--kc-accent); 
 @keyframes help-in { from { transform: translateX(24px); opacity: 0; } }
 @media (max-width: 639px) { .header-help { display: none; } }
 @media (prefers-reduced-motion: reduce) { .help, .help li { animation: none; } }
+
+/* Arriving from the login screen: the night-blue cover fades away to show the page */
+.arrive { position: fixed; inset: 0; z-index: 2000; background: var(--kc-night, #15222b); pointer-events: none; animation: arrive-out 0.6s 0.3s ease forwards; }
+@keyframes arrive-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .arrive { display: none; } }

@@ -25,12 +25,10 @@
     <link href="../assets/css/bo/base.css" rel="stylesheet">
     <link href="../assets/css/bo/components.css" rel="stylesheet">
     <link href="../assets/css/bo/shell.css" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/bo/mobius.css">
-    <script src="../assets/js/bo/core/mobius.js"></script>
 </head>
 
 <body class="bo-shell" style="display: none;">
-    <script>window.KCMobius && window.KCMobius.arrive();</script>
+    <script>try { if (sessionStorage.getItem('kc_arrive')) { sessionStorage.removeItem('kc_arrive'); var a = document.createElement('div'); a.className = 'arrive'; document.documentElement.appendChild(a); setTimeout(function () { a.remove(); }, 1400); } } catch (e) { }</script>
 
     <!-- Sidebar Overlay for <1024px Drawer -->
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileDrawer()"></div>

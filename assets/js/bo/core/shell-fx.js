@@ -27,18 +27,11 @@
         else { bar.style.transition = 'width .25s ease-out, opacity .4s .25s'; bar.style.width = '100%'; fade = setTimeout(() => { bar.style.opacity = '0'; }, 120); }
     }).observe(frame, { attributes: true, attributeFilter: ['class'] });
 
-    // ── Page change: the new page swings in on a half twist, with a small turning strip while it loads ──
-    const wrap = frame.parentElement; let loader = null, loaderT = 0, ctl = null, wasLoading = frame.classList.contains('is-loading');
-    function dropLoader() { clearTimeout(loaderT); if (ctl) ctl.stop(); if (loader) loader.remove(); loader = ctl = null; }
+    // ── Page change: the new page swings in with a short, light motion ──
+    let wasLoading = frame.classList.contains('is-loading');
     new MutationObserver(() => {
         const now = frame.classList.contains('is-loading'); if (now === wasLoading) return; wasLoading = now;
-        if (now) {
-            dropLoader();
-            loaderT = setTimeout(() => { if (!window.KCMobius) return; loader = document.createElement('canvas'); loader.className = 'page-loader'; wrap.appendChild(loader); ctl = window.KCMobius.ambient(loader, { speed: 3.2, zoom: 1.35 }); }, 140);
-        } else {
-            dropLoader();
-            if (!calm) frame.animate([{ transform: 'perspective(1600px) translateY(10px) rotateY(-5deg) scale(0.985)', opacity: 0 }, { transform: 'perspective(1600px) translateY(0) rotateY(0deg) scale(1)', opacity: 1 }], { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' });
-        }
+        if (!now && !calm) frame.animate([{ transform: 'translateY(10px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
     }).observe(frame, { attributes: true, attributeFilter: ['class'] });
 
     // ── Finder (Cmd/Ctrl+K or the header button): say what you want to do, or type a page name ──

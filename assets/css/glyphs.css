@@ -1,0 +1,6 @@
+/* Code symbols that drift upward, the same effect as the public home page hero. Transform and opacity only, so it stays cheap. */
+.kc-glyphs { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.kc-glyphs span { position: absolute; left: var(--x); bottom: -40px; font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: calc(22px * var(--s)); color: rgba(255, 74, 23, 0.4); animation: kcGlyphRise 16s linear infinite; animation-delay: var(--d); will-change: transform; }
+.kc-glyphs span:nth-child(3n) { color: rgba(157, 176, 189, 0.32); }
+@keyframes kcGlyphRise { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: 1; } 85% { opacity: 0.6; } 100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .kc-glyphs span { animation: none; bottom: auto; top: calc(var(--s) * 40%); opacity: 0.35; } }
