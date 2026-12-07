@@ -120,6 +120,7 @@
       return '<li><a href="' + section(n[1]) + '" data-i18n="nav.' + n[0] + '">' + FALLBACK.nav[n[0]] + '</a></li>';
     }).join('');
     useful += '<li><a href="' + ROOT + 'trust.html" data-i18n="footer.trust">Trust &amp; data care</a></li>';
+    useful += '<li><a href="' + ROOT + 'demo/index.html" data-i18n="footer.demos">Live demos</a></li>';
     var services = SERVICES.map(function (s) {
       return '<li><a href="' + ROOT + 'services/service-' + s[1] + '.html" data-i18n="services.list.' + s[0] + '.title">' +
         FALLBACK.services[s[0]] + '</a></li>';

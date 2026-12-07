@@ -157,6 +157,96 @@ VIDEO = {
     "publisher": {"@id": BASE + "#organization"},
 }
 
+# ---- Live demos (demo/): interactive sample systems. FAQ text is read from assets/i18n/en.json (demo.*),
+# the same words the page shows, so the structured data never drifts from the page.
+DEMO_HUB = ("demo/index.html",
+            "Live demos: try POS, ERP, CRM & HRM systems — KITTEN CODE",
+            "ทดลองระบบตัวอย่างฟรี: POS, ERP, CRM, HRM, ระบบจองและ AI จาก KITTEN CODE. Try working demos of custom business "
+            "systems built in Thailand, with sample data in your browser.",
+            "hub")
+DEMOS = [
+    ("demo/qr-ordering.html",
+     "ระบบสแกน QR สั่งอาหาร & จองคิวร้านอาหาร | Restaurant QR ordering & queue system — KITTEN CODE",
+     "ทดลองระบบสแกน QR สั่งอาหาร จองคิวหน้าร้าน จอครัว และจ่ายด้วย PromptPay. Try a live restaurant scan-to-order, "
+     "kitchen display and queue system, then have KITTEN CODE build one for your restaurant.",
+     "qr", "Restaurant QR ordering and queue system"),
+    ("demo/ticketing.html",
+     "ระบบจองตั๋วหนัง คอนเสิร์ต เลือกที่นั่ง | Cinema & concert ticketing system — KITTEN CODE",
+     "ทดลองระบบจองตั๋วเลือกที่นั่ง ล็อกที่นั่งพร้อมนับถอยหลัง จ่ายด้วย PromptPay และสแกนตั๋ว QR หน้างาน. "
+     "Try a live seat-map ticketing system with seat hold, PromptPay and QR check-in.",
+     "ticket", "Cinema and concert ticketing system"),
+    ("demo/event-agency.html",
+     "ระบบจัดการงานอีเวนต์ สำหรับเอเจนซี่ | Event agency management system — KITTEN CODE",
+     "ทดลองระบบผู้ช่วยเอเจนซี่จัดอีเวนต์: บัตรเชิญออนไลน์ RSVP เช็กอินด้วย QR ไทม์ไลน์ ซัพพลายเออร์ และงบประมาณ. "
+     "Try a live event agency system with e-invites, RSVP, QR check-in, timeline, suppliers and budget.",
+     "event", "Event agency management system"),
+    ("demo/factory.html",
+     "ระบบโรงงาน HRM ERP POS ลงเวลา สั่งผลิต สต็อก | Factory HRM, ERP & POS system — KITTEN CODE",
+     "ทดลองระบบโรงงาน: ลงเวลาและขอลาผ่านมือถือ ใบสั่งผลิตตัดวัตถุดิบตามสูตร (BOM) สต็อก และขายหน้าร้าน. "
+     "Try a live factory system: clock-in and leave, production orders by BOM, stock and a sales counter.",
+     "factory", "Factory HRM, ERP and POS system"),
+    ("demo/e-tax.html",
+     "ระบบ e-Tax Invoice ใบกำกับภาษีอิเล็กทรอนิกส์ วางบิล PromptPay | e-Tax invoice system — KITTEN CODE",
+     "ทดลองระบบออกใบเสนอราคา ใบแจ้งหนี้ ใบเสร็จ/ใบกำกับภาษี คำนวณ VAT 7% และหัก ณ ที่จ่าย 3% พร้อม QR พร้อมเพย์. "
+     "Try a live e-Tax invoice and PromptPay billing system for Thai businesses.",
+     "etax", "e-Tax invoice and PromptPay billing system"),
+    ("demo/ai-agent.html",
+     "แชทบอท AI ตอบแชท LINE OA อัตโนมัติ | AI chat agent for LINE OA — KITTEN CODE",
+     "ทดลองแชทบอท AI ที่ตอบลูกค้า เช็กสต็อก รับจอง และส่งต่อให้พนักงาน ดูเบื้องหลังว่าผู้ช่วยเข้าใจอะไรและใช้เครื่องมืออะไร. "
+     "Try a scripted AI chat agent that answers customers, checks stock, takes bookings and hands off to staff.",
+     "agent", "AI chat agent for LINE OA and web chat"),
+    ("demo/clinic-booking.html",
+     "ระบบจองคิวคลินิก ร้านเสริมสวย สะสมแต้ม | Clinic & salon booking system — KITTEN CODE",
+     "ทดลองระบบจองคิวออนไลน์สำหรับคลินิกและร้านเสริมสวย แจ้งเตือนนัด ตารางพนักงาน และสมาชิกสะสมแต้ม. "
+     "Try a live clinic and salon booking system with reminders, staff schedule and loyalty points.",
+     "clinic", "Clinic and salon booking system"),
+    ("demo/sales-dashboard.html",
+     "แดชบอร์ดยอดขาย พยากรณ์ยอดขาย หลายสาขา | Sales dashboard with forecast — KITTEN CODE",
+     "ทดลองแดชบอร์ดยอดขายหลายสาขา กรองตามช่องทาง กราฟรายวัน ช่วงเวลาขายดี และพยากรณ์ 7 วัน. "
+     "Try a live sales dashboard with branch and channel filters, best sellers, busy hours and a 7-day forecast.",
+     "bi", "Sales dashboard with forecast"),
+    ("demo/project-estimator.html",
+     "ระบบประเมินราคาโปรเจกต์ ใบเสนอราคาออนไลน์ | Project scope & price estimator — KITTEN CODE",
+     "ทดลองระบบประเมินขอบเขต ระยะเวลา และช่วงงบประมาณโปรเจกต์ซอฟต์แวร์ แล้วส่งสรุปทางอีเมล. Try a live project estimator that turns type, features and scale into effort, a timeline and a budget range.",
+     "est", "Project scope and price estimator"),
+    ("demo/repair-tracking.html",
+     "ระบบติดตามงานซ่อม ร้านซ่อมมือถือ คอมพิวเตอร์ | Repair tracking system — KITTEN CODE",
+     "ทดลองระบบรับงานซ่อม ส่งใบเสนอราคาให้ลูกค้าอนุมัติ ติดตามสถานะด้วยเลขงาน และส่งมอบพร้อมประกัน. Try a live repair tracking system with job numbers, online quote approval, status updates and warranty.",
+     "repair", "Repair tracking system"),
+    ("demo/workshop-certificate.html",
+     "ระบบลงทะเบียนอบรม เช็กอิน QR ออกใบประกาศ | Workshop registration & certificate system — KITTEN CODE",
+     "ทดลองระบบลงทะเบียนอบรมจำกัดที่นั่ง เช็กอินด้วย QR ออกใบประกาศนียบัตร และหน้าตรวจสอบใบประกาศออนไลน์. Try a live workshop registration system with QR check-in and certificates anyone can verify online.",
+     "train", "Workshop registration and certificate system"),
+    ("demo/iot-dashboard.html",
+     "แดชบอร์ด IoT ห้องเย็น สมาร์ทฟาร์ม แจ้งเตือน LINE | IoT monitoring dashboard — KITTEN CODE",
+     "ทดลองแดชบอร์ด IoT ติดตามอุณหภูมิ ความชื้น และความชื้นดินแบบสด แจ้งเตือนเมื่อค่าเกิน และสั่งงานอุปกรณ์ระยะไกล. Try a live IoT dashboard with sensor readings, out-of-range alerts and remote control.",
+     "iot", "IoT monitoring dashboard"),
+    ("demo/dorm-management.html",
+     "ระบบหอพัก อพาร์ตเมนต์ จดมิเตอร์ ออกบิล LINE | Dorm & apartment management system — KITTEN CODE",
+     "ทดลองระบบจัดการหอพัก จดมิเตอร์น้ำไฟ ออกบิลรายเดือนพร้อม QR พร้อมเพย์ ส่งบิลและประกาศทาง LINE. Try a live dorm and apartment management system with meter readings, monthly bills, PromptPay and LINE notices.",
+     "dorm", "Dorm and apartment management system"),
+    ("demo/pc-builder.html",
+     "ระบบจัดสเปกคอม เช็กความเข้ากันได้ ราคารวม | PC builder with compatibility check — KITTEN CODE",
+     "ทดลองระบบจัดสเปกคอมออนไลน์ เลือกอุปกรณ์ทีละชิ้น ตรวจซ็อกเก็ต แรม วัตต์ ความยาวการ์ดจอ และดูราคารวม. Try a live PC builder that checks socket, memory, power and card length and shows the total price.",
+     "pc", "PC builder with compatibility check"),
+    ("demo/video-review.html",
+     "ระบบส่งงานวิดีโอ รีวิว คอมเมนต์ตามเวลา อนุมัติงาน | Video review & approval system — KITTEN CODE",
+     "ทดลองระบบรีวิววิดีโอ คอมเมนต์ตรงวินาทีที่ต้องแก้ ขอแก้ไข ดูเวอร์ชันใหม่ และอนุมัติในลิงก์เดียว. Try a live video review system with time-coded comments, versions and client approval.",
+     "video", "Video review and approval system"),
+    ("demo/delivery-tracking.html",
+     "แอปเดลิเวอรี สั่งอาหาร ติดตามไรเดอร์ | Delivery app with rider tracking — KITTEN CODE",
+     "ทดลองแอปสั่งอาหารของร้านเอง จอครัว มอบหมายไรเดอร์ และติดตามไรเดอร์บนแผนที่สดจนถึงหน้าบ้าน. Try a live delivery app with a kitchen screen, rider dispatch and live map tracking.",
+     "deliv", "Delivery app with rider tracking"),
+    ("demo/warehouse-wms.html",
+     "ระบบคลังสินค้า WMS สแกนบาร์โค้ด รับเข้า หยิบ ตรวจนับ | Warehouse management system — KITTEN CODE",
+     "ทดลองระบบคลังสินค้า รับเข้าด้วยบาร์โค้ด จัดเก็บตามตำแหน่ง หยิบสินค้าตามเส้นทางสั้นสุด ตรวจนับและสต็อกการ์ด. Try a live WMS with barcode receiving, put-away, route-sorted picking, blind counts and stock cards.",
+     "wms", "Warehouse management system (WMS)"),
+    ("demo/fitness-membership.html",
+     "Fitness membership & class booking system with QR check-in",
+     "Try a gym membership system: buy a plan, book classes with seat limits and a waitlist, check in by QR and watch the front desk roster update live.",
+     "fit", "Fitness membership and class booking"),
+]
+
 HOME_TITLE = "KITTEN CODE (คิทเท่น โค้ด) — Web, Mobile App, AI & Multimedia Agency in Thailand"
 HOME_DESC = ("KITTEN CODE (บริษัท คิทเท่น โค้ด จำกัด) is a registered digital agency in Thailand: "
              "custom web and mobile apps, chatbots, ERP/CRM/POS, data analytics, AI training and multimedia production.")
@@ -223,6 +313,7 @@ def links_block(prefix):
     items = [("Home", "index.html"), ("Trust & Data Care", "trust.html")]
     items += [(t.split(" — ")[0], p) for p, t, _ in LEGAL]
     items += [(name, path) for path, name, *_ in SERVICES]
+    items += [("Live demos", DEMO_HUB[0])] + [(d[4], d[0]) for d in DEMOS]
     items += [(f"{name} — {role}", path) for path, name, role, _ in TEAM]
     lis = "\n".join(f'      <li><a href="{prefix}{p}">{esc(n)}</a></li>' for n, p in items)
     return ("  <!-- kc-links: generated by scripts/seo.py -->\n"
@@ -311,6 +402,38 @@ def main():
         ]))
         urls.append((url, "0.8"))
 
+    # Live demos
+    en = json.loads((ROOT / "assets/i18n/en.json").read_text(encoding="utf-8"))["demo"]
+
+    def faq(block):
+        return {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": block[f"faq_q{i}"],
+             "acceptedAnswer": {"@type": "Answer", "text": block[f"faq_a{i}"]}} for i in range(1, 5)]}
+
+    rel, title, desc, _ = DEMO_HUB
+    hub_url = BASE + rel
+    write_page(rel, head_block(title, desc, hub_url, [
+        ORG_REF,
+        {"@type": "CollectionPage", "url": hub_url, "name": title, "description": desc, "about": {"@id": ORG_ID},
+         "hasPart": [{"@type": "WebPage", "url": BASE + d[0], "name": d[4]} for d in DEMOS]},
+        faq(en["hub"]),
+        crumbs(("Home", BASE), ("Live demos", hub_url)),
+    ]))
+    urls.append((hub_url, "0.8"))
+    for rel, title, desc, key, short in DEMOS:
+        url = BASE + rel
+        write_page(rel, head_block(title, desc, url, [
+            ORG_REF,
+            {"@type": "Service", "name": short, "serviceType": "Custom software development", "description": desc,
+             "url": url, "provider": {"@id": ORG_ID}, "areaServed": {"@type": "Country", "name": "Thailand"}},
+            {"@type": "WebApplication", "name": short + " (live demo)", "url": url + "#try",
+             "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser",
+             "isAccessibleForFree": True, "creator": {"@id": ORG_ID}},
+            faq(en[key]),
+            crumbs(("Home", BASE), ("Live demos", hub_url), (short, url)),
+        ]))
+        urls.append((url, "0.7"))
+
     # Team
     for rel, name, role, img in TEAM:
         url = BASE + rel
@@ -384,6 +507,10 @@ def write_llms_txt():
         "",
     ]
     lines += [f"- [{name}]({BASE}{rel}): {desc}" for rel, name, _st, desc, _p in SERVICES]
+    lines += ["", "## Live demos (try them in the browser, sample data only)", "",
+              f"- [All live demos]({BASE}{DEMO_HUB[0]}): working sample POS, ERP, CRM, HRM, booking and AI systems; "
+              "KITTEN CODE builds custom versions for Thai businesses"]
+    lines += [f"- [{d[4]}]({BASE}{d[0]}): {d[2]}" for d in DEMOS]
     lines += ["", "## Team", ""]
     lines += [f"- [{name}]({BASE}{rel}): {role}" for rel, name, role, _img in TEAM]
     lines += ["", "## More", "",

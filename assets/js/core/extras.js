@@ -98,8 +98,47 @@
     credentials: 'depa ip mart asean copyright dbd ลิขสิทธิ์ รางวัล'
   };
 
+  // live demos: [i18n key, page slug, icon, extra search words people type]
+  var DEMOS = [
+    ['qr', 'qr-ordering', 'bi-qr-code-scan', 'qr ordering restaurant queue kitchen menu table สแกน สั่งอาหาร จองคิว ร้านอาหาร คิว เมนู จอครัว pos'],
+    ['ticket', 'ticketing', 'bi-ticket-perforated', 'ticket ticketing cinema concert seat booking จองตั๋ว ตั๋วหนัง คอนเสิร์ต ที่นั่ง โรงหนัง'],
+    ['event', 'event-agency', 'bi-calendar-event', 'event agency organizer rsvp invitation check-in อีเวนต์ อีเว้นท์ จัดงาน ออแกไนเซอร์ บัตรเชิญ เช็กอิน crm'],
+    ['factory', 'factory', 'bi-buildings', 'factory manufacturing hrm hr erp pos bom stock clock in leave payroll โรงงาน ผลิต ลงเวลา ขอลา สต็อก วัตถุดิบ เงินเดือน บุคคล'],
+    ['etax', 'e-tax', 'bi-receipt', 'e-tax etax invoice receipt quotation vat withholding promptpay billing ใบกำกับภาษี ใบเสร็จ ใบแจ้งหนี้ ใบเสนอราคา วางบิล ภาษี หัก ณ ที่จ่าย พร้อมเพย์ erp บัญชี'],
+    ['agent', 'ai-agent', 'bi-chat-dots', 'ai agent chatbot line oa line official account messenger auto reply แชทบอท ไลน์ ตอบแชท อัตโนมัติ เอไอ'],
+    ['clinic', 'clinic-booking', 'bi-calendar2-heart', 'clinic salon spa booking appointment loyalty points member คลินิก ร้านเสริมสวย สปา จองคิว นัดหมาย สะสมแต้ม สมาชิก ทันตกรรม'],
+    ['bi', 'sales-dashboard', 'bi-graph-up-arrow', 'dashboard bi sales report forecast analytics แดชบอร์ด ยอดขาย รายงาน พยากรณ์ วิเคราะห์ข้อมูล หลายสาขา'],
+    ['est', 'project-estimator', 'bi-calculator', 'estimate estimator quote quotation price calculator scope budget lead ประเมินราคา ใบเสนอราคา คำนวณราคา งบประมาณ ขอบเขตงาน ค่าทำเว็บ ค่าทำแอป'],
+    ['repair', 'repair-tracking', 'bi-tools', 'repair service job tracking ticket warranty phone computer ซ่อม ร้านซ่อม ติดตามงานซ่อม ซ่อมมือถือ ซ่อมคอม ใบรับเครื่อง ประกัน สถานะงาน'],
+    ['train', 'workshop-certificate', 'bi-award', 'workshop training seminar course registration check-in certificate verify อบรม สัมมนา ลงทะเบียน เช็กอิน ใบประกาศ ใบประกาศนียบัตร เกียรติบัตร ตรวจสอบใบประกาศ'],
+    ['iot', 'iot-dashboard', 'bi-broadcast', 'iot sensor monitoring temperature humidity cold room cold chain smart farm greenhouse alert ไอโอที เซนเซอร์ วัดอุณหภูมิ ห้องเย็น สมาร์ทฟาร์ม โรงเรือน แจ้งเตือน ความชื้น'],
+    ['dorm', 'dorm-management', 'bi-house-door', 'dorm dormitory apartment rental room tenant meter bill rent line หอพัก อพาร์ตเมนต์ ห้องเช่า ผู้เช่า จดมิเตอร์ ค่าน้ำ ค่าไฟ บิลค่าเช่า แจ้งหนี้'],
+    ['pc', 'pc-builder', 'bi-pc-display', 'pc builder configurator custom pc spec compatibility cpu gpu psu จัดสเปกคอม ประกอบคอม สเปกคอม การ์ดจอ ซีพียู พาวเวอร์ เช็กความเข้ากันได้'],
+    ['video', 'video-review', 'bi-camera-reels', 'video review approval feedback comment timecode version production agency client ส่งงานวิดีโอ รีวิววิดีโอ คอมเมนต์ ขอแก้ อนุมัติงาน โปรดักชัน ตัดต่อ'],
+    ['deliv', 'delivery-tracking', 'bi-scooter', 'delivery app food ordering rider tracking dispatch map gps เดลิเวอรี ส่งอาหาร แอปสั่งอาหาร ไรเดอร์ ติดตามไรเดอร์ แผนที่ จัดส่ง'],
+    ['wms', 'warehouse-wms', 'bi-upc-scan', 'wms warehouse inventory stock barcode scan receiving picking packing cycle count stock card คลังสินค้า สต็อก บาร์โค้ด รับสินค้า หยิบสินค้า ตรวจนับ นับสต็อก สต็อกการ์ด'],
+    ['fit', 'fitness-membership', 'bi-activity', 'fitness gym membership class booking yoga waitlist qr check-in ฟิตเนส ยิม สมาชิก จองคลาส เช็กอิน 健身 会员 フィットネス ジム 피트니스 헬스장']
+  ];
+
   function buildIndex() {
     var items = [];
+    items.push({
+      title: t('demo.hub.title', 'Live demos'),
+      body: t('demo.hub.lead', ''),
+      extra: 'demo demos try sample example live ทดลอง ตัวอย่าง ทดลองใช้ ระบบตัวอย่าง เดโม่ ' + DEMOS.map(function (d) { return t('demo.items.' + d[0] + '.title', ''); }).join(' '),
+      href: ROOT + 'demo/index.html',
+      icon: 'bi-play-circle'
+    });
+    DEMOS.forEach(function (d) {
+      var feats = raw('demo.' + d[0] + '.features');
+      items.push({
+        title: t('demo.items.' + d[0] + '.title', d[1].replace(/-/g, ' ')),
+        body: [t('demo.items.' + d[0] + '.desc', ''), t('demo.' + d[0] + '.lead', ''), Array.isArray(feats) ? feats.join(' · ') : ''].join(' '),
+        extra: 'demo ทดลอง ตัวอย่าง ' + d[3],
+        href: ROOT + 'demo/' + d[1] + '.html',
+        icon: d[2]
+      });
+    });
     SERVICES.forEach(function (s) {
       var feats = raw('services.list.' + s[0] + '.features');
       items.push({

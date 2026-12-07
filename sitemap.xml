@@ -28,6 +28,25 @@
   <url><loc>https://kitten-code.com/services/service-pc-build.html</loc><priority>0.8</priority></url>
   <url><loc>https://kitten-code.com/services/service-phone-repair.html</loc><priority>0.8</priority></url>
   <url><loc>https://kitten-code.com/services/service-pc-repair.html</loc><priority>0.8</priority></url>
+  <url><loc>https://kitten-code.com/demo/index.html</loc><priority>0.8</priority></url>
+  <url><loc>https://kitten-code.com/demo/qr-ordering.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kitten-code.com/demo/ticketing.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kitten-code.com/demo/event-agency.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kitten-code.com/demo/factory.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kitten-code.com/demo/e-tax.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kitten-code.com/demo/ai-agent.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kitten-code.com/demo/clinic-booking.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kitten-code.com/demo/sales-dashboard.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kitten-code.com/demo/project-estimator.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kitten-code.com/demo/repair-tracking.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kitten-code.com/demo/workshop-certificate.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kitten-code.com/demo/iot-dashboard.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kitten-code.com/demo/dorm-management.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kitten-code.com/demo/pc-builder.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kitten-code.com/demo/video-review.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kitten-code.com/demo/delivery-tracking.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kitten-code.com/demo/warehouse-wms.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kitten-code.com/demo/fitness-membership.html</loc><priority>0.7</priority></url>
   <url><loc>https://kitten-code.com/team-profile/profile-ceo.html</loc><priority>0.5</priority></url>
   <url><loc>https://kitten-code.com/team-profile/profile-dev.html</loc><priority>0.5</priority></url>
   <url><loc>https://kitten-code.com/team-profile/profile-dev-jui.html</loc><priority>0.5</priority></url>
