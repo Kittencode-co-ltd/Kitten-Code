@@ -128,6 +128,41 @@
           "@type": "WebPage",
           "url": "https://kitten-code.com/demo/fitness-membership.html",
           "name": "Fitness membership and class booking"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://kitten-code.com/demo/online-course.html",
+          "name": "Online course, quiz and learner progress"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://kitten-code.com/demo/requirements-workflow.html",
+          "name": "Requirements to workflow and use cases"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://kitten-code.com/demo/online-shop.html",
+          "name": "Online shop with cart, payment and stock"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://kitten-code.com/demo/hr-payroll.html",
+          "name": "HR system: time clock, leave and payroll"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://kitten-code.com/demo/hotel-booking.html",
+          "name": "Hotel and resort booking with front desk"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://kitten-code.com/demo/school-system.html",
+          "name": "School system: records, timetable and grades"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://kitten-code.com/demo/crm-pipeline.html",
+          "name": "CRM sales pipeline"
         }
       ]
     },
@@ -221,263 +256,392 @@
             <li class="current" data-i18n="demo.hub.title">Live demos</li>
           </ol>
         </nav>
-        <p class="demo-kicker" data-i18n="demo.common.live_demo">Live demo</p>
-        <h1 class="demo-h1" data-i18n="demo.hub.h1">Try our systems before you talk to us</h1>
-        <p class="demo-lead" data-i18n="demo.hub.lead">KITTEN CODE builds custom POS, ERP, CRM and HRM systems for Thai businesses. The demos below work like the real thing, with sample data, right in your browser. If one fits your business, email us and we'll tailor it to the way you work.</p>
-        <ul class="demo-facts">
-          <li><i class="bi bi-window" aria-hidden="true"></i><span data-i18n="demo.hub.fact1">Works in your browser</span></li>
-          <li><i class="bi bi-shield-check" aria-hidden="true"></i><span data-i18n="demo.hub.fact2">Sample data only</span></li>
-          <li><i class="bi bi-person-x" aria-hidden="true"></i><span data-i18n="demo.hub.fact3">No sign-up</span></li>
-        </ul>
+        <div class="demo-hero-head">
+          <h1 class="demo-h1" data-i18n="demo.hub.h1">Try our systems before you talk to us</h1>
+          <p class="demo-lead" data-i18n="demo.hub.lead">Click around and try them now, no sign-up needed. We tailor every system to the way your organisation works, from web and mobile apps to ERP and AI chatbots. Need something that isn&#39;t in the demos? We can build it.</p>
+          <div class="demo-hero-ctas">
+            <a class="btn-kc" href="mailto:kittencode.co.ltd@gmail.com?subject=Custom%20system%20inquiry"><i class="bi bi-envelope" aria-hidden="true"></i> <span data-i18n="mail.kicker">Email us</span></a>
+            <a class="demo-hero-link" href="#demo-list"><span data-i18n="demo.hub.see_all">See all 25 demos</span> <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+          </div>
+          <dl class="demo-stats" data-demo-stats>
+            <div><dd data-stat="demos">25</dd><dt data-i18n="demo.hub.stat_demos">working demos</dt></div>
+            <div><dd data-stat="ind">9</dd><dt data-i18n="demo.hub.stat_ind">business types</dt></div>
+            <div><dd data-stat="types">7</dd><dt data-i18n="demo.hub.stat_types">system types</dt></div>
+          </dl>
+          <ul class="demo-facts">
+            <li data-i18n="demo.hub.fact1">Works in your browser</li>
+            <li data-i18n="demo.hub.fact2">Sample data only</li>
+            <li data-i18n="demo.hub.fact3">No sign-up</li>
+          </ul>
+        </div>
+        <figure class="demo-hero-img">
+          <img src="../assets/img/demo/demo-hero.jpg" width="1200" height="800" alt="KITTEN CODE cat mascot holding a tablet that shows a live demo" data-i18n-alt="demo.hub.hero_alt" fetchpriority="high">
+        </figure>
       </div>
     </section>
 
-    <section class="demo-hub section">
+    <section class="demo-hub section" id="demo-list">
       <div class="container">
-        <div class="demo-filters" data-demo-filter>
-          <div class="demo-filter" role="group" data-group="cats" aria-label="System"><span class="demo-filter-l" data-i18n="demo.common.by_type">System</span></div>
-          <div class="demo-filter" role="group" data-group="ind" aria-label="Industry"><span class="demo-filter-l" data-i18n="demo.common.by_ind">Industry</span></div>
+        <div class="demo-layout">
+          <aside class="demo-side">
+            <div class="demo-filters" data-demo-filter>
+              <div class="demo-filter" role="group" data-group="ind" aria-label="Industry"><span class="demo-filter-l" data-i18n="demo.common.by_ind">Industry</span></div>
+            </div>
+          </aside>
+
+          <div class="demo-grid">
+
+            <a class="demo-card is-live" href="qr-ordering.html" data-ind="food" data-min="2" data-cats="pos crm booking" style="--i:0">
+              <span class="demo-ind"><i class="bi bi-cup-hot" aria-hidden="true"></i><span data-i18n="demo.ind.food">Food &amp; café</span></span>
+              <div class="demo-art demo-art-qr" aria-hidden="true">
+                <div class="da-phone"><span class="da-notch"></span><span class="da-row"></span><span class="da-row"></span><span class="da-row s"></span><span class="da-cta"></span></div>
+                <div class="da-screen"><span class="da-tk"></span><span class="da-tk"></span><span class="da-tk fly"></span></div>
+              </div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>POS</span><span>CRM</span></p>
+                <h2 data-i18n="demo.items.qr.title">Restaurant queue &amp; scan-to-order</h2>
+                <p data-i18n="demo.items.qr.desc">Guests scan a QR at the table, order and pay by PromptPay; the kitchen screen and the front queue update live.</p>
+                <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.qr.phone_label">Guest's phone</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-shop" aria-hidden="true"></i><span data-i18n="demo.qr.console">Staff screen</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.qr.m1">Send an order from the phone</li><li data-i18n="demo.qr.m2">Move it through the kitchen</li><li data-i18n="demo.qr.m3">Pay with the sample PromptPay QR</li><li data-i18n="demo.qr.m4">Get a queue number, then call it</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="ticketing.html" data-ind="event" data-min="2" data-cats="booking pos" style="--i:1">
+              <span class="demo-ind"><i class="bi bi-stars" aria-hidden="true"></i><span data-i18n="demo.ind.event">Events</span></span>
+              <div class="demo-art demo-art-seats" aria-hidden="true"><div class="da-stage"></div><div class="da-seats"></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span data-i18n="demo.cat.booking">Booking</span><span>POS</span></p>
+                <h2 data-i18n="demo.items.ticket.title">Cinema &amp; concert ticketing</h2>
+                <p data-i18n="demo.items.ticket.desc">Pick seats on a live seat map, hold them with a countdown and get a QR ticket checked at the door.</p>
+                <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.ticket.phone_label">Customer's phone</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-upc-scan" aria-hidden="true"></i><span data-i18n="demo.ticket.console">Box office &amp; door</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.ticket.m1">Pick seats and hold them</li><li data-i18n="demo.ticket.m2">Pay with the sample PromptPay QR</li><li data-i18n="demo.ticket.m3">Scan your ticket at the door</li><li data-i18n="demo.ticket.m4">Scan it again and see it refused</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="event-agency.html" data-ind="event" data-min="3" data-cats="crm erp" style="--i:2">
+              <span class="demo-ind"><i class="bi bi-stars" aria-hidden="true"></i><span data-i18n="demo.ind.event">Events</span></span>
+              <div class="demo-art demo-art-gantt" aria-hidden="true"><span style="--x:4%;--w:38%"></span><span style="--x:30%;--w:30%"></span><span style="--x:52%;--w:40%"></span><span style="--x:16%;--w:26%"></span></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>CRM</span><span>ERP</span></p>
+                <h2 data-i18n="demo.items.event.title">Event agency assistant</h2>
+                <p data-i18n="demo.items.event.desc">Timeline, suppliers, budget and guest check-in for every event in one place.</p>
+                <p class="demo-roles"><i class="bi bi-envelope-paper" aria-hidden="true"></i><span data-i18n="demo.event.phone_label">Guest's phone</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-kanban" aria-hidden="true"></i><span data-i18n="demo.event.console">Agency board</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.event.m1">RSVP from the guest's phone</li><li data-i18n="demo.event.m2">Tick off a task on the timeline</li><li data-i18n="demo.event.m3">Confirm a supplier</li><li data-i18n="demo.event.m4">Check your guest in at the door</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="factory.html" data-ind="factory retail" data-min="3" data-cats="erp hrm pos" style="--i:3">
+              <span class="demo-ind"><i class="bi bi-buildings" aria-hidden="true"></i><span data-i18n="demo.ind.factory">Factory &amp; stock</span></span>
+              <div class="demo-art demo-art-flow" aria-hidden="true"><span class="n"><i class="bi bi-person-badge"></i></span><span class="l"></span><span class="n"><i class="bi bi-gear-wide-connected"></i></span><span class="l"></span><span class="n"><i class="bi bi-box-seam"></i></span><span class="l"></span><span class="n"><i class="bi bi-cart3"></i></span></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>ERP</span><span>HRM</span><span>POS</span></p>
+                <h2 data-i18n="demo.items.factory.title">Factory suite: HRM, POS &amp; ERP</h2>
+                <p data-i18n="demo.items.factory.desc">Clock-in, leave and overtime, production orders that use stock by recipe, and a sales counter.</p>
+                <p class="demo-roles"><i class="bi bi-person-badge" aria-hidden="true"></i><span data-i18n="demo.factory.phone_label">Employee's phone</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-buildings" aria-hidden="true"></i><span data-i18n="demo.factory.console">Factory office</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.factory.m1">Clock in from the employee's phone</li><li data-i18n="demo.factory.m2">Request leave and approve it</li><li data-i18n="demo.factory.m3">Run a production order to finished</li><li data-i18n="demo.factory.m4">Sell finished goods at the counter</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="e-tax.html" data-ind="office retail" data-min="2" data-cats="erp" style="--i:4">
+              <span class="demo-ind"><i class="bi bi-briefcase" aria-hidden="true"></i><span data-i18n="demo.ind.office">Office &amp; finance</span></span>
+              <div class="demo-art demo-art-bill" aria-hidden="true"><div class="da-paper"><span></span><span></span><span class="s"></span><span class="q"></span></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>ERP</span></p>
+                <h2 data-i18n="demo.items.etax.title">e-Tax invoice &amp; PromptPay billing</h2>
+                <p data-i18n="demo.items.etax.desc">Issue quotations, invoices and receipts with a PromptPay QR, ready for Thailand's e-Tax rules.</p>
+                <p class="demo-roles"><i class="bi bi-receipt" aria-hidden="true"></i><span data-i18n="demo.etax.console">Billing screen</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.etax.m1">Add items and send a quotation</li><li data-i18n="demo.etax.m2">Turn the quotation into an invoice</li><li data-i18n="demo.etax.m3">Record the PromptPay payment</li><li data-i18n="demo.etax.m4">Send the e-Tax invoice</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="ai-agent.html" data-ind="food retail health" data-min="2" data-cats="ai crm" style="--i:5">
+              <span class="demo-ind"><i class="bi bi-cup-hot" aria-hidden="true"></i><span data-i18n="demo.ind.food">Food &amp; café</span></span>
+              <div class="demo-art demo-art-chat" aria-hidden="true"><span class="in"></span><span class="out"></span><span class="in s"></span><span class="typing"><i></i><i></i><i></i></span></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>AI</span><span>CRM</span></p>
+                <h2 data-i18n="demo.items.agent.title">AI chat agent for LINE OA</h2>
+                <p data-i18n="demo.items.agent.desc">An assistant that answers customers, checks stock and takes bookings in Thai.</p>
+                <p class="demo-roles"><i class="bi bi-chat-dots" aria-hidden="true"></i><span data-i18n="demo.agent.phone_label">Customer's chat</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-cpu" aria-hidden="true"></i><span data-i18n="demo.agent.console">Shop's assistant console</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.agent.m1">Ask the assistant about prices</li><li data-i18n="demo.agent.m2">Ask if something is in stock</li><li data-i18n="demo.agent.m3">Book a pickup time in the chat</li><li data-i18n="demo.agent.m4">Ask for staff, then reply from the console</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="clinic-booking.html" data-ind="health" data-min="2" data-cats="booking crm" style="--i:6">
+              <span class="demo-ind"><i class="bi bi-heart-pulse" aria-hidden="true"></i><span data-i18n="demo.ind.health">Health &amp; beauty</span></span>
+              <div class="demo-art demo-art-cal" aria-hidden="true"><div class="da-cal"></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span data-i18n="demo.cat.booking">Booking</span><span>CRM</span></p>
+                <h2 data-i18n="demo.items.clinic.title">Clinic &amp; salon booking + loyalty</h2>
+                <p data-i18n="demo.items.clinic.desc">Online booking, reminders, customer history and points for clinics, spas, salons and vets.</p>
+                <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.clinic.phone_label">Member app</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-calendar3-week" aria-hidden="true"></i><span data-i18n="demo.clinic.console">Clinic front desk</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.clinic.m1">Book a treatment on the phone</li><li data-i18n="demo.clinic.m2">Send the customer a reminder</li><li data-i18n="demo.clinic.m3">Complete the visit to earn points</li><li data-i18n="demo.clinic.m4">Redeem a reward on the phone</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="sales-dashboard.html" data-ind="food retail" data-min="2" data-cats="ai erp" style="--i:7">
+              <span class="demo-ind"><i class="bi bi-cup-hot" aria-hidden="true"></i><span data-i18n="demo.ind.food">Food &amp; café</span></span>
+              <div class="demo-art demo-art-bars" aria-hidden="true"><span style="--h:40%"></span><span style="--h:62%"></span><span style="--h:48%"></span><span style="--h:78%"></span><span style="--h:66%"></span><span style="--h:92%"></span></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>AI</span><span>ERP</span></p>
+                <h2 data-i18n="demo.items.bi.title">Sales dashboard (BI)</h2>
+                <p data-i18n="demo.items.bi.desc">Sales, best sellers and trends in one screen, with a simple forecast.</p>
+                <p class="demo-roles"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><span data-i18n="demo.bi.console">Sales dashboard</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.bi.m1">Switch to one branch</li><li data-i18n="demo.bi.m2">Change the period</li><li data-i18n="demo.bi.m3">Point at the chart to read a day</li><li data-i18n="demo.bi.m4">Turn on the 7-day forecast</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="project-estimator.html" data-ind="office" data-min="2" data-cats="crm" style="--i:8">
+              <span class="demo-ind"><i class="bi bi-briefcase" aria-hidden="true"></i><span data-i18n="demo.ind.office">Office &amp; finance</span></span>
+              <div class="demo-art demo-art-est" aria-hidden="true"><div class="da-est"><span class="c on"></span><span class="c"></span><span class="c on"></span><span class="c on"></span><b><i></i></b></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>CRM</span></p>
+                <h2 data-i18n="demo.items.est.title">Project scope &amp; price estimator</h2>
+                <p data-i18n="demo.items.est.desc">Pick the type, features and scale; see effort, a timeline and a budget range, then email the brief.</p>
+                <p class="demo-roles"><i class="bi bi-calculator" aria-hidden="true"></i><span data-i18n="demo.est.console">Project estimator</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.est.m1">Choose what you want to build</li><li data-i18n="demo.est.m2">Pick at least 3 features</li><li data-i18n="demo.est.m3">Change the scale or platforms</li><li data-i18n="demo.est.m4">Create a project brief</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="repair-tracking.html" data-ind="retail office" data-min="2" data-cats="crm erp" style="--i:9">
+              <span class="demo-ind"><i class="bi bi-bag" aria-hidden="true"></i><span data-i18n="demo.ind.retail">Retail</span></span>
+              <div class="demo-art demo-art-rp" aria-hidden="true"><div class="da-rp"><span class="on" style="--w:70%"></span><span class="on" style="--w:52%"></span><span style="--w:64%"></span><span style="--w:40%"></span></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>CRM</span><span>ERP</span></p>
+                <h2 data-i18n="demo.items.repair.title">Repair tracking</h2>
+                <p data-i18n="demo.items.repair.desc">Book in a device, send a quote for approval and let the customer follow each step by job number.</p>
+                <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.repair.phone_label">Customer tracking page</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-tools" aria-hidden="true"></i><span data-i18n="demo.repair.console">Front desk &amp; workshop</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.repair.m1">Book in a device at the front desk</li><li data-i18n="demo.repair.m2">Send a quote and approve it on the phone</li><li data-i18n="demo.repair.m3">Finish the repair so the customer is told</li><li data-i18n="demo.repair.m4">Hand over with the pickup QR</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="workshop-certificate.html" data-ind="edu event" data-min="2" data-cats="booking crm" style="--i:10">
+              <span class="demo-ind"><i class="bi bi-mortarboard" aria-hidden="true"></i><span data-i18n="demo.ind.edu">Training</span></span>
+              <div class="demo-art demo-art-ws" aria-hidden="true"><div class="da-ws"><span></span><span class="l"></span><span></span><i></i></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span data-i18n="demo.cat.booking">Booking</span><span>CRM</span></p>
+                <h2 data-i18n="demo.items.train.title">Workshop sign-up &amp; certificates</h2>
+                <p data-i18n="demo.items.train.desc">Registration, QR check-in on the day, and certificates anyone can verify online.</p>
+                <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.train.phone_label">Attendee's phone</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-award" aria-hidden="true"></i><span data-i18n="demo.train.console">Organiser console</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.train.m1">Register on the phone</li><li data-i18n="demo.train.m2">Scan the QR at the door</li><li data-i18n="demo.train.m3">Issue the certificates</li><li data-i18n="demo.train.m4">Verify a certificate online</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="iot-dashboard.html" data-ind="factory food" data-min="2" data-cats="iot" style="--i:11">
+              <span class="demo-ind"><i class="bi bi-buildings" aria-hidden="true"></i><span data-i18n="demo.ind.factory">Factory &amp; stock</span></span>
+              <div class="demo-art demo-art-it" aria-hidden="true"><div class="da-it"><svg viewBox="0 0 190 90"><path d="M0 50 L20 46 L40 52 L60 44 L80 48 L100 42 L120 46 L140 30 L160 16 L180 10"/><circle cx="180" cy="10" r="4"/></svg></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>IoT</span></p>
+                <h2 data-i18n="demo.items.iot.title">IoT dashboard for cold rooms &amp; farms</h2>
+                <p data-i18n="demo.items.iot.desc">Live temperature and humidity, alerts when a sensor goes out of range, and remote control.</p>
+                <p class="demo-roles"><i class="bi bi-broadcast" aria-hidden="true"></i><span data-i18n="demo.iot.console">IoT monitor</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.iot.m1">Switch to the other site</li><li data-i18n="demo.iot.m2">Cause a problem and get an alert</li><li data-i18n="demo.iot.m3">Acknowledge the alert</li><li data-i18n="demo.iot.m4">Fix it with remote control</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="dorm-management.html" data-ind="home" data-min="2" data-cats="erp crm" style="--i:12">
+              <span class="demo-ind"><i class="bi bi-house-door" aria-hidden="true"></i><span data-i18n="demo.ind.home">Property</span></span>
+              <div class="demo-art demo-art-dr" aria-hidden="true"><div class="da-dr"><span class="on"></span><span></span><span class="on"></span><span class="on"></span><span></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>ERP</span><span>CRM</span></p>
+                <h2 data-i18n="demo.items.dorm.title">Dorm &amp; apartment management</h2>
+                <p data-i18n="demo.items.dorm.desc">Meter readings, monthly bills with PromptPay, and LINE notices to every room.</p>
+                <p class="demo-roles"><i class="bi bi-line" aria-hidden="true"></i><span data-i18n="demo.dorm.phone_label">Tenant's LINE</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-house-door" aria-hidden="true"></i><span data-i18n="demo.dorm.console">Owner's back office</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.dorm.m1">Read the meters for room 204</li><li data-i18n="demo.dorm.m2">Create the bills and send them</li><li data-i18n="demo.dorm.m3">Pay the bill on the tenant's phone</li><li data-i18n="demo.dorm.m4">Send a notice to every room</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="pc-builder.html" data-ind="retail" data-min="2" data-cats="pos" style="--i:13">
+              <span class="demo-ind"><i class="bi bi-bag" aria-hidden="true"></i><span data-i18n="demo.ind.retail">Retail</span></span>
+              <div class="demo-art demo-art-pc" aria-hidden="true"><div class="da-pc"><span></span><span class="g"></span><span></span><i></i></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>POS</span></p>
+                <h2 data-i18n="demo.items.pc.title">PC builder with compatibility check</h2>
+                <p data-i18n="demo.items.pc.desc">Pick parts, see socket and power checks, wattage and the total price.</p>
+                <p class="demo-roles"><i class="bi bi-pc-display" aria-hidden="true"></i><span data-i18n="demo.pc.console">PC builder</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.pc.m1">Pick a processor</li><li data-i18n="demo.pc.m2">Load a ready-made build</li><li data-i18n="demo.pc.m3">Swap a part and keep every check green</li><li data-i18n="demo.pc.m4">Book the assembly</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="video-review.html" data-ind="office event" data-min="2" data-cats="crm" style="--i:14">
+              <span class="demo-ind"><i class="bi bi-briefcase" aria-hidden="true"></i><span data-i18n="demo.ind.office">Office &amp; finance</span></span>
+              <div class="demo-art demo-art-vr" aria-hidden="true"><div class="da-vr"><span></span><b></b></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>CRM</span></p>
+                <h2 data-i18n="demo.items.video.title">Video review &amp; approval</h2>
+                <p data-i18n="demo.items.video.desc">Time-coded comments on a video, versions and client approval in one link.</p>
+                <p class="demo-roles"><i class="bi bi-camera-reels" aria-hidden="true"></i><span data-i18n="demo.video.console">Video review</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.video.m1">Leave a comment at a moment in the video</li><li data-i18n="demo.video.m2">Request changes</li><li data-i18n="demo.video.m3">Upload version 2 as the editor</li><li data-i18n="demo.video.m4">Approve the final version</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="delivery-tracking.html" data-ind="food retail" data-min="2" data-cats="pos crm" style="--i:15">
+              <span class="demo-ind"><i class="bi bi-cup-hot" aria-hidden="true"></i><span data-i18n="demo.ind.food">Food &amp; café</span></span>
+              <div class="demo-art demo-art-dl" aria-hidden="true"><div class="da-dl"><svg viewBox="0 0 190 110"><path class="s" d="M0 80H190M0 34H190M50 0V110M140 0V110"/><polyline class="r" points="50,80 50,34 140,34"/><circle class="m" cx="50" cy="80" r="7"/></svg></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>POS</span><span>CRM</span></p>
+                <h2 data-i18n="demo.items.deliv.title">Delivery app with rider tracking</h2>
+                <p data-i18n="demo.items.deliv.desc">Order, assign a rider and follow the trip on a live map to the door.</p>
+                <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.deliv.phone_label">Customer app</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-scooter" aria-hidden="true"></i><span data-i18n="demo.deliv.console">Kitchen &amp; dispatch</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.deliv.m1">Place an order on the phone</li><li data-i18n="demo.deliv.m2">Accept it and mark the food ready</li><li data-i18n="demo.deliv.m3">Assign a rider</li><li data-i18n="demo.deliv.m4">Follow the rider to the door</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="warehouse-wms.html" data-ind="factory retail" data-min="3" data-cats="erp" style="--i:16">
+              <span class="demo-ind"><i class="bi bi-buildings" aria-hidden="true"></i><span data-i18n="demo.ind.factory">Factory &amp; stock</span></span>
+              <div class="demo-art demo-art-wm" aria-hidden="true"><div class="da-wm"><span></span><span class="h"></span><span></span><span></span><span></span><span></span><span class="h"></span><span></span><b></b></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>ERP</span></p>
+                <h2 data-i18n="demo.items.wms.title">Warehouse system (WMS)</h2>
+                <p data-i18n="demo.items.wms.desc">Receive with a barcode, pick orders by location and run a stock count.</p>
+                <p class="demo-roles"><i class="bi bi-upc-scan" aria-hidden="true"></i><span data-i18n="demo.wms.console">Warehouse system</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.wms.m1">Receive a purchase order and put it away</li><li data-i18n="demo.wms.m2">Pick and pack a sales order</li><li data-i18n="demo.wms.m3">Count a bin and post the variance</li><li data-i18n="demo.wms.m4">Open a product's stock card</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="fitness-membership.html" data-ind="health" data-min="2" data-cats="booking crm" style="--i:17">
+              <span class="demo-ind"><i class="bi bi-heart-pulse" aria-hidden="true"></i><span data-i18n="demo.ind.health">Health &amp; beauty</span></span>
+              <div class="demo-art demo-art-ft" aria-hidden="true"><div class="da-ft"><span><i style="--w:62%"></i></span><span class="f"><i style="--w:100%"></i></span><span><i style="--w:48%"></i></span><span><i style="--w:70%"></i></span></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>CRM</span><span data-i18n="demo.cat.booking">Booking</span></p>
+                <h2 data-i18n="demo.items.fit.title">Fitness membership &amp; class booking</h2>
+                <p data-i18n="demo.items.fit.desc">Packages, class booking with seat limits and QR check-in at the door.</p>
+                <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.fit.phone_label">Member's app</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-person-badge" aria-hidden="true"></i><span data-i18n="demo.fit.console">Front desk</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.fit.m1">Buy a membership plan in the app</li><li data-i18n="demo.fit.m2">Book a class that still has seats</li><li data-i18n="demo.fit.m3">Check in with the QR at the door</li><li data-i18n="demo.fit.m4">Free a seat in the full class so the waitlist moves up</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="online-course.html" data-ind="edu" data-min="2" data-cats="booking ai" style="--i:18">
+              <span class="demo-ind"><i class="bi bi-mortarboard" aria-hidden="true"></i><span data-i18n="demo.ind.edu">Training</span></span>
+              <div class="demo-art demo-art-nx" aria-hidden="true"><div class="da-nx" style="--c:#4b2a86;--w:66%"><i class="bi bi-play-btn"></i><span></span><span></span><em></em></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>AI</span><span data-i18n="demo.cat.booking">Booking</span></p>
+                <h2 data-i18n="demo.items.course.title">Online course, quiz &amp; progress</h2>
+                <p data-i18n="demo.items.course.desc">Watch lessons, pass a quiz for a certificate, and follow every learner.</p>
+                <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.course.phone_label">Learner's app</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-mortarboard" aria-hidden="true"></i><span data-i18n="demo.course.console">Trainer dashboard</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.course.m1">Watch a lesson in the learner's app</li><li data-i18n="demo.course.m2">Finish all three lessons to unlock the quiz</li><li data-i18n="demo.course.m3">Pass the quiz and get the certificate</li><li data-i18n="demo.course.m4">Remind a learner who has fallen behind</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="requirements-workflow.html" data-ind="office" data-min="2" data-cats="erp" style="--i:19">
+              <span class="demo-ind"><i class="bi bi-briefcase" aria-hidden="true"></i><span data-i18n="demo.ind.office">Office &amp; finance</span></span>
+              <div class="demo-art demo-art-nx" aria-hidden="true"><div class="da-nx" style="--c:#12505a;--w:55%"><i class="bi bi-diagram-3"></i><span></span><span></span><em></em></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>ERP</span></p>
+                <h2 data-i18n="demo.items.req.title">Requirements to workflow &amp; use cases</h2>
+                <p data-i18n="demo.items.req.desc">Tick requirements and watch the workflow, actors and use cases draw themselves.</p>
+                <p class="demo-roles"><i class="bi bi-diagram-3" aria-hidden="true"></i><span data-i18n="demo.req.console">Analysis board</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.req.m1">Tick at least 4 requirements</li><li data-i18n="demo.req.m2">Add a payment check to the workflow</li><li data-i18n="demo.req.m3">Open a use case to read its steps</li><li data-i18n="demo.req.m4">Make the spec summary</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="online-shop.html" data-ind="retail" data-min="2" data-cats="pos erp" style="--i:20">
+              <span class="demo-ind"><i class="bi bi-bag" aria-hidden="true"></i><span data-i18n="demo.ind.retail">Retail</span></span>
+              <div class="demo-art demo-art-nx" aria-hidden="true"><div class="da-nx" style="--c:#0f5d3f;--w:70%"><i class="bi bi-cart3"></i><span></span><span></span><em></em></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>POS</span><span>ERP</span></p>
+                <h2 data-i18n="demo.items.shop.title">Online shop with cart &amp; stock</h2>
+                <p data-i18n="demo.items.shop.desc">Add to cart, pay by PromptPay, then pack, ship and restock from the back office.</p>
+                <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.shop.phone_label">Customer's phone</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-shop" aria-hidden="true"></i><span data-i18n="demo.shop.console">Shop back office</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.shop.m1">Add 2 items to the cart</li><li data-i18n="demo.shop.m2">Check out and pay</li><li data-i18n="demo.shop.m3">Pack and ship the order</li><li data-i18n="demo.shop.m4">Restock an item that is running low</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="hr-payroll.html" data-ind="office" data-min="2" data-cats="hrm erp" style="--i:21">
+              <span class="demo-ind"><i class="bi bi-briefcase" aria-hidden="true"></i><span data-i18n="demo.ind.office">Office &amp; finance</span></span>
+              <div class="demo-art demo-art-nx" aria-hidden="true"><div class="da-nx" style="--c:#283e8a;--w:60%"><i class="bi bi-fingerprint"></i><span></span><span></span><em></em></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>HRM</span><span>ERP</span></p>
+                <h2 data-i18n="demo.items.hr.title">HR: time clock, leave &amp; payroll</h2>
+                <p data-i18n="demo.items.hr.desc">Clock in on the phone, approve leave and run payroll with payslips.</p>
+                <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.hr.phone_label">Employee's app</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-person-workspace" aria-hidden="true"></i><span data-i18n="demo.hr.console">HR desk</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.hr.m1">Clock in from the employee's phone</li><li data-i18n="demo.hr.m2">Ask for a day of leave</li><li data-i18n="demo.hr.m3">Approve the leave request</li><li data-i18n="demo.hr.m4">Run payroll and send payslips</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="hotel-booking.html" data-ind="stay" data-min="2" data-cats="booking pos" style="--i:22">
+              <span class="demo-ind"><i class="bi bi-luggage" aria-hidden="true"></i><span data-i18n="demo.ind.stay">Hotels &amp; travel</span></span>
+              <div class="demo-art demo-art-nx" aria-hidden="true"><div class="da-nx" style="--c:#6b3f1d;--w:75%"><i class="bi bi-key"></i><span></span><span></span><em></em></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span data-i18n="demo.cat.booking">Booking</span><span>POS</span></p>
+                <h2 data-i18n="demo.items.hotel.title">Hotel &amp; resort booking</h2>
+                <p data-i18n="demo.items.hotel.desc">Book and pay online, check guests into ready rooms and keep housekeeping in sync.</p>
+                <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.hotel.phone_label">Guest's phone</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-door-open" aria-hidden="true"></i><span data-i18n="demo.hotel.console">Front desk</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.hotel.m1">Pick a date and a room type</li><li data-i18n="demo.hotel.m2">Pay and confirm the booking</li><li data-i18n="demo.hotel.m3">Check the guest into a ready room</li><li data-i18n="demo.hotel.m4">Mark a room clean so it can be used</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="school-system.html" data-ind="edu" data-min="2" data-cats="crm booking" style="--i:23">
+              <span class="demo-ind"><i class="bi bi-mortarboard" aria-hidden="true"></i><span data-i18n="demo.ind.edu">Training</span></span>
+              <div class="demo-art demo-art-nx" aria-hidden="true"><div class="da-nx" style="--c:#1d5f8a;--w:80%"><i class="bi bi-backpack2"></i><span></span><span></span><em></em></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>CRM</span><span data-i18n="demo.cat.booking">Booking</span></p>
+                <h2 data-i18n="demo.items.school.title">School records, timetable &amp; grades</h2>
+                <p data-i18n="demo.items.school.desc">Take attendance, enter scores, publish grades and keep parents in the loop.</p>
+                <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.school.phone_label">Parent's app</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-backpack2" aria-hidden="true"></i><span data-i18n="demo.school.console">Teacher's screen</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.school.m1">Take attendance and notify parents</li><li data-i18n="demo.school.m2">Enter Kaew's maths score</li><li data-i18n="demo.school.m3">Publish the grades to parents</li><li data-i18n="demo.school.m4">Acknowledge the report on the parent's phone</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+            <a class="demo-card is-live" href="crm-pipeline.html" data-ind="office" data-min="2" data-cats="crm" style="--i:24">
+              <span class="demo-ind"><i class="bi bi-briefcase" aria-hidden="true"></i><span data-i18n="demo.ind.office">Office &amp; finance</span></span>
+              <div class="demo-art demo-art-nx" aria-hidden="true"><div class="da-nx" style="--c:#5a1f4e;--w:35%"><i class="bi bi-kanban"></i><span></span><span></span><em></em></div></div>
+              <div class="demo-card-body">
+                <p class="demo-tags"><span>CRM</span></p>
+                <h2 data-i18n="demo.items.crm.title">CRM sales pipeline</h2>
+                <p data-i18n="demo.items.crm.desc">Add leads, move deals through the stages, log follow-ups and watch the forecast.</p>
+                <p class="demo-roles"><i class="bi bi-kanban" aria-hidden="true"></i><span data-i18n="demo.crm.console">Sales pipeline</span></p>
+                <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.crm.m1">Add a new lead</li><li data-i18n="demo.crm.m2">Move a deal to Proposal</li><li data-i18n="demo.crm.m3">Log a follow-up call on a deal</li><li data-i18n="demo.crm.m4">Win a deal and watch the forecast</li></ol></div>
+                <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+              </div>
+            </a>
+
+          </div>
         </div>
+      </div>
+    </section>
 
-        <div class="demo-grid">
+    <section class="demo-how section">
+      <div class="container">
+        <p class="demo-kicker" data-i18n="process.heading">How We Work</p>
+        <h2 class="demo-how-h" data-i18n="process.subheading">From the first idea to after launch</h2>
+        <ol class="demo-how-steps">
+          <li><span class="demo-how-n">01</span><h3 data-i18n="process.s1.title">Free scoping call</h3><p data-i18n="process.s1.desc">Talk through your idea and get a first budget estimate, free of charge.</p></li>
+          <li><span class="demo-how-n">02</span><h3 data-i18n="process.s2.title">Design</h3><p data-i18n="process.s2.desc">Agree the scope in writing, then design the flow and screens with you.</p></li>
+          <li><span class="demo-how-n">03</span><h3 data-i18n="process.s3.title">Build</h3><p data-i18n="process.s3.desc">Develop in rounds you can see and try along the way.</p></li>
+          <li><span class="demo-how-n">04</span><h3 data-i18n="process.s4.title">Measure &amp; hand over</h3><p data-i18n="process.s4.desc">Check quality before delivery, test it with you and hand it over.</p></li>
+          <li><span class="demo-how-n">05</span><h3 data-i18n="process.s5.title">Care after launch</h3><p data-i18n="process.s5.desc">Stay with you after launch to support and keep improving.</p></li>
+        </ol>
 
-          <a class="demo-card is-live" href="qr-ordering.html" data-ind="food" data-min="2" data-cats="pos crm booking" style="--i:0">
-            <span class="demo-ind"><i class="bi bi-cup-hot" aria-hidden="true"></i><span data-i18n="demo.ind.food">Food &amp; café</span></span>
-            <div class="demo-art demo-art-qr" aria-hidden="true">
-              <div class="da-phone"><span class="da-notch"></span><span class="da-row"></span><span class="da-row"></span><span class="da-row s"></span><span class="da-cta"></span></div>
-              <div class="da-screen"><span class="da-tk"></span><span class="da-tk"></span><span class="da-tk fly"></span></div>
-            </div>
-            <div class="demo-card-body">
-              <p class="demo-tags"><span>POS</span><span>CRM</span></p>
-              <h2 data-i18n="demo.items.qr.title">Restaurant queue &amp; scan-to-order</h2>
-              <p data-i18n="demo.items.qr.desc">Guests scan a QR at the table, order and pay by PromptPay; the kitchen screen and the front queue update live.</p>
-              <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.qr.phone_label">Guest's phone</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-shop" aria-hidden="true"></i><span data-i18n="demo.qr.console">Staff screen</span></p>
-              <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.qr.m1">Send an order from the phone</li><li data-i18n="demo.qr.m2">Move it through the kitchen</li><li data-i18n="demo.qr.m3">Pay with the sample PromptPay QR</li><li data-i18n="demo.qr.m4">Get a queue number, then call it</li></ol></div>
-              <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
-            </div>
-          </a>
-
-          <a class="demo-card is-live" href="ticketing.html" data-ind="event" data-min="2" data-cats="booking pos" style="--i:1">
-            <span class="demo-ind"><i class="bi bi-stars" aria-hidden="true"></i><span data-i18n="demo.ind.event">Events</span></span>
-            <div class="demo-art demo-art-seats" aria-hidden="true"><div class="da-stage"></div><div class="da-seats"></div></div>
-            <div class="demo-card-body">
-              <p class="demo-tags"><span data-i18n="demo.cat.booking">Booking</span><span>POS</span></p>
-              <h2 data-i18n="demo.items.ticket.title">Cinema &amp; concert ticketing</h2>
-              <p data-i18n="demo.items.ticket.desc">Pick seats on a live seat map, hold them with a countdown and get a QR ticket checked at the door.</p>
-              <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.ticket.phone_label">Customer's phone</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-upc-scan" aria-hidden="true"></i><span data-i18n="demo.ticket.console">Box office &amp; door</span></p>
-              <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.ticket.m1">Pick seats and hold them</li><li data-i18n="demo.ticket.m2">Pay with the sample PromptPay QR</li><li data-i18n="demo.ticket.m3">Scan your ticket at the door</li><li data-i18n="demo.ticket.m4">Scan it again and see it refused</li></ol></div>
-              <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
-            </div>
-          </a>
-
-          <a class="demo-card is-live" href="event-agency.html" data-ind="event" data-min="3" data-cats="crm erp" style="--i:2">
-            <span class="demo-ind"><i class="bi bi-stars" aria-hidden="true"></i><span data-i18n="demo.ind.event">Events</span></span>
-            <div class="demo-art demo-art-gantt" aria-hidden="true"><span style="--x:4%;--w:38%"></span><span style="--x:30%;--w:30%"></span><span style="--x:52%;--w:40%"></span><span style="--x:16%;--w:26%"></span></div>
-            <div class="demo-card-body">
-              <p class="demo-tags"><span>CRM</span><span>ERP</span></p>
-              <h2 data-i18n="demo.items.event.title">Event agency assistant</h2>
-              <p data-i18n="demo.items.event.desc">Timeline, suppliers, budget and guest check-in for every event in one place.</p>
-              <p class="demo-roles"><i class="bi bi-envelope-paper" aria-hidden="true"></i><span data-i18n="demo.event.phone_label">Guest's phone</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-kanban" aria-hidden="true"></i><span data-i18n="demo.event.console">Agency board</span></p>
-              <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.event.m1">RSVP from the guest's phone</li><li data-i18n="demo.event.m2">Tick off a task on the timeline</li><li data-i18n="demo.event.m3">Confirm a supplier</li><li data-i18n="demo.event.m4">Check your guest in at the door</li></ol></div>
-              <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
-            </div>
-          </a>
-
-          <a class="demo-card is-live" href="factory.html" data-ind="factory retail" data-min="3" data-cats="erp hrm pos" style="--i:3">
-            <span class="demo-ind"><i class="bi bi-buildings" aria-hidden="true"></i><span data-i18n="demo.ind.factory">Factory &amp; stock</span></span>
-            <div class="demo-art demo-art-flow" aria-hidden="true"><span class="n"><i class="bi bi-person-badge"></i></span><span class="l"></span><span class="n"><i class="bi bi-gear-wide-connected"></i></span><span class="l"></span><span class="n"><i class="bi bi-box-seam"></i></span><span class="l"></span><span class="n"><i class="bi bi-cart3"></i></span></div>
-            <div class="demo-card-body">
-              <p class="demo-tags"><span>ERP</span><span>HRM</span><span>POS</span></p>
-              <h2 data-i18n="demo.items.factory.title">Factory suite: HRM, POS &amp; ERP</h2>
-              <p data-i18n="demo.items.factory.desc">Clock-in, leave and overtime, production orders that use stock by recipe, and a sales counter.</p>
-              <p class="demo-roles"><i class="bi bi-person-badge" aria-hidden="true"></i><span data-i18n="demo.factory.phone_label">Employee's phone</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-buildings" aria-hidden="true"></i><span data-i18n="demo.factory.console">Factory office</span></p>
-              <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.factory.m1">Clock in from the employee's phone</li><li data-i18n="demo.factory.m2">Request leave and approve it</li><li data-i18n="demo.factory.m3">Run a production order to finished</li><li data-i18n="demo.factory.m4">Sell finished goods at the counter</li></ol></div>
-              <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
-            </div>
-          </a>
-
-          <a class="demo-card is-live" href="e-tax.html" data-ind="office retail" data-min="2" data-cats="erp" style="--i:4">
-            <span class="demo-ind"><i class="bi bi-briefcase" aria-hidden="true"></i><span data-i18n="demo.ind.office">Office &amp; finance</span></span>
-            <div class="demo-art demo-art-bill" aria-hidden="true"><div class="da-paper"><span></span><span></span><span class="s"></span><span class="q"></span></div></div>
-            <div class="demo-card-body">
-              <p class="demo-tags"><span>ERP</span></p>
-              <h2 data-i18n="demo.items.etax.title">e-Tax invoice &amp; PromptPay billing</h2>
-              <p data-i18n="demo.items.etax.desc">Issue quotations, invoices and receipts with a PromptPay QR, ready for Thailand's e-Tax rules.</p>
-              <p class="demo-roles"><i class="bi bi-receipt" aria-hidden="true"></i><span data-i18n="demo.etax.console">Billing screen</span></p>
-              <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.etax.m1">Add items and send a quotation</li><li data-i18n="demo.etax.m2">Turn the quotation into an invoice</li><li data-i18n="demo.etax.m3">Record the PromptPay payment</li><li data-i18n="demo.etax.m4">Send the e-Tax invoice</li></ol></div>
-              <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
-            </div>
-          </a>
-
-          <a class="demo-card is-live" href="ai-agent.html" data-ind="food retail health" data-min="2" data-cats="ai crm" style="--i:5">
-            <span class="demo-ind"><i class="bi bi-cup-hot" aria-hidden="true"></i><span data-i18n="demo.ind.food">Food &amp; café</span></span>
-            <div class="demo-art demo-art-chat" aria-hidden="true"><span class="in"></span><span class="out"></span><span class="in s"></span><span class="typing"><i></i><i></i><i></i></span></div>
-            <div class="demo-card-body">
-              <p class="demo-tags"><span>AI</span><span>CRM</span></p>
-              <h2 data-i18n="demo.items.agent.title">AI chat agent for LINE OA</h2>
-              <p data-i18n="demo.items.agent.desc">An assistant that answers customers, checks stock and takes bookings in Thai.</p>
-              <p class="demo-roles"><i class="bi bi-chat-dots" aria-hidden="true"></i><span data-i18n="demo.agent.phone_label">Customer's chat</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-cpu" aria-hidden="true"></i><span data-i18n="demo.agent.console">Shop's assistant console</span></p>
-              <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.agent.m1">Ask the assistant about prices</li><li data-i18n="demo.agent.m2">Ask if something is in stock</li><li data-i18n="demo.agent.m3">Book a pickup time in the chat</li><li data-i18n="demo.agent.m4">Ask for staff, then reply from the console</li></ol></div>
-              <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
-            </div>
-          </a>
-
-          <a class="demo-card is-live" href="clinic-booking.html" data-ind="health" data-min="2" data-cats="booking crm" style="--i:6">
-            <span class="demo-ind"><i class="bi bi-heart-pulse" aria-hidden="true"></i><span data-i18n="demo.ind.health">Health &amp; beauty</span></span>
-            <div class="demo-art demo-art-cal" aria-hidden="true"><div class="da-cal"></div></div>
-            <div class="demo-card-body">
-              <p class="demo-tags"><span data-i18n="demo.cat.booking">Booking</span><span>CRM</span></p>
-              <h2 data-i18n="demo.items.clinic.title">Clinic &amp; salon booking + loyalty</h2>
-              <p data-i18n="demo.items.clinic.desc">Online booking, reminders, customer history and points for clinics, spas, salons and vets.</p>
-              <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.clinic.phone_label">Member app</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-calendar3-week" aria-hidden="true"></i><span data-i18n="demo.clinic.console">Clinic front desk</span></p>
-              <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.clinic.m1">Book a treatment on the phone</li><li data-i18n="demo.clinic.m2">Send the customer a reminder</li><li data-i18n="demo.clinic.m3">Complete the visit to earn points</li><li data-i18n="demo.clinic.m4">Redeem a reward on the phone</li></ol></div>
-              <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
-            </div>
-          </a>
-
-          <a class="demo-card is-live" href="sales-dashboard.html" data-ind="food retail" data-min="2" data-cats="ai erp" style="--i:7">
-            <span class="demo-ind"><i class="bi bi-cup-hot" aria-hidden="true"></i><span data-i18n="demo.ind.food">Food &amp; café</span></span>
-            <div class="demo-art demo-art-bars" aria-hidden="true"><span style="--h:40%"></span><span style="--h:62%"></span><span style="--h:48%"></span><span style="--h:78%"></span><span style="--h:66%"></span><span style="--h:92%"></span></div>
-            <div class="demo-card-body">
-              <p class="demo-tags"><span>AI</span><span>ERP</span></p>
-              <h2 data-i18n="demo.items.bi.title">Sales dashboard (BI)</h2>
-              <p data-i18n="demo.items.bi.desc">Sales, best sellers and trends in one screen, with a simple forecast.</p>
-              <p class="demo-roles"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><span data-i18n="demo.bi.console">Sales dashboard</span></p>
-              <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.bi.m1">Switch to one branch</li><li data-i18n="demo.bi.m2">Change the period</li><li data-i18n="demo.bi.m3">Point at the chart to read a day</li><li data-i18n="demo.bi.m4">Turn on the 7-day forecast</li></ol></div>
-              <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
-            </div>
-          </a>
-
-          <a class="demo-card is-live" href="project-estimator.html" data-ind="office" data-min="2" data-cats="crm" style="--i:8">
-            <span class="demo-ind"><i class="bi bi-briefcase" aria-hidden="true"></i><span data-i18n="demo.ind.office">Office &amp; finance</span></span>
-            <div class="demo-art demo-art-est" aria-hidden="true"><div class="da-est"><span class="c on"></span><span class="c"></span><span class="c on"></span><span class="c on"></span><b><i></i></b></div></div>
-            <div class="demo-card-body">
-              <p class="demo-tags"><span>CRM</span></p>
-              <h2 data-i18n="demo.items.est.title">Project scope &amp; price estimator</h2>
-              <p data-i18n="demo.items.est.desc">Pick the type, features and scale; see effort, a timeline and a budget range, then email the brief.</p>
-              <p class="demo-roles"><i class="bi bi-calculator" aria-hidden="true"></i><span data-i18n="demo.est.console">Project estimator</span></p>
-              <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.est.m1">Choose what you want to build</li><li data-i18n="demo.est.m2">Pick at least 3 features</li><li data-i18n="demo.est.m3">Change the scale or platforms</li><li data-i18n="demo.est.m4">Create a project brief</li></ol></div>
-              <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
-            </div>
-          </a>
-
-          <a class="demo-card is-live" href="repair-tracking.html" data-ind="retail office" data-min="2" data-cats="crm erp" style="--i:9">
-            <span class="demo-ind"><i class="bi bi-bag" aria-hidden="true"></i><span data-i18n="demo.ind.retail">Retail</span></span>
-            <div class="demo-art demo-art-rp" aria-hidden="true"><div class="da-rp"><span class="on" style="--w:70%"></span><span class="on" style="--w:52%"></span><span style="--w:64%"></span><span style="--w:40%"></span></div></div>
-            <div class="demo-card-body">
-              <p class="demo-tags"><span>CRM</span><span>ERP</span></p>
-              <h2 data-i18n="demo.items.repair.title">Repair tracking</h2>
-              <p data-i18n="demo.items.repair.desc">Book in a device, send a quote for approval and let the customer follow each step by job number.</p>
-              <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.repair.phone_label">Customer tracking page</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-tools" aria-hidden="true"></i><span data-i18n="demo.repair.console">Front desk &amp; workshop</span></p>
-              <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.repair.m1">Book in a device at the front desk</li><li data-i18n="demo.repair.m2">Send a quote and approve it on the phone</li><li data-i18n="demo.repair.m3">Finish the repair so the customer is told</li><li data-i18n="demo.repair.m4">Hand over with the pickup QR</li></ol></div>
-              <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
-            </div>
-          </a>
-
-          <a class="demo-card is-live" href="workshop-certificate.html" data-ind="edu event" data-min="2" data-cats="booking crm" style="--i:10">
-            <span class="demo-ind"><i class="bi bi-mortarboard" aria-hidden="true"></i><span data-i18n="demo.ind.edu">Training</span></span>
-            <div class="demo-art demo-art-ws" aria-hidden="true"><div class="da-ws"><span></span><span class="l"></span><span></span><i></i></div></div>
-            <div class="demo-card-body">
-              <p class="demo-tags"><span data-i18n="demo.cat.booking">Booking</span><span>CRM</span></p>
-              <h2 data-i18n="demo.items.train.title">Workshop sign-up &amp; certificates</h2>
-              <p data-i18n="demo.items.train.desc">Registration, QR check-in on the day, and certificates anyone can verify online.</p>
-              <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.train.phone_label">Attendee's phone</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-award" aria-hidden="true"></i><span data-i18n="demo.train.console">Organiser console</span></p>
-              <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.train.m1">Register on the phone</li><li data-i18n="demo.train.m2">Scan the QR at the door</li><li data-i18n="demo.train.m3">Issue the certificates</li><li data-i18n="demo.train.m4">Verify a certificate online</li></ol></div>
-              <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
-            </div>
-          </a>
-
-          <a class="demo-card is-live" href="iot-dashboard.html" data-ind="factory food" data-min="2" data-cats="iot" style="--i:11">
-            <span class="demo-ind"><i class="bi bi-buildings" aria-hidden="true"></i><span data-i18n="demo.ind.factory">Factory &amp; stock</span></span>
-            <div class="demo-art demo-art-it" aria-hidden="true"><div class="da-it"><svg viewBox="0 0 190 90"><path d="M0 50 L20 46 L40 52 L60 44 L80 48 L100 42 L120 46 L140 30 L160 16 L180 10"/><circle cx="180" cy="10" r="4"/></svg></div></div>
-            <div class="demo-card-body">
-              <p class="demo-tags"><span>IoT</span></p>
-              <h2 data-i18n="demo.items.iot.title">IoT dashboard for cold rooms &amp; farms</h2>
-              <p data-i18n="demo.items.iot.desc">Live temperature and humidity, alerts when a sensor goes out of range, and remote control.</p>
-              <p class="demo-roles"><i class="bi bi-broadcast" aria-hidden="true"></i><span data-i18n="demo.iot.console">IoT monitor</span></p>
-              <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.iot.m1">Switch to the other site</li><li data-i18n="demo.iot.m2">Cause a problem and get an alert</li><li data-i18n="demo.iot.m3">Acknowledge the alert</li><li data-i18n="demo.iot.m4">Fix it with remote control</li></ol></div>
-              <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
-            </div>
-          </a>
-
-          <a class="demo-card is-live" href="dorm-management.html" data-ind="home" data-min="2" data-cats="erp crm" style="--i:12">
-            <span class="demo-ind"><i class="bi bi-house-door" aria-hidden="true"></i><span data-i18n="demo.ind.home">Property</span></span>
-            <div class="demo-art demo-art-dr" aria-hidden="true"><div class="da-dr"><span class="on"></span><span></span><span class="on"></span><span class="on"></span><span></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div></div>
-            <div class="demo-card-body">
-              <p class="demo-tags"><span>ERP</span><span>CRM</span></p>
-              <h2 data-i18n="demo.items.dorm.title">Dorm &amp; apartment management</h2>
-              <p data-i18n="demo.items.dorm.desc">Meter readings, monthly bills with PromptPay, and LINE notices to every room.</p>
-              <p class="demo-roles"><i class="bi bi-line" aria-hidden="true"></i><span data-i18n="demo.dorm.phone_label">Tenant's LINE</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-house-door" aria-hidden="true"></i><span data-i18n="demo.dorm.console">Owner's back office</span></p>
-              <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.dorm.m1">Read the meters for room 204</li><li data-i18n="demo.dorm.m2">Create the bills and send them</li><li data-i18n="demo.dorm.m3">Pay the bill on the tenant's phone</li><li data-i18n="demo.dorm.m4">Send a notice to every room</li></ol></div>
-              <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
-            </div>
-          </a>
-
-          <a class="demo-card is-live" href="pc-builder.html" data-ind="retail" data-min="2" data-cats="pos" style="--i:13">
-            <span class="demo-ind"><i class="bi bi-bag" aria-hidden="true"></i><span data-i18n="demo.ind.retail">Retail</span></span>
-            <div class="demo-art demo-art-pc" aria-hidden="true"><div class="da-pc"><span></span><span class="g"></span><span></span><i></i></div></div>
-            <div class="demo-card-body">
-              <p class="demo-tags"><span>POS</span></p>
-              <h2 data-i18n="demo.items.pc.title">PC builder with compatibility check</h2>
-              <p data-i18n="demo.items.pc.desc">Pick parts, see socket and power checks, wattage and the total price.</p>
-              <p class="demo-roles"><i class="bi bi-pc-display" aria-hidden="true"></i><span data-i18n="demo.pc.console">PC builder</span></p>
-              <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.pc.m1">Pick a processor</li><li data-i18n="demo.pc.m2">Load a ready-made build</li><li data-i18n="demo.pc.m3">Swap a part and keep every check green</li><li data-i18n="demo.pc.m4">Book the assembly</li></ol></div>
-              <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
-            </div>
-          </a>
-
-          <a class="demo-card is-live" href="video-review.html" data-ind="office event" data-min="2" data-cats="crm" style="--i:14">
-            <span class="demo-ind"><i class="bi bi-briefcase" aria-hidden="true"></i><span data-i18n="demo.ind.office">Office &amp; finance</span></span>
-            <div class="demo-art demo-art-vr" aria-hidden="true"><div class="da-vr"><span></span><b></b></div></div>
-            <div class="demo-card-body">
-              <p class="demo-tags"><span>CRM</span></p>
-              <h2 data-i18n="demo.items.video.title">Video review &amp; approval</h2>
-              <p data-i18n="demo.items.video.desc">Time-coded comments on a video, versions and client approval in one link.</p>
-              <p class="demo-roles"><i class="bi bi-camera-reels" aria-hidden="true"></i><span data-i18n="demo.video.console">Video review</span></p>
-              <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.video.m1">Leave a comment at a moment in the video</li><li data-i18n="demo.video.m2">Request changes</li><li data-i18n="demo.video.m3">Upload version 2 as the editor</li><li data-i18n="demo.video.m4">Approve the final version</li></ol></div>
-              <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
-            </div>
-          </a>
-
-          <a class="demo-card is-live" href="delivery-tracking.html" data-ind="food retail" data-min="2" data-cats="pos crm" style="--i:15">
-            <span class="demo-ind"><i class="bi bi-cup-hot" aria-hidden="true"></i><span data-i18n="demo.ind.food">Food &amp; café</span></span>
-            <div class="demo-art demo-art-dl" aria-hidden="true"><div class="da-dl"><svg viewBox="0 0 190 110"><path class="s" d="M0 80H190M0 34H190M50 0V110M140 0V110"/><polyline class="r" points="50,80 50,34 140,34"/><circle class="m" cx="50" cy="80" r="7"/></svg></div></div>
-            <div class="demo-card-body">
-              <p class="demo-tags"><span>POS</span><span>CRM</span></p>
-              <h2 data-i18n="demo.items.deliv.title">Delivery app with rider tracking</h2>
-              <p data-i18n="demo.items.deliv.desc">Order, assign a rider and follow the trip on a live map to the door.</p>
-              <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.deliv.phone_label">Customer app</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-scooter" aria-hidden="true"></i><span data-i18n="demo.deliv.console">Kitchen &amp; dispatch</span></p>
-              <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.deliv.m1">Place an order on the phone</li><li data-i18n="demo.deliv.m2">Accept it and mark the food ready</li><li data-i18n="demo.deliv.m3">Assign a rider</li><li data-i18n="demo.deliv.m4">Follow the rider to the door</li></ol></div>
-              <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
-            </div>
-          </a>
-
-          <a class="demo-card is-live" href="warehouse-wms.html" data-ind="factory retail" data-min="3" data-cats="erp" style="--i:16">
-            <span class="demo-ind"><i class="bi bi-buildings" aria-hidden="true"></i><span data-i18n="demo.ind.factory">Factory &amp; stock</span></span>
-            <div class="demo-art demo-art-wm" aria-hidden="true"><div class="da-wm"><span></span><span class="h"></span><span></span><span></span><span></span><span></span><span class="h"></span><span></span><b></b></div></div>
-            <div class="demo-card-body">
-              <p class="demo-tags"><span>ERP</span></p>
-              <h2 data-i18n="demo.items.wms.title">Warehouse system (WMS)</h2>
-              <p data-i18n="demo.items.wms.desc">Receive with a barcode, pick orders by location and run a stock count.</p>
-              <p class="demo-roles"><i class="bi bi-upc-scan" aria-hidden="true"></i><span data-i18n="demo.wms.console">Warehouse system</span></p>
-              <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.wms.m1">Receive a purchase order and put it away</li><li data-i18n="demo.wms.m2">Pick and pack a sales order</li><li data-i18n="demo.wms.m3">Count a bin and post the variance</li><li data-i18n="demo.wms.m4">Open a product's stock card</li></ol></div>
-              <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
-            </div>
-          </a>
-
-          <a class="demo-card is-live" href="fitness-membership.html" data-ind="health" data-min="2" data-cats="booking crm" style="--i:17">
-            <span class="demo-ind"><i class="bi bi-heart-pulse" aria-hidden="true"></i><span data-i18n="demo.ind.health">Health &amp; beauty</span></span>
-            <div class="demo-art demo-art-ft" aria-hidden="true"><div class="da-ft"><span><i style="--w:62%"></i></span><span class="f"><i style="--w:100%"></i></span><span><i style="--w:48%"></i></span><span><i style="--w:70%"></i></span></div></div>
-            <div class="demo-card-body">
-              <p class="demo-tags"><span>CRM</span><span data-i18n="demo.cat.booking">Booking</span></p>
-              <h2 data-i18n="demo.items.fit.title">Fitness membership &amp; class booking</h2>
-              <p data-i18n="demo.items.fit.desc">Packages, class booking with seat limits and QR check-in at the door.</p>
-              <p class="demo-roles"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="demo.fit.phone_label">Member's app</span><i class="bi bi-arrow-left-right demo-roles-x" aria-hidden="true"></i><i class="bi bi-person-badge" aria-hidden="true"></i><span data-i18n="demo.fit.console">Front desk</span></p>
-              <div class="demo-steps"><p data-i18n="demo.common.missions">Try these</p><ol><li data-i18n="demo.fit.m1">Buy a membership plan in the app</li><li data-i18n="demo.fit.m2">Book a class that still has seats</li><li data-i18n="demo.fit.m3">Check in with the QR at the door</li><li data-i18n="demo.fit.m4">Free a seat in the full class so the waitlist moves up</li></ol></div>
-              <div class="demo-foot"><span class="demo-go"><span data-i18n="demo.common.try">Try it</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
-            </div>
-          </a>
-
+        <div class="svc-cta-card demo-cta">
+          <div>
+            <h2 data-i18n="demo.hub.cta_title">Don't see your kind of system?</h2>
+            <p data-i18n="demo.hub.cta_text">These are examples, not a menu. Tell us what your team does every day and we'll suggest what to build first.</p>
+          </div>
+          <a class="btn-kc" href="mailto:kittencode.co.ltd@gmail.com?subject=Custom%20system%20inquiry"><i class="bi bi-envelope" aria-hidden="true"></i> <span data-i18n="mail.kicker">Email us</span></a>
         </div>
       </div>
     </section>
@@ -496,13 +660,6 @@
           </div>
         </div>
 
-        <div class="svc-cta-card demo-cta">
-          <div>
-            <h2 data-i18n="demo.hub.cta_title">Don't see your kind of system?</h2>
-            <p data-i18n="demo.hub.cta_text">These are examples, not a menu. Tell us what your team does every day and we'll suggest what to build first.</p>
-          </div>
-          <a class="btn-kc" href="mailto:kittencode.co.ltd@gmail.com?subject=Custom%20system%20inquiry"><i class="bi bi-envelope" aria-hidden="true"></i> <span data-i18n="mail.kicker">Email us</span></a>
-        </div>
       </div>
     </section>
 
@@ -518,6 +675,7 @@
       <li><a href="../privacy.html">Privacy Policy</a></li>
       <li><a href="../terms.html">Terms &amp; Conditions</a></li>
       <li><a href="../cookies.html">Cookie Policy</a></li>
+      <li><a href="../services/index.html">All services</a></li>
       <li><a href="../services/service-web-app.html">Web Application</a></li>
       <li><a href="../services/service-mobile-app.html">Mobile Application</a></li>
       <li><a href="../services/service-chatbot.html">Chatbot Development</a></li>
@@ -551,6 +709,13 @@
       <li><a href="../demo/delivery-tracking.html">Delivery app with rider tracking</a></li>
       <li><a href="../demo/warehouse-wms.html">Warehouse management system (WMS)</a></li>
       <li><a href="../demo/fitness-membership.html">Fitness membership and class booking</a></li>
+      <li><a href="../demo/online-course.html">Online course, quiz and learner progress</a></li>
+      <li><a href="../demo/requirements-workflow.html">Requirements to workflow and use cases</a></li>
+      <li><a href="../demo/online-shop.html">Online shop with cart, payment and stock</a></li>
+      <li><a href="../demo/hr-payroll.html">HR system: time clock, leave and payroll</a></li>
+      <li><a href="../demo/hotel-booking.html">Hotel and resort booking with front desk</a></li>
+      <li><a href="../demo/school-system.html">School system: records, timetable and grades</a></li>
+      <li><a href="../demo/crm-pipeline.html">CRM sales pipeline</a></li>
       <li><a href="../team-profile/profile-ceo.html">Pimsiree Anurakchanachai — CEO &amp; Founder</a></li>
       <li><a href="../team-profile/profile-dev.html">Supawit Kongboon — CTO &amp; Co-Founder</a></li>
       <li><a href="../team-profile/profile-dev-jui.html">Chaiyakan Jaitrongkla — Developer</a></li>

@@ -245,6 +245,34 @@ DEMOS = [
      "Fitness membership & class booking system with QR check-in",
      "Try a gym membership system: buy a plan, book classes with seat limits and a waitlist, check in by QR and watch the front desk roster update live.",
      "fit", "Fitness membership and class booking"),
+    ("demo/online-course.html",
+     "ระบบคอร์สออนไลน์ แบบทดสอบ ใบประกาศ | Online course, quiz & learner progress — KITTEN CODE",
+     "ทดลองระบบคอร์สออนไลน์ ดูบทเรียน ปลดล็อกแบบทดสอบ รับใบประกาศ และติดตามความคืบหน้าผู้เรียน. Try an online course system with lessons, a quiz, certificates and a trainer dashboard.",
+     "course", "Online course, quiz and learner progress"),
+    ("demo/requirements-workflow.html",
+     "วิเคราะห์ระบบ จากความต้องการสู่ Workflow และ Use Case | Requirements to workflow & use cases — KITTEN CODE",
+     "ทดลองวิเคราะห์ระบบ ติ๊กความต้องการแล้วได้แผนภาพ Workflow ผู้ใช้งาน Use Case และสรุปสเปก. Try system analysis: tick requirements and get a workflow diagram, actors, use cases and a spec summary.",
+     "req", "Requirements to workflow and use cases"),
+    ("demo/online-shop.html",
+     "ระบบร้านค้าออนไลน์ ตะกร้า ชำระเงินพร้อมเพย์ ตัดสต็อก | Online shop with cart, payment & stock — KITTEN CODE",
+     "ทดลองระบบร้านค้าออนไลน์ ใส่ตะกร้า จ่ายพร้อมเพย์ สต็อกตัดทันที แพ็ก ส่งของ และเติมสต็อก. Try an online shop with a cart, PromptPay checkout, live stock, shipping and restocking.",
+     "shop", "Online shop with cart, payment and stock"),
+    ("demo/hr-payroll.html",
+     "ระบบ HR ลงเวลา ลางาน เงินเดือน สลิปออนไลน์ | HR system: time clock, leave & payroll — KITTEN CODE",
+     "ทดลองระบบ HR ลงเวลาด้วยมือถือ ขอลางาน อนุมัติการลา รันเงินเดือนและส่งสลิป. Try an HR system with phone clock-in, leave requests and approval, and payroll with payslips.",
+     "hr", "HR system: time clock, leave and payroll"),
+    ("demo/hotel-booking.html",
+     "ระบบจองโรงแรมและรีสอร์ต จองตรง ผังห้องพัก เช็กอิน | Hotel & resort booking system — KITTEN CODE",
+     "ทดลองระบบจองโรงแรม เลือกวันและห้อง จ่ายออนไลน์ เช็กอินด้วยผังห้องพัก แม่บ้านอัปเดตห้อง และคำขอของแขก. Try a hotel booking system with online payment, a room board, housekeeping and guest requests.",
+     "hotel", "Hotel and resort booking with front desk"),
+    ("demo/school-system.html",
+     "ระบบโรงเรียน ทะเบียนนักเรียน เช็กชื่อ ตารางเรียน ผลการเรียน | School system: records, timetable & grades — KITTEN CODE",
+     "ทดลองระบบโรงเรียน เช็กชื่อแจ้งผู้ปกครอง กรอกคะแนน ประกาศผลการเรียน และตารางเรียน พร้อมแอปผู้ปกครอง. Try a school system with attendance, a gradebook, timetables and a parent app.",
+     "school", "School system: records, timetable and grades"),
+    ("demo/crm-pipeline.html",
+     "ระบบ CRM ติดตามดีลการขาย Sales Pipeline พยากรณ์ยอดขาย | CRM sales pipeline — KITTEN CODE",
+     "ทดลองระบบ CRM เพิ่มลีด เลื่อนดีลตามขั้นตอน บันทึกการโทรติดตาม เตือนดีลที่ค้าง และดูยอดพยากรณ์ถ่วงน้ำหนัก. Try a CRM sales pipeline with leads, stages, follow-up logs, stale-deal flags and a weighted forecast.",
+     "crm", "CRM sales pipeline"),
 ]
 
 HOME_TITLE = "KITTEN CODE (คิทเท่น โค้ด) — Web, Mobile App, AI & Multimedia Agency in Thailand"
@@ -253,6 +281,12 @@ HOME_DESC = ("KITTEN CODE (บริษัท คิทเท่น โค้ด
 TRUST_TITLE = "Trust & Data Care — KITTEN CODE"
 TRUST_DESC = ("How KITTEN CODE works with clients, looks after your data and ideas, and the company facts you can "
               "verify: registration number, address and credentials.")
+
+
+SERVICES_HUB = ("services/index.html", "All services — KITTEN CODE Thailand",
+                "Every KITTEN CODE service on one page: web and mobile apps, chatbots, ERP/CRM/POS, data analysis, "
+                "AI training, multimedia production, consulting, workshops, R&D and computer and phone repair, "
+                "with what's included and starting prices.")
 
 
 def esc(s):
@@ -312,7 +346,7 @@ def links_block(prefix):
     """Plain links for crawlers without JavaScript. Hidden from people (layout.js draws the real menu)."""
     items = [("Home", "index.html"), ("Trust & Data Care", "trust.html")]
     items += [(t.split(" — ")[0], p) for p, t, _ in LEGAL]
-    items += [(name, path) for path, name, *_ in SERVICES]
+    items += [("All services", SERVICES_HUB[0])] + [(name, path) for path, name, *_ in SERVICES]
     items += [("Live demos", DEMO_HUB[0])] + [(d[4], d[0]) for d in DEMOS]
     items += [(f"{name} — {role}", path) for path, name, role, _ in TEAM]
     lis = "\n".join(f'      <li><a href="{prefix}{p}">{esc(n)}</a></li>' for n, p in items)
@@ -389,6 +423,15 @@ def main():
         urls.append((url, "0.3"))
 
     # Services
+    rel, title, desc = SERVICES_HUB
+    svc_hub = BASE + rel
+    write_page(rel, head_block(title, desc, svc_hub, [
+        ORG_REF,
+        {"@type": "CollectionPage", "url": svc_hub, "name": title, "description": desc, "about": {"@id": ORG_ID},
+         "hasPart": [{"@type": "WebPage", "url": BASE + p, "name": n} for p, n, *_ in SERVICES]},
+        crumbs(("Home", BASE), ("Services", svc_hub)),
+    ]))
+    urls.append((svc_hub, "0.9"))
     for rel, name, stype, desc, price in SERVICES:
         url = BASE + rel
         svc = {"@type": "Service", "name": name, "serviceType": stype, "description": desc, "url": url,
@@ -398,7 +441,7 @@ def main():
                 "@type": "PriceSpecification", "minPrice": price, "priceCurrency": "THB"}}
         title = f"{name} — KITTEN CODE Thailand"
         write_page(rel, head_block(title, desc, url, [
-            ORG_REF, svc, crumbs(("Home", BASE), ("Services", BASE + "#services"), (name, url)),
+            ORG_REF, svc, crumbs(("Home", BASE), ("Services", svc_hub), (name, url)),
         ]))
         urls.append((url, "0.8"))
 
@@ -506,6 +549,7 @@ def write_llms_txt():
         "## Services",
         "",
     ]
+    lines += [f"- [All services]({BASE}{SERVICES_HUB[0]}): every service on one page with what's included and starting prices"]
     lines += [f"- [{name}]({BASE}{rel}): {desc}" for rel, name, _st, desc, _p in SERVICES]
     lines += ["", "## Live demos (try them in the browser, sample data only)", "",
               f"- [All live demos]({BASE}{DEMO_HUB[0]}): working sample POS, ERP, CRM, HRM, booking and AI systems; "

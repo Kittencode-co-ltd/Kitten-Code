@@ -72,7 +72,7 @@
     ['web_app', 'web-app', 'bi-display'], ['mobile_app', 'mobile-app', 'bi-phone'], ['chatbot', 'chatbot', 'bi-robot'],
     ['ai_training', 'ai-training', 'bi-mortarboard'], ['erp', 'erp', 'bi-cpu'], ['system_analysis', 'system-analysis', 'bi-diagram-3'],
     ['data_analysis', 'data-analysis', 'bi-graph-up-arrow'], ['multimedia_production', 'multimedia-production', 'bi-film'],
-    ['consult', 'consult', 'bi-people'], ['workshops', 'workshops', 'bi-easel'], ['rnd', 'rnd', 'bi-cup-hot'],
+    ['consult', 'consult', 'bi-people'], ['workshops', 'workshops', 'bi-easel'], ['rnd', 'rnd', 'bi-lightbulb'],
     ['pc_build', 'pc-build', 'bi-pc-display'], ['phone_repair', 'phone-repair', 'bi-phone-vibrate'], ['pc_repair', 'pc-repair', 'bi-tools']
   ];
   // [section id, title key, text keys, icon]
@@ -117,7 +117,14 @@
     ['video', 'video-review', 'bi-camera-reels', 'video review approval feedback comment timecode version production agency client ส่งงานวิดีโอ รีวิววิดีโอ คอมเมนต์ ขอแก้ อนุมัติงาน โปรดักชัน ตัดต่อ'],
     ['deliv', 'delivery-tracking', 'bi-scooter', 'delivery app food ordering rider tracking dispatch map gps เดลิเวอรี ส่งอาหาร แอปสั่งอาหาร ไรเดอร์ ติดตามไรเดอร์ แผนที่ จัดส่ง'],
     ['wms', 'warehouse-wms', 'bi-upc-scan', 'wms warehouse inventory stock barcode scan receiving picking packing cycle count stock card คลังสินค้า สต็อก บาร์โค้ด รับสินค้า หยิบสินค้า ตรวจนับ นับสต็อก สต็อกการ์ด'],
-    ['fit', 'fitness-membership', 'bi-activity', 'fitness gym membership class booking yoga waitlist qr check-in ฟิตเนส ยิม สมาชิก จองคลาส เช็กอิน 健身 会员 フィットネス ジム 피트니스 헬스장']
+    ['fit', 'fitness-membership', 'bi-activity', 'fitness gym membership class booking yoga waitlist qr check-in ฟิตเนส ยิม สมาชิก จองคลาส เช็กอิน 健身 会员 フィットネス ジム 피트니스 헬스장'],
+    ['course', 'online-course', 'bi-mortarboard', 'online course e-learning lms quiz certificate learner progress training คอร์สออนไลน์ อีเลิร์นนิง แบบทดสอบ ใบประกาศ อบรม 在线课程 测验 オンライン講座 テスト 온라인 강좌 퀴즈'],
+    ['req', 'requirements-workflow', 'bi-diagram-3', 'system analysis requirements workflow use case spec diagram swimlane วิเคราะห์ระบบ ความต้องการ เวิร์กโฟลว์ ยูสเคส สเปก 系统分析 需求 用例 システム分析 要件 ユースケース 시스템 분석 요구사항 유스케이스'],
+    ['shop', 'online-shop', 'bi-shop', 'online shop e-commerce store cart checkout stock inventory shipping ร้านค้าออนไลน์ เว็บขายของ ตะกร้า สต็อก อีคอมเมิร์ซ 网店 电商 购物车 ネットショップ EC 온라인 쇼핑몰'],
+    ['hr', 'hr-payroll', 'bi-person-workspace', 'hr hrm payroll salary payslip leave attendance time clock ระบบ hr ลงเวลา ลางาน เงินเดือน สลิป ประกันสังคม 人事 考勤 薪资 勤怠 給与 근태 급여'],
+    ['hotel', 'hotel-booking', 'bi-door-open', 'hotel resort booking reservation room front desk housekeeping homestay ระบบจองโรงแรม รีสอร์ต จองห้องพัก โฮมสเตย์ เช็กอิน 酒店 预订 民宿 ホテル 予約 호텔 예약'],
+    ['school', 'school-system', 'bi-backpack2', 'school student records attendance timetable grades gradebook parent app ระบบโรงเรียน ทะเบียนนักเรียน เช็กชื่อ ตารางเรียน ผลการเรียน เกรด ผู้ปกครอง 学校 学籍 课表 成绩 学校 時間割 成績 학교 시간표 성적'],
+    ['crm', 'crm-pipeline', 'bi-kanban', 'crm sales pipeline leads deals forecast follow up kanban ระบบ crm ติดตามลูกค้า ดีล ลีด ยอดขาย พยากรณ์ 销售漏斗 客户管理 営業 パイプライン 영업 파이프라인']
   ];
 
   function buildIndex() {
@@ -951,7 +958,7 @@
     multimedia_production: ['วิดีโอ', 'ถ่ายทำ', 'ถ่ายภาพ', 'ถ่ายรูป', 'ยิงแอด', 'โฆษณา', 'video', 'photo', 'media', ' ads', 'advert', '视频', '拍摄', '動画', '撮影', '영상', '촬영'],
     consult: ['ที่ปรึกษา', 'ปรึกษา', 'consult', 'advisor', ' nia', 'ขอทุน', 'ทุนนวัตกรรม', 'สำนักงานนวัตกรรม', 'innovation fund', 'grant', '咨询', 'コンサル', '컨설팅'],
     workshops: ['เวิร์กช็อป', 'เวิร์คช็อป', 'workshop', '工作坊', 'ワークショップ', '워크숍'],
-    rnd: ['อาหาร', 'สูตร', 'food', 'recipe', '食品', '식품'],
+    rnd: ['สูตรอาหาร', 'วิทยาศาสตร์การอาหาร', 'สูตรเครื่องดื่ม', 'food science', 'recipe', 'วิจัย', 'r&d', 'research', 'prototype', 'ต้นแบบ', 'poc', '研发', '研究開発', '연구개발', '食品', '식품'],
     pc_build: ['ประกอบคอม', 'จัดสเปก', 'สเปกคอม', 'build pc', 'pc build', 'gaming pc', '组装', '組み立て', '조립'],
     phone_repair: ['ซ่อมมือถือ', 'ซ่อมโทรศัพท์', 'จอแตก', 'เปลี่ยนแบต', 'phone repair', 'cracked screen', 'battery', '手机维修', 'スマホ修理', '휴대폰 수리'],
     pc_repair: ['ซ่อมคอม', 'โน้ตบุ๊ก', 'โน๊ตบุ๊ค', 'laptop', 'notebook', 'computer repair', 'ไวรัส', 'virus', '电脑维修', 'パソコン修理', '컴퓨터 수리']
@@ -960,7 +967,7 @@
     ['thanks', ['ขอบคุณ', 'thank', 'thx', '谢谢', 'ありがとう', '감사', '고마워']],
     ['hours', ['เวลาทำการ', 'เปิดกี่โมง', 'ปิดกี่โมง', 'เปิดวันไหน', 'opening hours', 'business hours', 'hours', '营业时间', '営業時間', '영업시간']],
     ['payment', ['ชำระ', 'จ่ายเงิน', 'โอนเงิน', 'เลขบัญชี', 'payment', 'pay ', 'bank', 'transfer', 'paypal', 'alipay', '付款', '支付', '支払', '振込', '결제', '이체']],
-    ['price', ['ราคา', 'เท่าไร', 'เท่าไหร่', 'งบ', 'ค่าใช้จ่าย', 'price', 'cost', 'how much', 'quote', 'budget', '价格', '多少钱', '报价', '料金', '値段', '見積', '가격', '비용', '견적']],
+    ['price', ['ราคา', 'เท่าไร', 'เท่าไหร่', 'งบประมาณ', ' งบ', 'ค่าใช้จ่าย', 'price', 'cost', 'how much', 'quote', 'budget', '价格', '多少钱', '报价', '料金', '値段', '見積', '가격', '비용', '견적']],
     ['repair', ['ซ่อม', 'ประกอบ', 'repair', 'fix', 'broken', '维修', '组装', '修理', '수리']],
     ['where', ['ที่ไหน', 'ที่อยู่', 'อยู่ไหน', 'แผนที่', 'where', 'address', 'location', 'office', 'map', '地址', '在哪', '所在地', '住所', 'どこ', '위치', '주소', '어디']],
     ['contact', ['ติดต่อ', 'อีเมล', 'เมล', 'โทร', 'เบอร์', 'ไลน์', 'contact', 'email', 'e-mail', 'phone', 'call', '联系', '邮件', '电话', '連絡', 'メール', '電話', '연락', '이메일', '전화']],
@@ -979,6 +986,7 @@
     ['joke', ['มุก', 'ตลก', 'joke', 'funny', '笑话', '冗談', 'ジョーク', '농담']],
     ['help', ['ช่วยอะไรได้', 'ทำอะไรได้บ้าง', 'ถามอะไรได้', 'what can you do', 'help me', '能做什么', '可以问什么', '何ができ', '뭘 할 수', '무엇을 할 수']],
     ['ack', ['โอเค', 'ok', 'okay', 'ได้เลย', 'เข้าใจแล้ว', 'รับทราบ', 'got it', 'cool', '好的', '明白', 'わかりました', '了解', '알겠', '오케이']],
+    ['demo', ['ตัวอย่างระบบ', 'ระบบตัวอย่าง', 'เดโม', 'ทดลองใช้', 'ลองเล่น', 'demo', 'sample system', 'try a system', '演示', '试用', 'デモ', '데모', '체험']],
     ['services', ['บริการ', 'ทำอะไร', 'รับทำ', 'services', 'service', 'what do you do', '服务', 'サービス', '서비스']],
     ['greet', ['สวัสดี', 'หวัดดี', 'ดีครับ', 'ดีค่ะ', 'hello', 'hey', 'good morning', '你好', 'こんにちは', '안녕']]
   ];
@@ -988,7 +996,7 @@
   // starter cards on the empty screen: [topic, icon, title key, line under it]
   var CARDS = [['services', 'bi-grid', 'chat.chip_services', 'ask.card_services'], ['price', 'bi-tag', 'chat.chip_price', 'ask.card_price'],
     ['process', 'bi-signpost-split', 'chat.chip_process', 'ask.card_process'], ['contact', 'bi-envelope', 'chat.chip_contact', 'ask.card_contact']];
-  var CHIPS = [['services', 'chat.chip_services'], ['price', 'chat.chip_price'], ['process', 'chat.chip_process'],
+  var CHIPS = [['services', 'chat.chip_services'], ['demo', 'chat.chip_demo'], ['price', 'chat.chip_price'], ['process', 'chat.chip_process'],
     ['repair', 'chat.chip_repair'], ['contact', 'chat.chip_contact'], ['where', 'chat.chip_where']];
   var STOP = ['the', 'and', 'you', 'your', 'can', 'tell', 'what', 'how', 'for', 'are', 'with', 'about', 'this', 'that', 'have', 'does', 'do', 'is', 'me', 'my', 'we', 'it', 'to', 'of', 'in', 'a', 'an',
     'ครับ', 'ค่ะ', 'คะ', 'นะ', 'ไหม', 'มั้ย', 'หน่อย', 'อยาก', 'ต้องการ', 'ได้', 'มี', 'ไหน', 'อะไร', 'บ้าง', 'การ', 'ของ', 'และ', 'ที่', 'เป็น', 'ให้', 'กับ', 'จะ', 'อยู่', 'แค่', 'ยังไง', 'อย่างไร', 'หรือ', 'เปล่า', 'ไหม', 'มั้ย', 'คือ', 'แล้ว', 'ล่ะ'];
@@ -1118,13 +1126,53 @@
     function serviceCards(list) {
       return list.map(function (s) {
         return '<div class="kc-msg-card"><strong>' + escapeHtml(s.title) + '</strong><p>' + escapeHtml(s.desc) + '</p>' +
-          '<p class="kc-msg-price">' + escapeHtml(/\d/.test(s.price) ? t('chat.service_more', 'Starting price: {price}').replace('{price}', s.price) : s.price) + '</p>' +
+          '<p class="kc-msg-price">' + escapeHtml(s.price) + '</p>' +
           '<a href="' + page(s) + '">' + escapeHtml(t('chat.open_page', 'Open')) + ' <i class="bi bi-arrow-right"></i></a></div>';
       }).join('');
     }
 
+    // The FAQ knowledge base: every question answered on the site (the demo hub and each demo page),
+    // in the visitor's language, with the page it comes from
+    function faqs() {
+      var out = [];
+      function add(pre, href, icon) {
+        for (var n = 1; n <= 6; n++) {
+          var q = t(pre + '.faq_q' + n, ''), a = t(pre + '.faq_a' + n, '');
+          if (q && a) out.push({ q: q, a: a, href: href, icon: icon });
+        }
+      }
+      add('demo.hub', ROOT + 'demo/index.html', 'bi-play-circle');
+      DEMOS.forEach(function (d) { add('demo.' + d[0], ROOT + 'demo/' + d[1] + '.html', d[2]); });
+      return out;
+    }
+    // The FAQ entry that best matches the question, if it shares enough words with it
+    function bestFaq(text) {
+      var ws = words(text);
+      if (ws.length < 2) return null;
+      var best = null;
+      faqs().forEach(function (f) {
+        var q = f.q.toLowerCase(), a = f.a.toLowerCase(), hit = 0, score = 0;
+        ws.forEach(function (w) { if (q.indexOf(w) >= 0) { hit++; score += 2; } else if (a.indexOf(w) >= 0) score += 0.5; });
+        var ratio = hit / ws.length;
+        if (hit >= 2 && ratio >= 0.5 && (!best || score > best.score)) best = { f: f, score: score, ratio: ratio };
+      });
+      return best;
+    }
+    function faqAnswer(f) {
+      return '<p class="kc-msg-q">' + escapeHtml(f.q) + '</p><p>' + escapeHtml(f.a) + '</p>' +
+        links([{ label: t('chat.faq_open', 'Open this page'), href: f.href, icon: f.icon }, emailLink()]);
+    }
+    // Live demos that match the question; the six most tried ones when nothing matches
+    function demoCards(text) {
+      var demoIndex = index.filter(function (it) { return it.href.indexOf('/demo/') >= 0 && it.href.indexOf('index.html') < 0; });
+      var hits = text ? findPages(text, demoIndex, 4).map(function (h) { return h.it; }) : [];
+      if (!hits.length) hits = demoIndex.slice(0, 6);
+      return links(hits.map(function (it) { return { label: it.title, href: it.href, icon: it.icon }; })
+        .concat([{ label: t('chat.demo_btn', 'See all demos'), href: ROOT + 'demo/index.html', icon: 'bi-grid' }]));
+    }
+
     // The answer for a topic, as HTML
-    function compose(intent, matched) {
+    function compose(intent, matched, text) {
       var list = services();
       if (matched && matched.length) {
         return serviceCards(list.filter(function (s) { return matched.indexOf(s.key) >= 0; }).slice(0, 3)) + links([emailLink()]);
@@ -1136,6 +1184,8 @@
           return p('cat') + links([{ label: 'FUFU Pet Care', href: 'https://fufupetcare.com', icon: 'bi-heart', external: true }]);
         case 'howareyou': case 'whoami': case 'isbot': case 'bye': case 'compliment': case 'joke': case 'help': case 'ack':
           return p(intent);
+        case 'demo':
+          return p('demo') + demoCards(text);
         case 'services':
           return p('services') + links(list.map(function (s) { return { label: s.title, href: page(s), icon: s.icon }; }));
         case 'price':
@@ -1189,6 +1239,15 @@
       // "hi, how much is…" gets a short hello before the answer
       var lead = social.indexOf('greet') >= 0 && (topics.length || matched.length) ? '<p>' + escapeHtml(hello()) + '</p>' : '';
 
+      // a question the site already answers word for word (FAQ) gets that answer
+      var fq = bestFaq(text);
+      if (fq && fq.ratio >= 0.6 && ['contact', 'where', 'payment', 'hours'].indexOf(topics[0]) < 0) {
+        return { html: lead + faqAnswer(fq.f), intent: 'faq', pages: pages };
+      }
+      // "I want to try a demo for …": the matching live demos
+      if (topics[0] === 'demo' || (topics.indexOf('demo') >= 0 && !matched.length)) {
+        return { html: lead + compose('demo', null, text), intent: 'demo', pages: [] };
+      }
       // a specific service wins over general topics, except contact, place, payment, policy, hours and process questions
       if (matched.length && ['contact', 'where', 'payment', 'legal', 'hours', 'process'].indexOf(topics[0]) < 0 &&
           !(topics[0] === 'repair' && matched.every(function (k) { return ['pc_build', 'phone_repair', 'pc_repair'].indexOf(k) < 0; }))) {
@@ -1201,11 +1260,12 @@
       }
       if (topics.length) {
         // up to two topics in one message, e.g. "price and how to contact you"
-        var html = lead + topics.slice(0, 2).map(function (f) { return compose(f); }).join('<hr class="kc-msg-sep">');
+        var html = lead + topics.slice(0, 2).map(function (f) { return compose(f, null, text); }).join('<hr class="kc-msg-sep">');
         return { html: nudge(html), intent: topics[0], pages: pages };
       }
       if (social.length) return { html: compose(social[0]), intent: social[0], pages: [] };
       // nothing recognised: the closest pages (the search), if they match a good share of the words, then the team
+      if (fq) return { html: faqAnswer(fq.f), intent: 'faq', pages: pages };
       var need = Math.max(2, Math.ceil(words(text).length / 2));
       pages = pages.filter(function (h) { return h.score >= need; });
       if (pages.length) return { html: p('fallback') + links([emailLink()]), intent: null, pages: pages };

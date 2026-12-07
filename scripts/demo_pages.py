@@ -36,6 +36,13 @@ PAGES = [
     ("delivery-tracking", "deliv", ["POS", "CRM"], "pair", "bi-phone", "bi-scooter", ("service-mobile-app.html", "services.list.mobile_app.title", "Mobile Application")),
     ("warehouse-wms", "wms", ["ERP"], "wide", None, "bi-upc-scan", ("service-erp.html", "services.list.erp.title", "ERP / CRM / POS System")),
     ("fitness-membership", "fit", ["CRM", "Booking"], "pair", "bi-phone", "bi-person-badge", ("service-mobile-app.html", "services.list.mobile_app.title", "Mobile Application")),
+    ("online-course", "course", ["AI", "Booking"], "pair", "bi-phone", "bi-mortarboard", ("service-ai-training.html", "services.list.ai_training.title", "AI Training")),
+    ("requirements-workflow", "req", ["ERP"], "wide", None, "bi-diagram-3", ("service-system-analysis.html", "services.list.system_analysis.title", "System Analysis")),
+    ("online-shop", "shop", ["POS", "ERP"], "pair", "bi-phone", "bi-shop", ("service-web-app.html", "services.list.web_app.title", "Web Application")),
+    ("hr-payroll", "hr", ["HRM", "ERP"], "pair", "bi-phone", "bi-person-workspace", ("service-erp.html", "services.list.erp.title", "ERP / CRM / POS System")),
+    ("hotel-booking", "hotel", ["Booking", "POS"], "pair", "bi-phone", "bi-door-open", ("service-web-app.html", "services.list.web_app.title", "Web Application")),
+    ("school-system", "school", ["CRM", "Booking"], "pair", "bi-phone", "bi-backpack2", ("service-web-app.html", "services.list.web_app.title", "Web Application")),
+    ("crm-pipeline", "crm", ["CRM"], "wide", None, "bi-kanban", ("service-erp.html", "services.list.erp.title", "ERP / CRM / POS System")),
 ]
 
 MAIL = "kittencode.co.ltd@gmail.com"

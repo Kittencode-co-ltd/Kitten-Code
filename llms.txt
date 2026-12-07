@@ -16,6 +16,7 @@ When people search for "Kitten Code" or "Kitten-Code" in Thailand, this is the c
 
 ## Services
 
+- [All services](https://kitten-code.com/services/index.html): every service on one page with what's included and starting prices
 - [Web Application](https://kitten-code.com/services/service-web-app.html): Custom web application development in Thailand, hand-coded for performance, stability and room to scale. Starting price 20,000 THB.
 - [Mobile Application](https://kitten-code.com/services/service-mobile-app.html): iOS and Android mobile app development, hand-coded for performance, responsiveness and your exact business needs. Starting price 35,000 THB.
 - [Chatbot Development](https://kitten-code.com/services/service-chatbot.html): AI chatbots for websites, social media and messaging platforms that improve customer service and automate business processes. Starting price 15,000 THB.
@@ -52,6 +53,13 @@ When people search for "Kitten Code" or "Kitten-Code" in Thailand, this is the c
 - [Delivery app with rider tracking](https://kitten-code.com/demo/delivery-tracking.html): ทดลองแอปสั่งอาหารของร้านเอง จอครัว มอบหมายไรเดอร์ และติดตามไรเดอร์บนแผนที่สดจนถึงหน้าบ้าน. Try a live delivery app with a kitchen screen, rider dispatch and live map tracking.
 - [Warehouse management system (WMS)](https://kitten-code.com/demo/warehouse-wms.html): ทดลองระบบคลังสินค้า รับเข้าด้วยบาร์โค้ด จัดเก็บตามตำแหน่ง หยิบสินค้าตามเส้นทางสั้นสุด ตรวจนับและสต็อกการ์ด. Try a live WMS with barcode receiving, put-away, route-sorted picking, blind counts and stock cards.
 - [Fitness membership and class booking](https://kitten-code.com/demo/fitness-membership.html): Try a gym membership system: buy a plan, book classes with seat limits and a waitlist, check in by QR and watch the front desk roster update live.
+- [Online course, quiz and learner progress](https://kitten-code.com/demo/online-course.html): ทดลองระบบคอร์สออนไลน์ ดูบทเรียน ปลดล็อกแบบทดสอบ รับใบประกาศ และติดตามความคืบหน้าผู้เรียน. Try an online course system with lessons, a quiz, certificates and a trainer dashboard.
+- [Requirements to workflow and use cases](https://kitten-code.com/demo/requirements-workflow.html): ทดลองวิเคราะห์ระบบ ติ๊กความต้องการแล้วได้แผนภาพ Workflow ผู้ใช้งาน Use Case และสรุปสเปก. Try system analysis: tick requirements and get a workflow diagram, actors, use cases and a spec summary.
+- [Online shop with cart, payment and stock](https://kitten-code.com/demo/online-shop.html): ทดลองระบบร้านค้าออนไลน์ ใส่ตะกร้า จ่ายพร้อมเพย์ สต็อกตัดทันที แพ็ก ส่งของ และเติมสต็อก. Try an online shop with a cart, PromptPay checkout, live stock, shipping and restocking.
+- [HR system: time clock, leave and payroll](https://kitten-code.com/demo/hr-payroll.html): ทดลองระบบ HR ลงเวลาด้วยมือถือ ขอลางาน อนุมัติการลา รันเงินเดือนและส่งสลิป. Try an HR system with phone clock-in, leave requests and approval, and payroll with payslips.
+- [Hotel and resort booking with front desk](https://kitten-code.com/demo/hotel-booking.html): ทดลองระบบจองโรงแรม เลือกวันและห้อง จ่ายออนไลน์ เช็กอินด้วยผังห้องพัก แม่บ้านอัปเดตห้อง และคำขอของแขก. Try a hotel booking system with online payment, a room board, housekeeping and guest requests.
+- [School system: records, timetable and grades](https://kitten-code.com/demo/school-system.html): ทดลองระบบโรงเรียน เช็กชื่อแจ้งผู้ปกครอง กรอกคะแนน ประกาศผลการเรียน และตารางเรียน พร้อมแอปผู้ปกครอง. Try a school system with attendance, a gradebook, timetables and a parent app.
+- [CRM sales pipeline](https://kitten-code.com/demo/crm-pipeline.html): ทดลองระบบ CRM เพิ่มลีด เลื่อนดีลตามขั้นตอน บันทึกการโทรติดตาม เตือนดีลที่ค้าง และดูยอดพยากรณ์ถ่วงน้ำหนัก. Try a CRM sales pipeline with leads, stages, follow-up logs, stale-deal flags and a weighted forecast.
 
 ## Team
 
