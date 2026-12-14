@@ -13,5 +13,5 @@
         var b = e.target.closest('[data-key]'); if (b) go(b.dataset.key);
     });
     window.KCTabs = { go: go };
-    go(new URLSearchParams(location.search).get('type') || tabs[0].dataset.key);
+    go(new URLSearchParams(window.KCHide ? KCHide.search() : location.search).get('type') || tabs[0].dataset.key);
 })();

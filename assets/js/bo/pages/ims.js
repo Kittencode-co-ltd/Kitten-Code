@@ -185,7 +185,7 @@ function ackedBy(p, uid) { return acks.some(a => a.policyId === p.id && a.uid ==
 
 (async function init() {
     me = await requireUser();
-    const q = new URLSearchParams(location.search).get('type');
+    const q = new URLSearchParams(window.KCHide ? KCHide.search() : location.search).get('type');
     if (q && (TABS[q] || q === 'home')) tab = q;
     let n = 0; const chip = (k, icon, label) => `<button type="button" class="tab" data-k="${k}" style="--i:${n++}"><i class="bi ${icon}"></i><span>${label}</span><em class="ims-n" hidden></em></button>`;
     $('tabs').innerHTML = chip('home', 'bi-grid-1x2', 'ภาพรวม') + [1, 2].map(g => `<div class="ims-grp"><span class="ims-gl">${GROUPS[g]}</span>${Object.entries(TABS).filter(([, t]) => t.group === g).map(([k, t]) => chip(k, t.icon, t.label)).join('')}</div>`).join('');

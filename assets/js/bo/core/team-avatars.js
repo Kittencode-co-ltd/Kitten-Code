@@ -47,7 +47,7 @@ export const TEAM_MEMBERS = [
     },
     {
         id: 'yanisa',
-        fullName: 'Yanisa Kantaping',
+        fullName: 'Yanisa Kanthaping',
         firstNames: ['yanisa', 'ญาณิศา'],
         lastNames: ['kantaping', 'kanthaping', 'กันทะปิง'],
         emails: ['yanisakantaping@gmail.com'],

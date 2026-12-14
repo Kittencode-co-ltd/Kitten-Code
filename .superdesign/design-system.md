@@ -14,7 +14,7 @@
 - Vision: "Beyond Technology, Creating Possibilities." / "ก้าวข้ามขีดจำกัดของเทคโนโลยี เพื่อสร้างความเป็นไปได้ใหม่ให้กับโลก"
 - Philosophy: "Different Minds. One Innovation."
 - KITTEN values: Keep Exploring · Innovate with Purpose · Think Beyond Boundaries · Together We Create · Execute with Excellence · Nurture Lasting Impact
-- Recognition: 1 of 25 organisations selected for the ISO 56001:2024 programme (NIA × TNI, May 2026 — selected, NOT certified) · 1 of 19 startups, depa Digital Startup Fund (Jul 2026) · 1 of 10 on the IP MART SHOWBIZ 2026 pitching stage (Aug 2026) · FUFU selected to present in the national selection round of ASEAN Digital Awards 2027, Digital Startup category (Nov 2026) · Popular Vote award for FUFU (Mar 2026)
+- Recognition: 1 of 19 startups, depa Digital Startup Fund (Jul 2026) · 1 of 10 on the IP MART SHOWBIZ 2026 pitching stage (Aug 2026) · FUFU selected to present in the national selection round of ASEAN Digital Awards 2027, Digital Startup category (Nov 2026) · Popular Vote award for FUFU (Mar 2026)
 - 4 registered software copyrights (Department of Intellectual Property): ว1.000520, ว1.000636, ว1.001745, ว1.001746
 - Juristic registration no. 0655569001411 · registered capital 1,000,000 baht · DBD Registered e-commerce trustmark
 - Starting prices (THB): Web app 20,000 · Mobile app 35,000 · Chatbot 15,000 · ERP/CRM/POS 50,000 · Data & prediction 30,000 · Multimedia 15,000 · Consult 10,000 · Workshops 12,000 · AI training 30,000 · R&D 30,000

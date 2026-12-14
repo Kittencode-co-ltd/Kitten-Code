@@ -75,7 +75,7 @@
     let help = null;
     function closeHelp() { if (help) { help.remove(); help = null; } }
     function openHelp() {
-        closeHelp(); const hash = (location.hash.split(':')[0]) || '#today', steps = (window.KCCatalog && window.KCCatalog.guides[hash]) || ['เลือกรายการหรือแท็บที่ต้องการในหน้านี้', 'ใช้ปุ่มหลักสีส้มเพื่อเพิ่มหรือบันทึก', 'หาอย่างอื่น กด Cmd/Ctrl + K แล้วพิมพ์สิ่งที่อยากทำ'];
+        closeHelp(); const hash = ((window.KCHide ? KCHide.hash() : location.hash).split(':')[0]) || '#today', steps = (window.KCCatalog && window.KCCatalog.guides[hash]) || ['เลือกรายการหรือแท็บที่ต้องการในหน้านี้', 'ใช้ปุ่มหลักสีส้มเพื่อเพิ่มหรือบันทึก', 'หาอย่างอื่น กด Cmd/Ctrl + K แล้วพิมพ์สิ่งที่อยากทำ'];
         help = document.createElement('div'); help.className = 'help-wrap';
         help.innerHTML = '<div class="kb-bg"></div><aside class="help" role="dialog" aria-label="วิธีใช้หน้านี้"><header><h2></h2><button type="button" class="help-x" aria-label="ปิด">✕</button></header><ol></ol><div class="help-more"><button type="button" class="btn btn-primary" data-h="find">ค้นหาสิ่งที่อยากทำ</button><button type="button" class="btn" data-h="keys">ดูคีย์ลัด</button></div></aside>';
         help.querySelector('h2').textContent = 'วิธีใช้ · ' + (document.getElementById('topPageTitle').textContent || '');

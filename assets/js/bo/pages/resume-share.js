@@ -9,7 +9,7 @@ let uid = '', links = [], busy = false;
 
 const token = () => { const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789', a = crypto.getRandomValues(new Uint32Array(24)); return [...a].map((n) => abc[n % abc.length]).join(''); };
 const when = (v) => (v && typeof v.toDate === 'function' ? v.toDate() : v && v.seconds ? new Date(v.seconds * 1000) : new Date(v));
-const urlOf = (id) => new URL('../cv.html?k=' + id, location.href).href;
+const urlOf = (id) => new URL('/cv?k=' + id, location.href).href;
 
 // Only what the owner ticked goes into the shared copy.
 function trimmed() {

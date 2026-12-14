@@ -10,23 +10,29 @@
 # Font & Color Variables
 # Help: https://bootstrapmade.com/color-system/
 --------------------------------------------------------------*/
+/* next/image writes the file's width and height on <img> (so the page doesn't jump while it loads).
+   Height follows the width unless a rule below sets it; :where() keeps this weaker than any of them. */
+:where(img[data-nimg]) {
+  height: auto;
+}
+
 /* Fonts */
 :root {
   --default-font:
-    "Roboto", "Prompt", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    var(--font-roboto, "Roboto"), var(--font-prompt, "Prompt"), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
     Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --heading-font: "Raleway", "Prompt", sans-serif;
-  --nav-font: "Inter", "Prompt", sans-serif;
+  --heading-font: var(--font-raleway, "Raleway"), var(--font-prompt, "Prompt"), sans-serif;
+  --nav-font: var(--font-inter, "Inter"), var(--font-prompt, "Prompt"), sans-serif;
 }
 
 html[lang="th"] {
   --default-font:
-    "Prompt", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    var(--font-prompt, "Prompt"), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
     Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --heading-font: "Prompt", sans-serif;
-  --nav-font: "Prompt", sans-serif;
+  --heading-font: var(--font-prompt, "Prompt"), sans-serif;
+  --nav-font: var(--font-prompt, "Prompt"), sans-serif;
 }
 
 /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
@@ -256,7 +262,10 @@ h6 {
   margin-right: 8px;
 }
 
-.header .logo h1 {
+.header .logo .sitename {
+  display: block;
+  line-height: 1.2;
+  font-family: var(--heading-font);
   font-size: 30px;
   margin: 0;
   font-weight: 700;
@@ -748,7 +757,7 @@ h6 {
   border-color: var(--accent-color);
 }
 
-.footer h4 {
+.footer h3 {
   font-size: 16px;
   font-weight: bold;
   position: relative;
@@ -2339,7 +2348,7 @@ section,
   box-shadow: 0px 0 30px rgba(0, 0, 0, 0.1);
 }
 
-.portfolio-details .portfolio-info h3 {
+.portfolio-details .portfolio-info h2 {
   font-size: 22px;
   font-weight: 700;
   margin-bottom: 20px;
@@ -3153,7 +3162,7 @@ button.payment-method-card {
 # unveil from the bottom and drift at different speeds on scroll;
 # the mission runs as five numbered columns below.
 --------------------------------------------------------------*/
-.about h3 {
+.about h2 {
   font-family: "Inter", var(--heading-font);
   font-size: clamp(2rem, 4vw, 2.8rem);
   font-weight: 800;
@@ -3288,7 +3297,7 @@ button.payment-method-card {
   margin-top: 70px;
 }
 
-.about-mission h4 {
+.about-mission h3 {
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 3px;
@@ -3371,6 +3380,16 @@ button.payment-method-card {
   line-height: 1.35;
   color: var(--heading-color);
   font-family: var(--heading-font);
+}
+
+.about .mission-list .kc-local {
+  display: block;
+  margin: -3px 0 6px;
+  font-size: 0.86rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent-color);
 }
 
 .about .mission-list span:not(.mission-num) {
@@ -3498,7 +3517,7 @@ button.payment-method-card {
 
 /* Thai script doesn't take wide letter spacing */
 html[lang="th"] .vision-label,
-html[lang="th"] .about-mission h4 {
+html[lang="th"] .about-mission h3 {
   letter-spacing: 0.5px;
 }
 
@@ -3590,6 +3609,12 @@ html[lang="en"] .vision-local {
 
 .vision-philosophy strong {
   color: var(--accent-color);
+}
+
+.vision-philosophy .kc-local-inline::before {
+  content: "·";
+  margin: 0 0.45em;
+  opacity: 0.5;
 }
 
 /* K · I · T · T · E · N */
@@ -3733,6 +3758,15 @@ html[lang="en"] .vision-local {
   text-transform: uppercase;
   color: color-mix(in srgb, var(--default-color), transparent 40%);
   margin-bottom: 14px;
+}
+
+.value-local {
+  position: relative;
+  margin: -10px 0 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--accent-color);
 }
 
 .value-desc {
@@ -4935,7 +4969,7 @@ html[lang="en"] .vision-local {
     padding-right: 11px !important;
   }
 
-  .header .logo h1 {
+  .header .logo .sitename {
     font-size: 26px;
   }
 }
@@ -4970,7 +5004,7 @@ html[lang="en"] .vision-local {
   }
 
   .mobile-nav-active .header-tools .mobile-nav-toggle {
-    position: static;
+    position: relative; /* the X lines are placed inside the button, not over the search button */
     font-size: 30px;
     color: #fff;
   }
@@ -4988,13 +5022,13 @@ html[lang="en"] .vision-local {
     margin-left: 4px;
   }
 
-  .header .logo h1 {
+  .header .logo .sitename {
     font-size: 24px;
   }
 }
 
 @media (max-width: 400px) {
-  .header .logo h1 {
+  .header .logo .sitename {
     font-size: 20px;
   }
 
@@ -5390,12 +5424,12 @@ html[lang="en"] .vision-local {
   padding-right: 10px;
 }
 
-.scrolled .header .logo h1 {
+.scrolled .header .logo .sitename {
   font-size: 20px;
   transition: font-size 0.45s ease;
 }
 
-.header .logo h1 {
+.header .logo .sitename {
   transition: font-size 0.45s ease;
 }
 
@@ -6365,7 +6399,7 @@ html.vt-theme.vt-theme-in::view-transition-new(root) {
   transform: translateY(-3px);
 }
 
-.kc-footer h4 {
+.kc-footer h3 {
   margin: 0 0 16px;
   font-size: 0.78rem;
   font-weight: 700;
@@ -6374,7 +6408,7 @@ html.vt-theme.vt-theme-in::view-transition-new(root) {
   color: rgba(255, 255, 255, 0.45);
 }
 
-html[lang="th"] .kc-footer h4 {
+html[lang="th"] .kc-footer h3 {
   letter-spacing: 0.5px;
 }
 
@@ -8231,18 +8265,18 @@ html[lang="th"] .tm-label {
   padding: 16px 18px 16px;
 }
 
-.tm-info h4 {
+.tm-info h3 {
   margin: 0 0 4px;
   font-size: 1.02rem;
   font-weight: 700;
   line-height: 1.35;
 }
 
-.tm-info h4 a {
+.tm-info h3 a {
   color: var(--heading-color);
 }
 
-.tm-info h4 a:hover {
+.tm-info h3 a:hover {
   color: var(--accent-color);
 }
 
@@ -8306,7 +8340,7 @@ html[lang="th"] .tm-label {
     padding: 12px 12px 12px;
   }
 
-  .tm-info h4 {
+  .tm-info h3 {
     font-size: 0.92rem;
   }
 
@@ -8451,7 +8485,7 @@ html[lang="th"] .tm-label {
 }
 
 /* small "arrive" beat when a new person moves into focus */
-.tm-card.tm-arrive .tm-info h4,
+.tm-card.tm-arrive .tm-info h3,
 .tm-card.tm-arrive .tm-role {
   animation: kcItemIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
@@ -8482,7 +8516,7 @@ html[lang="th"] .tm-label {
     transition: none;
   }
 
-  .tm-card.tm-arrive .tm-info h4,
+  .tm-card.tm-arrive .tm-info h3,
   .tm-card.tm-arrive .tm-role,
   .tm-card.tm-arrive .tm-link {
     animation: none;
@@ -8512,7 +8546,7 @@ html[lang="th"] .tm-label {
     justify-content: center;
   }
 
-  .tm-half .tm-info h4 {
+  .tm-half .tm-info h3 {
     font-size: 1.15rem;
   }
 
@@ -9851,7 +9885,7 @@ html[lang="th"] .pf-tag {
   letter-spacing: 0.2px;
 }
 
-.pf-info h4 {
+.pf-info h3 {
   margin: 0;
   font-size: 1rem;
   font-weight: 700;
@@ -9860,7 +9894,7 @@ html[lang="th"] .pf-tag {
   transition: color 0.3s;
 }
 
-.pf-card:hover .pf-info h4 {
+.pf-card:hover .pf-info h3 {
   color: var(--accent-color);
 }
 
@@ -10798,6 +10832,8 @@ html[lang="th"] .svc-hero h1 {
 
 .svc-kicker {
   display: flex;
+  font-family: var(--default-font);
+  line-height: 1.5;
   align-items: center;
   gap: 14px;
   margin: 0 0 22px;
@@ -11154,7 +11190,7 @@ html[lang="ko"] .svc-kicker {
   padding-right: 10px;
 }
 
-.service-details-page .header .logo h1 {
+.service-details-page .header .logo .sitename {
   font-size: 20px;
 }
 

@@ -17,16 +17,8 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
         import { getAuth } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
         
-        // Load secrets securely injected at build-time by GitHub Actions
-        const __ENV__ = (typeof window !== 'undefined' && window.__ENV__) || {};
-        const firebaseConfig = {
-            apiKey:            __ENV__.FIREBASE_API_KEY            || 'AIzaSyC6H2iwP7VKaFX5rOzOGJDFBY6ayR1mpTc',
-            authDomain:        __ENV__.FIREBASE_AUTH_DOMAIN        || 'kitten-code.firebaseapp.com',
-            projectId:         __ENV__.FIREBASE_PROJECT_ID         || 'kitten-code',
-            storageBucket:     __ENV__.FIREBASE_STORAGE_BUCKET     || 'kitten-code.firebasestorage.app',
-            messagingSenderId: __ENV__.FIREBASE_MESSAGING_SENDER_ID|| '309423062731',
-            appId:             __ENV__.FIREBASE_APP_ID             || '1:309423062731:web:19a94778a32f87a8f3654e'
-        };
+        // The same config the main app was started with (core/firebase-config.js), for the second app below
+        const firebaseConfig = app.options;
 
         const escapeHTML = (str) => {
             if (!str) return '';

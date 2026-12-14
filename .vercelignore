@@ -1,25 +1,20 @@
-# kitten-code.com (Vercel) serves the repository root as a static site.
-# Allowlist: upload only the public site, the same set .github/workflows/deploy.yml copies.
+# kitten-code.com (Vercel) builds the Next.js app (app/) and serves assets + back office from public/.
+# Allowlist: upload only what the build needs (next/site.mjs copies the static part into public/).
 # Everything else (docs, Firebase rules, design prototypes, scripts) stays private.
-# When you add a new top-level page or folder to the site, add it here too.
+# Public pages are React routes in app/. A new top-level static folder goes here and in SITE in next/site.mjs.
 /*
-!/index.html
-!/trust.html
-!/privacy.html
-!/terms.html
-!/cookies.html
-!/card.html
-!/folio.html
-!/cv.html
+!/vercel.json
 !/assets
 !/back-office
-!/services
-!/demo
-!/team-profile
 !/sitemap.xml
 !/robots.txt
 !/llms.txt
 !/favicon.ico
-# package files are kept so Vercel's project detection does not change; it already doesn't serve them
+# the Next.js app and its build files
 !/package.json
+!/next.config.ts
+!/tsconfig.json
+!/proxy.ts
+!/next
+!/app
 !/package-lock.json

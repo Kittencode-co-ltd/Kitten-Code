@@ -34,7 +34,7 @@ function build() {
     $('ft-zip').addEventListener('click', downloadZip);
     $('ft-list').addEventListener('click', onList);
     $('ft-opts').addEventListener('input', onOpt); $('ft-opts').addEventListener('click', onOpt);
-    const wanted = new URLSearchParams(location.search).get('type');
+    const wanted = new URLSearchParams(window.KCHide ? KCHide.search() : location.search).get('type');
     setTool(TOOLS[wanted] ? wanted : 'pdf');
 }
 function setTool(t) {

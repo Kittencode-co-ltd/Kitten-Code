@@ -458,7 +458,7 @@ function initCertChooser(editing) {
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden && window.__certTypeChosen) box.hidden = true; });
 
-    const wanted = new URLSearchParams(location.search).get('type');
+    const wanted = new URLSearchParams(window.KCHide ? KCHide.search() : location.search).get('type');
     const valid = Object.values(CERT_CHOICES).flat().map(c => c[0]);
     const current = getInputValue('cert-type') || 'employment';
     setCertType(valid.includes(wanted) ? wanted : current);

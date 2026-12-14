@@ -195,7 +195,7 @@
             el.insertAdjacentHTML('beforeend', `<button type="button" class="btn helper-btn ct-convert" id="ct-convert"><i class="fas fa-file-invoice"></i> ${esc(t.convertTo.label)}</button>`);
             $('ct-convert').addEventListener('click', () => {
                 try { localStorage.setItem('kc_wht_prefill', JSON.stringify(t.convertTo.map(fields))); } catch (e) { /* ignore */ }
-                const inShell = window.parent !== window && /back-office\.html$/.test(window.parent.location.pathname);
+                const inShell = window.parent !== window && window.parent.KCShell;
                 if (inShell) window.parent.location.hash = '#contract:' + t.convertTo.type;
                 else window.location.href = 'contract.html?type=' + t.convertTo.type;
             });
@@ -271,7 +271,7 @@
         if (!confirm('ล้างข้อมูลที่กรอกและเริ่มสัญญาใหม่?')) return;
         try { localStorage.removeItem(DRAFT(type)); } catch (e) { /* ignore */ }
         if (window.KCDoc) window.KCDoc.resetEditing('contract');
-        location.href = location.pathname + '?type=' + encodeURIComponent(type);
+        location.href = KCHide.path() + '?type=' + encodeURIComponent(type);
     };
 
     function toast(msg, ok) {
@@ -341,7 +341,7 @@
             return;
         }
 
-        const wanted = new URLSearchParams(location.search).get('type');
+        const wanted = new URLSearchParams(window.KCHide ? KCHide.search() : location.search).get('type');
         if (C.TYPES[wanted]) { pick(wanted); return; }
 
         // No type: ask first; offer an unfinished draft.

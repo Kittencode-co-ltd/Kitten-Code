@@ -18,7 +18,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<'
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 function go(hash) {
-    const inShell = window.parent !== window && window.parent.location.pathname.endsWith('back-office.html');
+    const inShell = window.parent !== window && window.parent.KCShell;
     if (inShell) window.parent.location.hash = '#' + hash;
     else { const [page, type] = hash.split(':'); window.location.href = ({ qr: 'qr-gen.html' }[page] || page + '.html') + (type ? '?type=' + type : ''); }
 }

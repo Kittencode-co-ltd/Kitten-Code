@@ -223,6 +223,8 @@ class FinancialDashboard {
 
     // ── Line Chart: Monthly Net Profit Trend ──────────────────
     _renderLineChart() {
+        // chart text is drawn on canvas, so the page translator can't reach it (KCLang: core/bo-en.js)
+        const tr = (s) => (window.KCLang ? window.KCLang.t(s) : s);
         const months = pastMonths(6);
         const labels = months.map(m => {
             const [y, mo] = m.split('-');
@@ -262,7 +264,7 @@ class FinancialDashboard {
                 labels,
                 datasets: [
                     {
-                        label: 'รายรับ',
+                        label: tr('รายรับ'),
                         data: incByMonth,
                         borderColor: '#10B981',
                         backgroundColor: 'rgba(16,185,129,0.08)',
@@ -275,7 +277,7 @@ class FinancialDashboard {
                         borderWidth: 2.5
                     },
                     {
-                        label: 'รายจ่าย',
+                        label: tr('รายจ่าย'),
                         data: expByMonth,
                         borderColor: '#F97316',
                         backgroundColor: 'rgba(249,115,22,0.06)',
@@ -288,7 +290,7 @@ class FinancialDashboard {
                         borderWidth: 2.5
                     },
                     {
-                        label: 'กำไรสุทธิ',
+                        label: tr('กำไรสุทธิ'),
                         data: netByMonth,
                         borderColor: '#00A3FF',
                         backgroundColor: 'rgba(0,163,255,0.08)',

@@ -1,7 +1,7 @@
 // ============================================================
 //  financial.js — Kitten Code Financial Module
 //  Firebase Firestore + Real-time onSnapshot
-//  Config: reads window.__ENV__ (injected by GitHub Actions)
+//  Config: the public web config in core/firebase-config.js (window.__ENV__ can override it)
 //          falls back to local dev constants if not present
 // ============================================================
 import { 
@@ -701,7 +701,7 @@ onAuthStateChanged(auth, user => {
 
 // Embedded inside the Finance page: its own tab bar is hidden and the tab comes from the URL.
 (function () {
-    const q = new URLSearchParams(location.search);
+    const q = new URLSearchParams(window.KCHide ? KCHide.search() : location.search);
     if (q.get('embed')) document.documentElement.classList.add('is-embed');
     if (q.get('tab') && document.getElementById('page-' + q.get('tab'))) switchTab(q.get('tab'));
 })();

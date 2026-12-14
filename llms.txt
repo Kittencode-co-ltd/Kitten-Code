@@ -13,68 +13,69 @@ When people search for "Kitten Code" or "Kitten-Code" in Thailand, this is the c
 - Phone: +66-80-885-0555
 - Social: https://www.facebook.com/people/Kitten-Code/61578657051567/, https://www.instagram.com/kitten.code/, https://www.tiktok.com/@kittencode.co.ltd, https://www.youtube.com/@KittenCode-co-ltd
 - Company intro video (Thai, 1:49): https://www.youtube.com/watch?v=rfzCMvRz_64
+- Languages: every page is in English at its plain address, and in Thai, Simplified Chinese, Japanese and Korean under /th/, /zh/, /ja/ and /ko/ (for example https://kitten-code.com/th/services)
 
 ## Services
 
-- [All services](https://kitten-code.com/services/index.html): every service on one page with what's included and starting prices
-- [Web Application](https://kitten-code.com/services/service-web-app.html): Custom web application development in Thailand, hand-coded for performance, stability and room to scale. Starting price 20,000 THB.
-- [Mobile Application](https://kitten-code.com/services/service-mobile-app.html): iOS and Android mobile app development, hand-coded for performance, responsiveness and your exact business needs. Starting price 35,000 THB.
-- [Chatbot Development](https://kitten-code.com/services/service-chatbot.html): AI chatbots for websites, social media and messaging platforms that improve customer service and automate business processes. Starting price 15,000 THB.
-- [ERP / CRM / POS System](https://kitten-code.com/services/service-erp.html): ERP, CRM and POS systems built or customised to manage resources, strengthen customer relationships and streamline point-of-sale work.
-- [System Analysis](https://kitten-code.com/services/service-system-analysis.html): System analysis and design aligned with your business processes, with clear structures that reduce complexity. Starting price 10,000 THB.
-- [Data Analysis & Prediction](https://kitten-code.com/services/service-data-analysis.html): In-depth data analysis and predictive models for accurate, data-driven business decisions. Starting price 30,000 THB.
-- [AI Training](https://kitten-code.com/services/service-ai-training.html): AI training programmes and seminars for organisations and schools: fundamentals, industry trends and hands-on use. Starting price 30,000 THB.
-- [Consult](https://kitten-code.com/services/service-consult.html): Business, technology and research consulting in Thailand, from one-off advice to an ongoing company advisor on retainer, including AI strategy and help applying for NIA (National Innovation Agency) programmes with a registered NIA ISP expert. Starting price 10,000 THB.
-- [Workshops](https://kitten-code.com/services/service-workshops.html): Full-day or half-day workshops across all our services, tailored to your team. Starting price 12,000 THB.
-- [Multimedia & Production](https://kitten-code.com/services/service-multimedia-production.html): Media production in Thailand: filming, photography, promotional and corporate videos, motion graphics, social content and online ad campaigns. Starting price 15,000 THB.
-- [Research & Development](https://kitten-code.com/services/service-rnd.html): Food science and formulation R&D for food, drinks and bakery products, focused on quality and stability. Starting price 30,000 THB.
-- [Custom PC Building](https://kitten-code.com/services/service-pc-build.html): Custom desktop PCs built in Thailand: spec planning, parts, assembly, OS setup and testing before handover.
-- [Phone Repair](https://kitten-code.com/services/service-phone-repair.html): Smartphone repair in Thailand: screens, batteries, charging ports and software problems, with the cost agreed first.
-- [Computer Repair](https://kitten-code.com/services/service-pc-repair.html): Desktop and laptop repair in Thailand: hardware faults, slowdowns, viruses, OS reinstall and data transfer.
+- [All services](https://kitten-code.com/services): every service on one page with what's included and starting prices
+- [Web Application](https://kitten-code.com/services/service-web-app): Custom web application development in Thailand, hand-coded for performance, stability and room to scale. Starting price 20,000 THB.
+- [Mobile Application](https://kitten-code.com/services/service-mobile-app): iOS and Android mobile app development, hand-coded for performance, responsiveness and your exact business needs. Starting price 35,000 THB.
+- [Chatbot Development](https://kitten-code.com/services/service-chatbot): AI chatbots for websites, social media and messaging platforms that improve customer service and automate business processes. Starting price 15,000 THB.
+- [ERP / CRM / POS System](https://kitten-code.com/services/service-erp): ERP, CRM and POS systems built or customised to manage resources, strengthen customer relationships and streamline point-of-sale work.
+- [System Analysis](https://kitten-code.com/services/service-system-analysis): System analysis and design aligned with your business processes, with clear structures that reduce complexity. Starting price 10,000 THB.
+- [Data Analysis & Prediction](https://kitten-code.com/services/service-data-analysis): In-depth data analysis and predictive models for accurate, data-driven business decisions. Starting price 30,000 THB.
+- [AI Training](https://kitten-code.com/services/service-ai-training): AI training programmes and seminars for organisations and schools: fundamentals, industry trends and hands-on use. Starting price 30,000 THB.
+- [Consult](https://kitten-code.com/services/service-consult): Business, technology and research consulting in Thailand, from one-off advice to an ongoing company advisor on retainer, including AI strategy and help applying for NIA (National Innovation Agency) programmes with a registered NIA ISP expert. Starting price 10,000 THB.
+- [Workshops](https://kitten-code.com/services/service-workshops): Full-day or half-day workshops across all our services, tailored to your team. Starting price 12,000 THB.
+- [Multimedia & Production](https://kitten-code.com/services/service-multimedia-production): Media production in Thailand: filming, photography, promotional and corporate videos, motion graphics, social content and online ad campaigns. Starting price 15,000 THB.
+- [Research & Development](https://kitten-code.com/services/service-rnd): Food science and formulation R&D for food, drinks and bakery products, focused on quality and stability. Starting price 30,000 THB.
+- [Custom PC Building](https://kitten-code.com/services/service-pc-build): Custom desktop PCs built in Thailand: spec planning, parts, assembly, OS setup and testing before handover.
+- [Phone Repair](https://kitten-code.com/services/service-phone-repair): Smartphone repair in Thailand: screens, batteries, charging ports and software problems, with the cost agreed first.
+- [Computer Repair](https://kitten-code.com/services/service-pc-repair): Desktop and laptop repair in Thailand: hardware faults, slowdowns, viruses, OS reinstall and data transfer.
 
 ## Live demos (try them in the browser, sample data only)
 
-- [All live demos](https://kitten-code.com/demo/index.html): working sample POS, ERP, CRM, HRM, booking and AI systems; KITTEN CODE builds custom versions for Thai businesses
-- [Restaurant QR ordering and queue system](https://kitten-code.com/demo/qr-ordering.html): ทดลองระบบสแกน QR สั่งอาหาร จองคิวหน้าร้าน จอครัว และจ่ายด้วย PromptPay. Try a live restaurant scan-to-order, kitchen display and queue system, then have KITTEN CODE build one for your restaurant.
-- [Cinema and concert ticketing system](https://kitten-code.com/demo/ticketing.html): ทดลองระบบจองตั๋วเลือกที่นั่ง ล็อกที่นั่งพร้อมนับถอยหลัง จ่ายด้วย PromptPay และสแกนตั๋ว QR หน้างาน. Try a live seat-map ticketing system with seat hold, PromptPay and QR check-in.
-- [Event agency management system](https://kitten-code.com/demo/event-agency.html): ทดลองระบบผู้ช่วยเอเจนซี่จัดอีเวนต์: บัตรเชิญออนไลน์ RSVP เช็กอินด้วย QR ไทม์ไลน์ ซัพพลายเออร์ และงบประมาณ. Try a live event agency system with e-invites, RSVP, QR check-in, timeline, suppliers and budget.
-- [Factory HRM, ERP and POS system](https://kitten-code.com/demo/factory.html): ทดลองระบบโรงงาน: ลงเวลาและขอลาผ่านมือถือ ใบสั่งผลิตตัดวัตถุดิบตามสูตร (BOM) สต็อก และขายหน้าร้าน. Try a live factory system: clock-in and leave, production orders by BOM, stock and a sales counter.
-- [e-Tax invoice and PromptPay billing system](https://kitten-code.com/demo/e-tax.html): ทดลองระบบออกใบเสนอราคา ใบแจ้งหนี้ ใบเสร็จ/ใบกำกับภาษี คำนวณ VAT 7% และหัก ณ ที่จ่าย 3% พร้อม QR พร้อมเพย์. Try a live e-Tax invoice and PromptPay billing system for Thai businesses.
-- [AI chat agent for LINE OA and web chat](https://kitten-code.com/demo/ai-agent.html): ทดลองแชทบอท AI ที่ตอบลูกค้า เช็กสต็อก รับจอง และส่งต่อให้พนักงาน ดูเบื้องหลังว่าผู้ช่วยเข้าใจอะไรและใช้เครื่องมืออะไร. Try a scripted AI chat agent that answers customers, checks stock, takes bookings and hands off to staff.
-- [Clinic and salon booking system](https://kitten-code.com/demo/clinic-booking.html): ทดลองระบบจองคิวออนไลน์สำหรับคลินิกและร้านเสริมสวย แจ้งเตือนนัด ตารางพนักงาน และสมาชิกสะสมแต้ม. Try a live clinic and salon booking system with reminders, staff schedule and loyalty points.
-- [Sales dashboard with forecast](https://kitten-code.com/demo/sales-dashboard.html): ทดลองแดชบอร์ดยอดขายหลายสาขา กรองตามช่องทาง กราฟรายวัน ช่วงเวลาขายดี และพยากรณ์ 7 วัน. Try a live sales dashboard with branch and channel filters, best sellers, busy hours and a 7-day forecast.
-- [Project scope and price estimator](https://kitten-code.com/demo/project-estimator.html): ทดลองระบบประเมินขอบเขต ระยะเวลา และช่วงงบประมาณโปรเจกต์ซอฟต์แวร์ แล้วส่งสรุปทางอีเมล. Try a live project estimator that turns type, features and scale into effort, a timeline and a budget range.
-- [Repair tracking system](https://kitten-code.com/demo/repair-tracking.html): ทดลองระบบรับงานซ่อม ส่งใบเสนอราคาให้ลูกค้าอนุมัติ ติดตามสถานะด้วยเลขงาน และส่งมอบพร้อมประกัน. Try a live repair tracking system with job numbers, online quote approval, status updates and warranty.
-- [Workshop registration and certificate system](https://kitten-code.com/demo/workshop-certificate.html): ทดลองระบบลงทะเบียนอบรมจำกัดที่นั่ง เช็กอินด้วย QR ออกใบประกาศนียบัตร และหน้าตรวจสอบใบประกาศออนไลน์. Try a live workshop registration system with QR check-in and certificates anyone can verify online.
-- [IoT monitoring dashboard](https://kitten-code.com/demo/iot-dashboard.html): ทดลองแดชบอร์ด IoT ติดตามอุณหภูมิ ความชื้น และความชื้นดินแบบสด แจ้งเตือนเมื่อค่าเกิน และสั่งงานอุปกรณ์ระยะไกล. Try a live IoT dashboard with sensor readings, out-of-range alerts and remote control.
-- [Dorm and apartment management system](https://kitten-code.com/demo/dorm-management.html): ทดลองระบบจัดการหอพัก จดมิเตอร์น้ำไฟ ออกบิลรายเดือนพร้อม QR พร้อมเพย์ ส่งบิลและประกาศทาง LINE. Try a live dorm and apartment management system with meter readings, monthly bills, PromptPay and LINE notices.
-- [PC builder with compatibility check](https://kitten-code.com/demo/pc-builder.html): ทดลองระบบจัดสเปกคอมออนไลน์ เลือกอุปกรณ์ทีละชิ้น ตรวจซ็อกเก็ต แรม วัตต์ ความยาวการ์ดจอ และดูราคารวม. Try a live PC builder that checks socket, memory, power and card length and shows the total price.
-- [Video review and approval system](https://kitten-code.com/demo/video-review.html): ทดลองระบบรีวิววิดีโอ คอมเมนต์ตรงวินาทีที่ต้องแก้ ขอแก้ไข ดูเวอร์ชันใหม่ และอนุมัติในลิงก์เดียว. Try a live video review system with time-coded comments, versions and client approval.
-- [Delivery app with rider tracking](https://kitten-code.com/demo/delivery-tracking.html): ทดลองแอปสั่งอาหารของร้านเอง จอครัว มอบหมายไรเดอร์ และติดตามไรเดอร์บนแผนที่สดจนถึงหน้าบ้าน. Try a live delivery app with a kitchen screen, rider dispatch and live map tracking.
-- [Warehouse management system (WMS)](https://kitten-code.com/demo/warehouse-wms.html): ทดลองระบบคลังสินค้า รับเข้าด้วยบาร์โค้ด จัดเก็บตามตำแหน่ง หยิบสินค้าตามเส้นทางสั้นสุด ตรวจนับและสต็อกการ์ด. Try a live WMS with barcode receiving, put-away, route-sorted picking, blind counts and stock cards.
-- [Fitness membership and class booking](https://kitten-code.com/demo/fitness-membership.html): Try a gym membership system: buy a plan, book classes with seat limits and a waitlist, check in by QR and watch the front desk roster update live.
-- [Online course, quiz and learner progress](https://kitten-code.com/demo/online-course.html): ทดลองระบบคอร์สออนไลน์ ดูบทเรียน ปลดล็อกแบบทดสอบ รับใบประกาศ และติดตามความคืบหน้าผู้เรียน. Try an online course system with lessons, a quiz, certificates and a trainer dashboard.
-- [Requirements to workflow and use cases](https://kitten-code.com/demo/requirements-workflow.html): ทดลองวิเคราะห์ระบบ ติ๊กความต้องการแล้วได้แผนภาพ Workflow ผู้ใช้งาน Use Case และสรุปสเปก. Try system analysis: tick requirements and get a workflow diagram, actors, use cases and a spec summary.
-- [Online shop with cart, payment and stock](https://kitten-code.com/demo/online-shop.html): ทดลองระบบร้านค้าออนไลน์ ใส่ตะกร้า จ่ายพร้อมเพย์ สต็อกตัดทันที แพ็ก ส่งของ และเติมสต็อก. Try an online shop with a cart, PromptPay checkout, live stock, shipping and restocking.
-- [HR system: time clock, leave and payroll](https://kitten-code.com/demo/hr-payroll.html): ทดลองระบบ HR ลงเวลาด้วยมือถือ ขอลางาน อนุมัติการลา รันเงินเดือนและส่งสลิป. Try an HR system with phone clock-in, leave requests and approval, and payroll with payslips.
-- [Hotel and resort booking with front desk](https://kitten-code.com/demo/hotel-booking.html): ทดลองระบบจองโรงแรม เลือกวันและห้อง จ่ายออนไลน์ เช็กอินด้วยผังห้องพัก แม่บ้านอัปเดตห้อง และคำขอของแขก. Try a hotel booking system with online payment, a room board, housekeeping and guest requests.
-- [School system: records, timetable and grades](https://kitten-code.com/demo/school-system.html): ทดลองระบบโรงเรียน เช็กชื่อแจ้งผู้ปกครอง กรอกคะแนน ประกาศผลการเรียน และตารางเรียน พร้อมแอปผู้ปกครอง. Try a school system with attendance, a gradebook, timetables and a parent app.
-- [CRM sales pipeline](https://kitten-code.com/demo/crm-pipeline.html): ทดลองระบบ CRM เพิ่มลีด เลื่อนดีลตามขั้นตอน บันทึกการโทรติดตาม เตือนดีลที่ค้าง และดูยอดพยากรณ์ถ่วงน้ำหนัก. Try a CRM sales pipeline with leads, stages, follow-up logs, stale-deal flags and a weighted forecast.
+- [All live demos](https://kitten-code.com/demo): working sample POS, ERP, CRM, HRM, booking and AI systems; KITTEN CODE builds custom versions for Thai businesses
+- [Restaurant QR ordering and queue system](https://kitten-code.com/demo/qr-ordering): ทดลองระบบสแกน QR สั่งอาหาร จองคิวหน้าร้าน จอครัว และจ่ายด้วย PromptPay. Try a live restaurant scan-to-order, kitchen display and queue system, then have KITTEN CODE build one for your restaurant.
+- [Cinema and concert ticketing system](https://kitten-code.com/demo/ticketing): ทดลองระบบจองตั๋วเลือกที่นั่ง ล็อกที่นั่งพร้อมนับถอยหลัง จ่ายด้วย PromptPay และสแกนตั๋ว QR หน้างาน. Try a live seat-map ticketing system with seat hold, PromptPay and QR check-in.
+- [Event agency management system](https://kitten-code.com/demo/event-agency): ทดลองระบบผู้ช่วยเอเจนซี่จัดอีเวนต์: บัตรเชิญออนไลน์ RSVP เช็กอินด้วย QR ไทม์ไลน์ ซัพพลายเออร์ และงบประมาณ. Try a live event agency system with e-invites, RSVP, QR check-in, timeline, suppliers and budget.
+- [Factory HRM, ERP and POS system](https://kitten-code.com/demo/factory): ทดลองระบบโรงงาน: ลงเวลาและขอลาผ่านมือถือ ใบสั่งผลิตตัดวัตถุดิบตามสูตร (BOM) สต็อก และขายหน้าร้าน. Try a live factory system: clock-in and leave, production orders by BOM, stock and a sales counter.
+- [e-Tax invoice and PromptPay billing system](https://kitten-code.com/demo/e-tax): ทดลองระบบออกใบเสนอราคา ใบแจ้งหนี้ ใบเสร็จ/ใบกำกับภาษี คำนวณ VAT 7% และหัก ณ ที่จ่าย 3% พร้อม QR พร้อมเพย์. Try a live e-Tax invoice and PromptPay billing system for Thai businesses.
+- [AI chat agent for LINE OA and web chat](https://kitten-code.com/demo/ai-agent): ทดลองแชทบอท AI ที่ตอบลูกค้า เช็กสต็อก รับจอง และส่งต่อให้พนักงาน ดูเบื้องหลังว่าผู้ช่วยเข้าใจอะไรและใช้เครื่องมืออะไร. Try a scripted AI chat agent that answers customers, checks stock, takes bookings and hands off to staff.
+- [Clinic and salon booking system](https://kitten-code.com/demo/clinic-booking): ทดลองระบบจองคิวออนไลน์สำหรับคลินิกและร้านเสริมสวย แจ้งเตือนนัด ตารางพนักงาน และสมาชิกสะสมแต้ม. Try a live clinic and salon booking system with reminders, staff schedule and loyalty points.
+- [Sales dashboard with forecast](https://kitten-code.com/demo/sales-dashboard): ทดลองแดชบอร์ดยอดขายหลายสาขา กรองตามช่องทาง กราฟรายวัน ช่วงเวลาขายดี และพยากรณ์ 7 วัน. Try a live sales dashboard with branch and channel filters, best sellers, busy hours and a 7-day forecast.
+- [Project scope and price estimator](https://kitten-code.com/demo/project-estimator): ทดลองระบบประเมินขอบเขต ระยะเวลา และช่วงงบประมาณโปรเจกต์ซอฟต์แวร์ แล้วส่งสรุปทางอีเมล. Try a live project estimator that turns type, features and scale into effort, a timeline and a budget range.
+- [Repair tracking system](https://kitten-code.com/demo/repair-tracking): ทดลองระบบรับงานซ่อม ส่งใบเสนอราคาให้ลูกค้าอนุมัติ ติดตามสถานะด้วยเลขงาน และส่งมอบพร้อมประกัน. Try a live repair tracking system with job numbers, online quote approval, status updates and warranty.
+- [Workshop registration and certificate system](https://kitten-code.com/demo/workshop-certificate): ทดลองระบบลงทะเบียนอบรมจำกัดที่นั่ง เช็กอินด้วย QR ออกใบประกาศนียบัตร และหน้าตรวจสอบใบประกาศออนไลน์. Try a live workshop registration system with QR check-in and certificates anyone can verify online.
+- [IoT monitoring dashboard](https://kitten-code.com/demo/iot-dashboard): ทดลองแดชบอร์ด IoT ติดตามอุณหภูมิ ความชื้น และความชื้นดินแบบสด แจ้งเตือนเมื่อค่าเกิน และสั่งงานอุปกรณ์ระยะไกล. Try a live IoT dashboard with sensor readings, out-of-range alerts and remote control.
+- [Dorm and apartment management system](https://kitten-code.com/demo/dorm-management): ทดลองระบบจัดการหอพัก จดมิเตอร์น้ำไฟ ออกบิลรายเดือนพร้อม QR พร้อมเพย์ ส่งบิลและประกาศทาง LINE. Try a live dorm and apartment management system with meter readings, monthly bills, PromptPay and LINE notices.
+- [PC builder with compatibility check](https://kitten-code.com/demo/pc-builder): ทดลองระบบจัดสเปกคอมออนไลน์ เลือกอุปกรณ์ทีละชิ้น ตรวจซ็อกเก็ต แรม วัตต์ ความยาวการ์ดจอ และดูราคารวม. Try a live PC builder that checks socket, memory, power and card length and shows the total price.
+- [Video review and approval system](https://kitten-code.com/demo/video-review): ทดลองระบบรีวิววิดีโอ คอมเมนต์ตรงวินาทีที่ต้องแก้ ขอแก้ไข ดูเวอร์ชันใหม่ และอนุมัติในลิงก์เดียว. Try a live video review system with time-coded comments, versions and client approval.
+- [Delivery app with rider tracking](https://kitten-code.com/demo/delivery-tracking): ทดลองแอปสั่งอาหารของร้านเอง จอครัว มอบหมายไรเดอร์ และติดตามไรเดอร์บนแผนที่สดจนถึงหน้าบ้าน. Try a live delivery app with a kitchen screen, rider dispatch and live map tracking.
+- [Warehouse management system (WMS)](https://kitten-code.com/demo/warehouse-wms): ทดลองระบบคลังสินค้า รับเข้าด้วยบาร์โค้ด จัดเก็บตามตำแหน่ง หยิบสินค้าตามเส้นทางสั้นสุด ตรวจนับและสต็อกการ์ด. Try a live WMS with barcode receiving, put-away, route-sorted picking, blind counts and stock cards.
+- [Fitness membership and class booking](https://kitten-code.com/demo/fitness-membership): Try a gym membership system: buy a plan, book classes with seat limits and a waitlist, check in by QR and watch the front desk roster update live.
+- [Online course, quiz and learner progress](https://kitten-code.com/demo/online-course): ทดลองระบบคอร์สออนไลน์ ดูบทเรียน ปลดล็อกแบบทดสอบ รับใบประกาศ และติดตามความคืบหน้าผู้เรียน. Try an online course system with lessons, a quiz, certificates and a trainer dashboard.
+- [Requirements to workflow and use cases](https://kitten-code.com/demo/requirements-workflow): ทดลองวิเคราะห์ระบบ ติ๊กความต้องการแล้วได้แผนภาพ Workflow ผู้ใช้งาน Use Case และสรุปสเปก. Try system analysis: tick requirements and get a workflow diagram, actors, use cases and a spec summary.
+- [Online shop with cart, payment and stock](https://kitten-code.com/demo/online-shop): ทดลองระบบร้านค้าออนไลน์ ใส่ตะกร้า จ่ายพร้อมเพย์ สต็อกตัดทันที แพ็ก ส่งของ และเติมสต็อก. Try an online shop with a cart, PromptPay checkout, live stock, shipping and restocking.
+- [HR system: time clock, leave and payroll](https://kitten-code.com/demo/hr-payroll): ทดลองระบบ HR ลงเวลาด้วยมือถือ ขอลางาน อนุมัติการลา รันเงินเดือนและส่งสลิป. Try an HR system with phone clock-in, leave requests and approval, and payroll with payslips.
+- [Hotel and resort booking with front desk](https://kitten-code.com/demo/hotel-booking): ทดลองระบบจองโรงแรม เลือกวันและห้อง จ่ายออนไลน์ เช็กอินด้วยผังห้องพัก แม่บ้านอัปเดตห้อง และคำขอของแขก. Try a hotel booking system with online payment, a room board, housekeeping and guest requests.
+- [School system: records, timetable and grades](https://kitten-code.com/demo/school-system): ทดลองระบบโรงเรียน เช็กชื่อแจ้งผู้ปกครอง กรอกคะแนน ประกาศผลการเรียน และตารางเรียน พร้อมแอปผู้ปกครอง. Try a school system with attendance, a gradebook, timetables and a parent app.
+- [CRM sales pipeline](https://kitten-code.com/demo/crm-pipeline): ทดลองระบบ CRM เพิ่มลีด เลื่อนดีลตามขั้นตอน บันทึกการโทรติดตาม เตือนดีลที่ค้าง และดูยอดพยากรณ์ถ่วงน้ำหนัก. Try a CRM sales pipeline with leads, stages, follow-up logs, stale-deal flags and a weighted forecast.
 
 ## Team
 
-- [Pimsiree Anurakchanachai](https://kitten-code.com/team-profile/profile-ceo.html): CEO & Founder
-- [Supawit Kongboon](https://kitten-code.com/team-profile/profile-dev.html): CTO & Co-Founder
-- [Chaiyakan Jaitrongkla](https://kitten-code.com/team-profile/profile-dev-jui.html): Developer
-- [Paphawadee Buakao](https://kitten-code.com/team-profile/profile-hr-beam.html): Legal & HR
-- [Yanisa Kanthaping](https://kitten-code.com/team-profile/profile-rd-aim.html): Food R&D
-- [Chanon Seubsai-on](https://kitten-code.com/team-profile/profile-co-rd-neem.html): Business Economic Analyst
-- [Patcharee Hongthong, Ph.D.](https://kitten-code.com/team-profile/profile-advisor-1.html): Marketing and Communications Advisor
-- [Natchanon Jaruteekampron](https://kitten-code.com/team-profile/profile-advisor-2.html): Technology Advisor
+- [Pimsiree Anurakchanachai](https://kitten-code.com/team-profile/profile-ceo): CEO & Founder
+- [Supawit Kongboon](https://kitten-code.com/team-profile/profile-dev): CTO & Co-Founder
+- [Patcharee Hongthong, Ph.D.](https://kitten-code.com/team-profile/profile-advisor-1): Marketing and Communications Advisor
+- [Natchanon Jaruteekampron](https://kitten-code.com/team-profile/profile-advisor-2): Technology Advisor
+- [Paphawadee Buakao](https://kitten-code.com/team-profile/profile-hr-beam): Legal & HR
+- [Chaiyakan Jaitrongkla](https://kitten-code.com/team-profile/profile-dev-jui): Developer
+- [Yanisa Kanthaping](https://kitten-code.com/team-profile/profile-rd-aim): Food R&D
+- [Chanon Seubsai-on](https://kitten-code.com/team-profile/profile-co-rd-neem): Business Economic Analyst
 
 ## More
 
-- [Trust & data care](https://kitten-code.com/trust.html): how we work with clients and the facts you can verify
-- [Privacy Policy](https://kitten-code.com/privacy.html)
-- [Terms & Conditions](https://kitten-code.com/terms.html)
-- [Cookie Policy](https://kitten-code.com/cookies.html)
+- [Trust & data care](https://kitten-code.com/trust): how we work with clients and the facts you can verify
+- [Privacy Policy](https://kitten-code.com/privacy)
+- [Terms & Conditions](https://kitten-code.com/terms)
+- [Cookie Policy](https://kitten-code.com/cookies)

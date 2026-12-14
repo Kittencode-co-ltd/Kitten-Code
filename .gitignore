@@ -83,3 +83,11 @@ scripts/migrate-users-to-uid.js
 scripts/service-account.json
 # Superdesign scratch
 .superdesign/tmp/
+
+# Next.js: build output and the generated copy of the site (next/site.mjs)
+/.next/
+/public/
+next-env.d.ts
+
+# TypeScript incremental cache
+*.tsbuildinfo
