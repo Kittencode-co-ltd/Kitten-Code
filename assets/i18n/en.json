@@ -365,7 +365,9 @@
     "map_note": "The map loads from OpenStreetMap, which can see your IP address.",
     "map_show": "Show map",
     "reach_title": "Tell us what you want to build",
-    "call_now": "Call us"
+    "call_now": "Call us",
+    "address_line": "347/11 Moo 3, Tha Pho, Phitsanulok 65000",
+    "address_html": "347/11 Moo 3, Tha Pho<br>Phitsanulok 65000, Thailand"
   },
   "footer": {
     "useful_links": "Useful Links",
@@ -379,7 +381,8 @@
     "tagline": "A registered digital agency in Thailand, building web, apps, AI and media.",
     "rights": "All rights reserved.",
     "cookie_settings": "Cookie settings",
-    "demos": "Live demos"
+    "demos": "Live demos",
+    "address_html": "347/11 M.3 Tha Pho,<br>Phitsanulok 65000, Thailand"
   },
   "images": {
     "hero_bg": "The KITTEN CODE cat team planning a production and writing code in the office at night",
@@ -507,12 +510,18 @@
     "m2": "Bringing technology, business, creativity and other disciplines together to find better, more effective solutions.",
     "m3": "Turning ideas and business opportunities into products, services and solutions that work in practice.",
     "m4": "Creating lasting value and business opportunity while improving the lives of people and society.",
-    "m5": "Continuously learning, experimenting and applying new technology to open up new possibilities."
+    "m5": "Continuously learning, experimenting and applying new technology to open up new possibilities.",
+    "t1": "Innovate with Purpose",
+    "t2": "Connect Diverse Expertise",
+    "t3": "Transform Ideas into Reality",
+    "t4": "Create Sustainable Value",
+    "t5": "Explore the Future"
   },
   "vision": {
     "label": "Our Vision",
     "statement": "Beyond Technology, Creating Possibilities.",
-    "philosophy_label": "Our philosophy"
+    "philosophy_label": "Our philosophy",
+    "philosophy_local": "Different Minds. One Innovation."
   },
   "values": {
     "subheading": "The values that drive our innovation",
@@ -521,7 +530,13 @@
     "t1": "Think differently, challenge old frames and connect knowledge across disciplines.",
     "t2": "Believe in the power of collaboration, respect differences and grow together.",
     "e": "Turn ideas into real work with responsibility, quality and commitment.",
-    "n": "Create lasting value for clients, businesses, people and society."
+    "n": "Create lasting value for clients, businesses, people and society.",
+    "local_k": "Keep Exploring · Curiosity & Continuous Learning",
+    "local_i": "Innovate with Purpose · Purposeful Innovation",
+    "local_t1": "Think Beyond Boundaries · Creative & Critical Thinking",
+    "local_t2": "Together We Create · Collaboration & Diversity",
+    "local_e": "Execute with Excellence · Ownership & Excellence",
+    "local_n": "Nurture Lasting Impact · Sustainability & Social Impact"
   },
   "process": {
     "heading": "How We Work",

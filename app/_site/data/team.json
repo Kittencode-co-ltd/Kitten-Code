@@ -1,0 +1,280 @@
+{
+  "_about": "The team, one place for the home Team section, the /team-profile pages and scripts/seo.py (JSON-LD, llms.txt). Order = order on the home page. Translations of degree, skills, experience, vision and expert text are in assets/i18n under profiles.<key>.",
+  "members": [
+    {
+      "slug": "profile-ceo",
+      "key": "ceo",
+      "group": "founders",
+      "fullName": "Pimsiree Anurakchanachai",
+      "nick": "Panda",
+      "photo": [
+        "assets/img/team/team-1.jpg",
+        600,
+        600
+      ],
+      "roleKey": "ceos",
+      "role": "CEO & Founder",
+      "name": "Pimsiree Anurakchanachai",
+      "degree": "B.A. Social Development",
+      "tel": "+66 8 0885 0555",
+      "email": "pansiree0231@gmail.com",
+      "skills": [
+        "Project Management",
+        "Documentation",
+        "SWOT Analysis",
+        "Policy Analysis"
+      ],
+      "value": "n",
+      "vision": "Building a sustainable future by delivering high-quality digital solutions that empower social progress and human potential.",
+      "folder": "Port-Panda"
+    },
+    {
+      "slug": "profile-dev",
+      "key": "dev",
+      "group": "founders",
+      "fullName": "Supawit Kongboon",
+      "nick": "F",
+      "photo": [
+        "assets/img/team/team-3.jpg",
+        600,
+        600
+      ],
+      "roleKey": "ctos",
+      "role": "CTO & Co-Founder",
+      "name": "Supawit Kongboon",
+      "degree": "B.Sc. Computer Science",
+      "tel": "+66 9 1841 6463",
+      "email": "supawitko03@gmail.com",
+      "social": [
+        [
+          "whatsapp",
+          "https://wa.me/+66918416463"
+        ],
+        [
+          "linkedin",
+          "https://www.linkedin.com/in/ศุภวิชญ์-คงบุญ-aa3a753b1?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+        ],
+        [
+          "github",
+          "https://github.com/skillfs"
+        ]
+      ],
+      "skills": [
+        "Full-Stack Development",
+        "Database Management",
+        "Agile & Collaborative Workflow"
+      ],
+      "value": "e",
+      "vision": "To deliver innovative, high-performance web solutions by bridging the gap between sophisticated design and robust functionality. My goal is to empower businesses through clean code, seamless user experiences, and scalable technology that drives digital growth and lasting user engagement worldwide.",
+      "folder": "Port-Supawit-F"
+    },
+    {
+      "slug": "profile-advisor-1",
+      "key": "advisor_1",
+      "group": "advisors",
+      "fullName": "Patcharee Hongthong, Ph.D.",
+      "photo": [
+        "assets/img/team/advisor-1.jpg",
+        650,
+        650
+      ],
+      "roleKey": "Marketing_advisor",
+      "role": "Marketing and Communications Advisor",
+      "name": "Patcharee Hongthong",
+      "degrees": [
+        "B.A. (French), Khon Kaen University, 2015",
+        "MBA (Marketing), Khon Kaen University, 2020",
+        "Ph.D. in Business Administration (Marketing), Khon Kaen University, 2025"
+      ],
+      "tel": "+66 81 195 4615",
+      "email": "pathon@kku.ac.th",
+      "experience": [
+        "Lecturer, Khon Kaen University",
+        "Committee Member & Secretary, Business Incubation Center",
+        "Research Assistant (PMU-B)",
+        "Customer Relationship Officer, Kasikornbank",
+        "Ground Staff, Thai Airways",
+        "International Customer Service Officer"
+      ],
+      "value": "e",
+      "vision": "To guide the team towards premium solutions and robust strategies.",
+      "folder": "Port-Advisor1",
+      "sliderDelay": 3000,
+      "emptySlide": true
+    },
+    {
+      "slug": "profile-advisor-2",
+      "key": "advisor_2",
+      "group": "advisors",
+      "fullName": "Natchanon Jaruteekampron",
+      "photo": [
+        "assets/img/team/team-2.jpg",
+        600,
+        600
+      ],
+      "roleKey": "Technology_advisor",
+      "role": "Technology Advisor",
+      "name": "Natchanon Jaruteekampron",
+      "degrees": [
+        "B.Sc. Computer Science",
+        "M.Sc. Integrated Science and Innovation"
+      ],
+      "tel": "+66 8 3330 3393",
+      "email": "j.natchanon.93@gmail.com",
+      "social": [
+        [
+          "facebook",
+          "https://www.facebook.com/OongGee"
+        ],
+        [
+          "whatsapp",
+          "https://wa.me/+66833303393"
+        ],
+        [
+          "linkedin",
+          "https://www.linkedin.com/in/natchanon-jaruteekampron-ba8571341"
+        ],
+        [
+          "youtube",
+          "https://www.youtube.com/@OongGee"
+        ],
+        [
+          "github",
+          "https://github.com/oonggee"
+        ]
+      ],
+      "skills": [
+        "Machine Learning",
+        "Full-Stack Development",
+        "Data Analysis",
+        "Complex Problem Solving & Analytical Inquiry",
+        "Empathy-Driven Leadership"
+      ],
+      "expert": {
+        "code": "ISP6910-0053",
+        "key": "nia_isp",
+        "text": "Innovation Service Provider (ISP), National Innovation Agency (NIA): Data Science and Prediction",
+        "href": "https://www.facebook.com/share/p/1RnqBuioZf/",
+        "label": "NIA ISP (Facebook)"
+      },
+      "value": "k",
+      "vision": "To be a visionary developer who balances technical precision with the warmth of a cat servant. I am dedicated to constant self-evolution, using my curiosity to master new technologies. My goal is to create meaningful digital experiences while sharing the journey with my feline companions and growing every day.",
+      "folder": "Port-OongGee"
+    },
+    {
+      "slug": "profile-hr-beam",
+      "key": "hr_beam",
+      "group": "team",
+      "fullName": "Paphawadee Buakao",
+      "nick": "Beam",
+      "photo": [
+        "assets/img/team/team-8.jpg",
+        600,
+        600
+      ],
+      "roleKey": "hr",
+      "role": "Legal & HR",
+      "name": "Paphawadee Buakao",
+      "degree": "Bachelor of Laws",
+      "tel": "+66 6 2925 2906",
+      "email": "Paphawadeebm@gmail.com",
+      "skills": [
+        "Legal Knowledge & Law",
+        "HR Management",
+        "Document Preparation"
+      ],
+      "value": "t2",
+      "vision": "To empower passionate people to create impact and drive rapid growth.",
+      "folder": "Port-Paphawadee-beam"
+    },
+    {
+      "slug": "profile-dev-jui",
+      "key": "dev_jui",
+      "group": "team",
+      "fullName": "Chaiyakan Jaitrongkla",
+      "nick": "Jui",
+      "photo": [
+        "assets/img/team/team-4.jpg",
+        600,
+        600
+      ],
+      "roleKey": "coo",
+      "role": "Developer",
+      "placeholder": true,
+      "folder": "Port-Chaiyakan-jui",
+      "sliderDelay": 3000
+    },
+    {
+      "slug": "profile-rd-aim",
+      "key": "rd_aim",
+      "group": "team",
+      "fullName": "Yanisa Kanthaping",
+      "nick": "Aim",
+      "photo": [
+        "assets/img/team/rd-aim.jpg",
+        650,
+        650
+      ],
+      "roleKey": "cro",
+      "role": "Food R&D",
+      "name": "Yanisa Kanthaping",
+      "degree": "Bachelor of Faculty of Agro-industry",
+      "tel": "+66 9 3164 1415",
+      "email": "yanisakantaping@gmail.com",
+      "social": [
+        [
+          "facebook",
+          "https://www.facebook.com/yanisa.kantaping"
+        ],
+        [
+          "line",
+          "https://line.me/ti/p/2005yanisa"
+        ]
+      ],
+      "skills": [
+        "Food Chemistry & Microbiology",
+        "Ingredient Functionality",
+        "Food Safety & Regulations"
+      ],
+      "value": "i",
+      "vision": "Building a sustainable future by leveraging cutting-edge food technology to deliver high-quality, safe, and scalable solutions that enhance consumer well-being and drive impactful growth.",
+      "folder": "Port-Yanisa-aim"
+    },
+    {
+      "slug": "profile-co-rd-neem",
+      "key": "co_rd_neem",
+      "group": "team",
+      "fullName": "Chanon Seubsai-on",
+      "nick": "Neem",
+      "photo": [
+        "assets/img/team/co-rd-neem.jpg",
+        650,
+        650
+      ],
+      "roleKey": "cmo",
+      "role": "Business Economic Analyst",
+      "name": "Chanon Seubsai-on",
+      "degree": "Bachelor of Economics",
+      "tel": "+66 9 2460 1899",
+      "email": "chanon6103@gmail.com",
+      "social": [
+        [
+          "facebook",
+          "https://www.facebook.com/ZnoNym?locale=th_TH"
+        ],
+        [
+          "line",
+          "https://line.me/ti/p/NoumNeem"
+        ]
+      ],
+      "skills": [
+        "Data Collection & Analysis",
+        "Economic Research",
+        "Market Analysis"
+      ],
+      "value": "t1",
+      "vision": "To be a chill innovator who balances the pursuit of maximum utility with the comfort of a good webtoon marathon. I am dedicated to constant self-evolution, putting my creativity into everyday food tech. My goal is to provide one way to fuel people's health, while enjoying the next chapter of life and growing every day.",
+      "folder": "Port-Chanon-Neem"
+    }
+  ]
+}

@@ -40,6 +40,16 @@ The rules in `firestore.rules` are **not live until deployed**. The app code ass
 7. When an employee leaves: delete their user in the back-office (removes the profile → no access) **and** disable the
    Auth account in the console.
 
+## HTTP security headers (`vercel.json`)
+
+Vercel adds these on every response; they need no Firebase change.
+
+- Every page: `Strict-Transport-Security` (HTTPS only), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and a `Permissions-Policy` that turns off location, microphone, camera, payment and USB.
+- `/back-office/*`, `card.html`, `cv.html`, `folio.html`: a `Content-Security-Policy` that only allows scripts, styles and fonts from this site, `www.gstatic.com` (Firebase SDK), `cdnjs.cloudflare.com`, `cdn.jsdelivr.net` and Google Fonts, and network calls only to Google APIs / Firebase; `frame-ancestors 'self'` and `X-Frame-Options: SAMEORIGIN` so no other site can frame these pages (clickjacking); `X-Robots-Tag: noindex`.
+- `/back-office/*` also sends `Cache-Control: no-store`, so a shared or public computer keeps no copy of back-office pages.
+- Inline scripts and `onclick` handlers are still allowed (`'unsafe-inline'`): the pages use them throughout. Moving them into files would allow a stricter policy later.
+- Adding a new CDN, font host or API to the back office? Add its origin to the policy in `vercel.json`, or the browser will block it (look for "Content Security Policy" errors in the console).
+
 ## Known limits
 - `usernames/{name}` can be read by anyone who guesses a username (needed so people can sign in with a username); it
   returns that person's login email. Use long, non-obvious usernames for admins, or switch the login to email only.

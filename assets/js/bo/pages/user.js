@@ -17,16 +17,8 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
         import { getAuth } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
         
-        // Load secrets securely injected at build-time by GitHub Actions
-        const __ENV__ = (typeof window !== 'undefined' && window.__ENV__) || {};
-        const firebaseConfig = {
-            apiKey:            __ENV__.FIREBASE_API_KEY            || 'AIzaSyC6H2iwP7VKaFX5rOzOGJDFBY6ayR1mpTc',
-            authDomain:        __ENV__.FIREBASE_AUTH_DOMAIN        || 'kitten-code.firebaseapp.com',
-            projectId:         __ENV__.FIREBASE_PROJECT_ID         || 'kitten-code',
-            storageBucket:     __ENV__.FIREBASE_STORAGE_BUCKET     || 'kitten-code.firebasestorage.app',
-            messagingSenderId: __ENV__.FIREBASE_MESSAGING_SENDER_ID|| '309423062731',
-            appId:             __ENV__.FIREBASE_APP_ID             || '1:309423062731:web:19a94778a32f87a8f3654e'
-        };
+        // The same config the main app was started with (core/firebase-config.js), for the second app below
+        const firebaseConfig = app.options;
 
         const escapeHTML = (str) => {
             if (!str) return '';
@@ -65,9 +57,7 @@
                 lastName: document.getElementById('mLastName')?.value || '',
                 birthDate: document.getElementById('mBirthDate')?.value || '',
                 phone: document.getElementById('mPhone')?.value || '',
-                bankAccountName: document.getElementById('mBankAccountName')?.value || '',
-                bankName: document.getElementById('mBankName')?.value || '',
-                bankAccountNumber: document.getElementById('mBankAccountNumber')?.value || ''
+                // bank details are not kept in the draft: it is saved in this browser as plain text
             };
             localStorage.setItem('draft_user_data', JSON.stringify(draft));
         }
@@ -87,9 +77,6 @@
                     bind('mLastName', draft.lastName);
                     bind('mBirthDate', draft.birthDate);
                     bind('mPhone', draft.phone);
-                    bind('mBankAccountName', draft.bankAccountName);
-                    bind('mBankName', draft.bankName);
-                    bind('mBankAccountNumber', draft.bankAccountNumber);
                     showDraftToast();
                 } catch(e) {}
             }
@@ -440,7 +427,7 @@
 
                     let roleBadge = user.role === 'admin' ? '<span class="badge bg-danger">Admin</span>' : '<span class="badge bg-secondary">User</span>';
 
-                    // Encode JSON safely for inline onclick attribute
+                    // the row's data, handed to the edit and payroll forms
                     const userJson = encodeURIComponent(JSON.stringify(user));
 
                     const tr = document.createElement('tr');
@@ -456,11 +443,15 @@
             <td>${escapeHTML(user.position) || '-'}</td>
             <td>${roleBadge}</td>
             <td class="text-end pe-4">
-              <button class="btn btn-sm btn-outline-success me-1" onclick="preparePayrollModal('${userJson}')" title="Payroll (EXP-17)"><i class="bi bi-currency-dollar"></i></button>
-              <button class="btn btn-sm btn-light me-1" onclick="prepareUpdateModal('${userJson}')"><i class="bi bi-pencil"></i></button>
-              <button class="btn btn-sm btn-outline-danger" onclick="promptDelete('${escapeHTML(user.uid).replace(/'/g, "\\'")}', '${escapeHTML(rawFullName || user.username).replace(/'/g, "\\'")}')"><i class="bi bi-trash"></i></button>
+              <button class="btn btn-sm btn-outline-success me-1" data-act="payroll" title="Payroll (EXP-17)"><i class="bi bi-currency-dollar"></i></button>
+              <button class="btn btn-sm btn-light me-1" data-act="edit"><i class="bi bi-pencil"></i></button>
+              <button class="btn btn-sm btn-outline-danger" data-act="delete"><i class="bi bi-trash"></i></button>
             </td>
           `;
+                    // buttons call the handlers directly, so a name with quotes in it can't break out of the page's code
+                    tr.querySelector('[data-act="payroll"]').addEventListener('click', () => window.preparePayrollModal(userJson));
+                    tr.querySelector('[data-act="edit"]').addEventListener('click', () => window.prepareUpdateModal(userJson));
+                    tr.querySelector('[data-act="delete"]').addEventListener('click', () => window.promptDelete(user.uid, rawFullName || user.username));
                     tbody.appendChild(tr);
                 });
 

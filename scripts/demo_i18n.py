@@ -3,7 +3,7 @@
 KITTEN CODE — strings for the live demo pages (/demo/), in all five languages.
 
 Merges the "demo" subtree and footer.demos into assets/i18n/<lang>.json.
-Edit here, run `python3 scripts/demo_i18n.py`, then bump CACHE_VERSION in assets/js/core/i18n.js.
+Edit here, run `python3 scripts/demo_i18n.py`, then bump CACHE_VERSION in app/_site/i18n.tsx.
 English is the source of truth; keep the same keys in every language.
 """
 import json

@@ -1,5 +1,5 @@
 """Text of the legal pages (privacy, terms, cookies) in Thai and English.
-Used by scripts/legal.py to build privacy.html, terms.html and cookies.html.
+Used by scripts/legal.py to build the text of the privacy, terms and cookies pages (app/_site/data/legal.json).
 The Thai version is the official one. Edit here, then run: python3 scripts/legal.py
 
 Facts used (keep them true): company name/number/address/email/phone as published on the site;
@@ -44,7 +44,7 @@ PRIVACY = {
   '<p><strong>เมื่อคุณเป็นลูกค้า</strong>: ข้อมูลสำหรับใบเสนอราคา ใบแจ้งหนี้ ใบเสร็จ และสัญญา เช่น ชื่อ ที่อยู่ เลขประจำตัวผู้เสียภาษี และหลักฐานการชำระเงิน '
   'สำหรับงานซ่อมหรือประกอบคอมพิวเตอร์และมือถือ เราอาจต้องเข้าถึงเครื่องและข้อมูลในเครื่องของคุณเท่าที่จำเป็นต่อการซ่อมเท่านั้น</p>'
   '<p><strong>เมื่อคุณใช้เว็บไซต์</strong>: ผู้ให้บริการโฮสติ้งบันทึกข้อมูลทางเทคนิค เช่น IP address ประเภทเบราว์เซอร์ หน้าที่เข้าชม และเวลา เพื่อความปลอดภัยและการทำงานของระบบ '
-  'เราไม่ใช้เครื่องมือวิเคราะห์สถิติหรือคุกกี้โฆษณา รายละเอียดการเก็บข้อมูลในเบราว์เซอร์อยู่ใน<a href="cookies.html">นโยบายคุกกี้</a></p>'),
+  'เราไม่ใช้เครื่องมือวิเคราะห์สถิติหรือคุกกี้โฆษณา รายละเอียดการเก็บข้อมูลในเบราว์เซอร์อยู่ใน<a href="/cookies">นโยบายคุกกี้</a></p>'),
  ('purpose', 'เราใช้ข้อมูลเพื่ออะไร และใช้ฐานทางกฎหมายใด',
   '<ul><li>ตอบคำถาม ประเมินงาน และทำใบเสนอราคาตามที่คุณขอ (ขั้นตอนก่อนทำสัญญา)</li>'
   '<li>ทำงานตามที่ตกลงกัน ส่งมอบงาน ดูแลหลังส่งมอบ และออกเอกสารการเงิน (การปฏิบัติตามสัญญา)</li>'
@@ -87,7 +87,7 @@ PRIVACY = {
   '<p><strong>When you become a client</strong>: details for quotations, invoices, receipts and contracts, such as name, address, tax ID and proof of payment. '
   'For PC building and computer or phone repair, we may need to access your device and the data on it, only as far as the work requires.</p>'
   '<p><strong>When you use the website</strong>: our hosting providers log technical data such as IP address, browser type, pages visited and time, for security and to keep the site running. '
-  'We do not use analytics or advertising cookies. What the site stores in your browser is set out in our <a href="cookies.html">Cookie Policy</a>.</p>'),
+  'We do not use analytics or advertising cookies. What the site stores in your browser is set out in our <a href="/cookies">Cookie Policy</a>.</p>'),
  ('purpose', 'Why we use it, and on what legal basis',
   '<ul><li>To answer your questions, assess your project and prepare a quotation you asked for (steps before a contract)</li>'
   '<li>To do the agreed work, deliver it, support you afterwards and issue financial documents (performing a contract)</li>'
@@ -146,7 +146,7 @@ TERMS = {
   'เราจะนำผลงานไปแสดงเป็นผลงานของบริษัทเมื่อได้รับอนุญาตจากคุณเท่านั้น</p>'),
  ('confidential', 'การรักษาความลับ',
   '<p>เราเก็บข้อมูลธุรกิจและข้อมูลของคุณเป็นความลับ และใช้เฉพาะเพื่อทำงานให้คุณ หากต้องการ NDA หรือข้อกำหนดด้านความปลอดภัยเฉพาะ แจ้งเราได้ตอนคุยขอบเขตงาน '
-  'การดูแลข้อมูลส่วนบุคคลเป็นไปตาม<a href="privacy.html">นโยบายความเป็นส่วนตัว</a></p>'),
+  'การดูแลข้อมูลส่วนบุคคลเป็นไปตาม<a href="/privacy">นโยบายความเป็นส่วนตัว</a></p>'),
  ('repair', 'งานซ่อมและประกอบคอมพิวเตอร์และมือถือ',
   '<ul><li>เราตรวจเช็กอาการและแจ้งราคาให้คุณยืนยันก่อนเริ่มซ่อมทุกครั้ง</li>'
   '<li>โปรดสำรองข้อมูลในเครื่องก่อนนำมาซ่อม เราจะช่วยสำรองให้เมื่อทำได้ แต่เครื่องที่เสียอยู่แล้วอาจมีข้อมูลที่กู้คืนไม่ได้</li>'
@@ -187,7 +187,7 @@ TERMS = {
   'We show your project in our portfolio only with your permission.</p>'),
  ('confidential', 'Confidentiality',
   '<p>We keep your business information and data confidential and use it only to do your work. If you need an NDA or a specific security requirement, tell us when we discuss the scope. '
-  'Personal data is handled under our <a href="privacy.html">Privacy Policy</a>.</p>'),
+  'Personal data is handled under our <a href="/privacy">Privacy Policy</a>.</p>'),
  ('repair', 'PC building and computer or phone repair',
   '<ul><li>We diagnose the problem and give you a price to approve before any repair starts</li>'
   '<li>Please back up your device before bringing it in. We help back it up where we can, but data on a device that is already faulty may not be recoverable</li>'
@@ -226,7 +226,7 @@ COOKIE_DOC = {
   '<p>กด <button type="button" class="kc-link-btn" data-open-consent>ตั้งค่าคุกกี้</button> หรือลิงก์ "ตั้งค่าคุกกี้" ที่ท้ายทุกหน้า '
   'คุณยังลบข้อมูลทั้งหมดได้จากการตั้งค่าเบราว์เซอร์ (ล้างข้อมูลเว็บไซต์) ซึ่งเว็บไซต์จะกลับไปใช้ค่าเริ่มต้น</p>'),
  ('more', 'ข้อมูลเพิ่มเติม',
-  '<p>การดูแลข้อมูลส่วนบุคคลโดยรวมอยู่ใน<a href="privacy.html">นโยบายความเป็นส่วนตัว</a> สอบถามได้ที่ {contact}</p>'),
+  '<p>การดูแลข้อมูลส่วนบุคคลโดยรวมอยู่ใน<a href="/privacy">นโยบายความเป็นส่วนตัว</a> สอบถามได้ที่ {contact}</p>'),
 ],
 'en': [
  ('about', 'What cookies are',
@@ -248,7 +248,7 @@ COOKIE_DOC = {
   '<p>Use <button type="button" class="kc-link-btn" data-open-consent>Cookie settings</button> here or the "Cookie settings" link at the bottom of every page. '
   'You can also clear everything in your browser settings (clear site data), and the site goes back to its defaults.</p>'),
  ('more', 'More information',
-  '<p>How we handle personal data overall is in our <a href="privacy.html">Privacy Policy</a>. Questions: {contact}</p>'),
+  '<p>How we handle personal data overall is in our <a href="/privacy">Privacy Policy</a>. Questions: {contact}</p>'),
 ]}
 
 TITLES = {

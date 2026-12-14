@@ -1,4 +1,4 @@
-import { db, auth, onAuthStateChanged, collection, getDocs, doc, deleteDoc, getDoc, updateDoc, addDoc, serverTimestamp } from '../core/firebase-config.js';
+import { db, auth, onAuthStateChanged, collection, getDocs, doc, deleteDoc, getDoc, updateDoc, setDoc, serverTimestamp, settle } from '../core/firebase-config.js';
 
 let allDocs = [];
 let currentFilter = 'all';
@@ -111,7 +111,7 @@ const VOUCHER_NEXT = {
 document.addEventListener('DOMContentLoaded', () => {
     window.switchTab = switchTab;
     // "#document-record:invoices" opens straight on that tab.
-    const wanted = new URLSearchParams(location.search).get('type');
+    const wanted = new URLSearchParams(window.KCHide ? KCHide.search() : location.search).get('type');
     if (wanted) { const b = [...document.querySelectorAll('.tabs .tab')].find((x) => (x.getAttribute('onclick') || '').includes(`'${wanted}'`)); if (b) setTimeout(() => switchTab(wanted, b), 0); }
     window.createNewDocument = createNewDocument;
     window.deleteDocument = deleteDocument;
@@ -327,10 +327,10 @@ async function changeStatus(colName, id, select) {
     const d = findDoc(colName, id);
     const prev = d ? d.status : null;
     try {
-        await updateDoc(doc(db, colName, id), { status: select.value, updatedAt: serverTimestamp(), updatedBy: auth.currentUser.uid });
+        const sent = await settle(updateDoc(doc(db, colName, id), { status: select.value, updatedAt: serverTimestamp(), updatedBy: auth.currentUser.uid }));
         if (d) d.status = select.value;
         renderDocuments();
-        toast('อัปเดตสถานะแล้ว');
+        toast('อัปเดตสถานะแล้ว' + (sent ? '' : ' ' + '(ออฟไลน์: เก็บไว้ในเครื่อง จะส่งขึ้นระบบเมื่อออนไลน์)'));
     } catch (e) {
         console.error('Status update failed', e);
         if (d) d.status = prev;
@@ -341,7 +341,7 @@ async function changeStatus(colName, id, select) {
 
 // Open a page of the back office: switch the hub menu when inside its iframe.
 function goTo(hash, file) {
-    if (window.parent !== window && window.parent.location.pathname.endsWith('back-office.html')) {
+    if (window.parent !== window && window.parent.KCShell) {
         window.parent.location.hash = hash;
     } else {
         window.location.href = file;
@@ -460,10 +460,10 @@ async function deleteDocument(colName, id) {
     const d = findDoc(colName, id);
     if (!confirm(`ลบ ${TYPE_INFO[colName].label} ${d ? (d.docNo || id) : id} ?\nลบแล้วกู้คืนไม่ได้`)) return;
     try {
-        await deleteDoc(doc(db, colName, id));
+        const sent = await settle(deleteDoc(doc(db, colName, id)));
         allDocs = allDocs.filter(x => !(x.id === id && x.collectionName === colName));
         renderDocuments();
-        toast('ลบเอกสารแล้ว');
+        toast('ลบเอกสารแล้ว' + (sent ? '' : ' ' + '(ออฟไลน์: เก็บไว้ในเครื่อง จะส่งขึ้นระบบเมื่อออนไลน์)'));
     } catch (e) {
         console.error('Error deleting document:', e);
         toast(e.code === 'permission-denied' ? 'ลบเอกสารได้เฉพาะแอดมิน' : 'ลบไม่สำเร็จ: ' + e.message, false);
@@ -532,7 +532,8 @@ async function confirmLedger() {
         const prefixDesc = isExpense
             ? `จ่ายเงินตามเอกสาร ${d.docNo || d.id}`
             : `รับเงินตามใบเสร็จ ${d.docNo || d.id}`;
-        const ref = await addDoc(collection(db, 'fin_transactions'), {
+        const ref = doc(collection(db, 'fin_transactions')); // the id is made here, so this works offline too
+        const sentTxn = settle(setDoc(ref, {
             date, catCode, amount,
             desc: `${prefixDesc}${party ? ' — ' + party : ''}`.slice(0, 500),
             ref: d.docNo || d.id,
@@ -540,12 +541,13 @@ async function confirmLedger() {
             payment_status: 2,
             paid_date: date,
             created_at: serverTimestamp()
-        });
-        await updateDoc(doc(db, d.collectionName, d.id), { ledgerTxnId: ref.id });
+        }));
+        const sentLink = settle(updateDoc(doc(db, d.collectionName, d.id), { ledgerTxnId: ref.id }));
+        const sent = (await sentTxn) && (await sentLink);
         d.ledgerTxnId = ref.id;
         closeLedger();
         renderDocuments();
-        toast(isExpense ? 'ลงบัญชีรายจ่ายแล้ว' : 'ลงบัญชีรายรับแล้ว');
+        toast((isExpense ? 'ลงบัญชีรายจ่ายแล้ว' : 'ลงบัญชีรายรับแล้ว') + (sent ? '' : ' ' + '(ออฟไลน์: เก็บไว้ในเครื่อง จะส่งขึ้นระบบเมื่อออนไลน์)'));
     } catch (e) {
         console.error('Ledger post failed', e);
         toast('ลงบัญชีไม่สำเร็จ: ' + e.message, false);

@@ -321,7 +321,7 @@ function buildViewer() {
         editBtn.style.display = 'inline-flex';
         window.editCurrentDoc = function () {
             localStorage.setItem('kc_edit_doc', JSON.stringify({ col: colMap[type], data: d }));
-            if (window.parent !== window && window.parent.location.pathname.endsWith('back-office.html')) {
+            if (window.parent !== window && window.parent.KCShell) {
                 window.parent.location.hash = hashMap[type];
             } else {
                 window.location.href = `${type}.html`;

@@ -153,23 +153,60 @@
         const col = TYPE_TO_COL[type];
         if (docNo.includes('/')) throw new Error('เลขที่เอกสารห้ามมีเครื่องหมาย /');
         const ref = fb.doc(fb.db, col, docNo);
-        const existing = await fb.getDoc(ref);
         const isEdit = editing && editing.col === col && editing.docNo === docNo;
 
-        if (existing.exists() && !isEdit) {
+        // Offline (or Firebase unreachable), getDoc answers from this browser's offline copy, and
+        // fails for a document that copy has never seen: then go on as a new document.
+        let existing = null, unchecked = false;
+        try { existing = await fb.getDoc(ref); } catch (e) { unchecked = true; }
+        const exists = !!(existing && existing.exists());
+
+        if (exists && !isEdit) {
             throw new Error(`เลขที่ ${docNo} มีอยู่แล้วในระบบ — เปลี่ยนเลขที่ หรือเปิดแก้ไขจากหน้าทะเบียนเอกสาร`);
         }
         const payload = { ...data };
-        if (existing.exists()) {
+        let write;
+        if (exists || isEdit) {
             delete payload.status;     // status is managed from the record page
             delete payload.createdAt;
-            await fb.setDoc(ref, payload, { merge: true });
+            write = fb.setDoc(ref, payload, { merge: true });
         } else {
-            await fb.setDoc(ref, payload);
+            write = fb.setDoc(ref, payload);
         }
+        // The write lands in the offline copy at once; its promise only settles when the server has it.
+        // Wait a few seconds for that, otherwise leave it queued: Firestore sends it when back online.
+        const sent = await fb.settle(write);
         editing = { col, docNo };      // further saves update this same document
         const noInput = document.getElementById('in-doc-no');
         if (noInput) noInput.readOnly = true;
+        if (!sent) {
+            pending(docNo, unchecked);
+            write.then(() => pending(docNo, false, true)).catch((e) => pending(docNo, false, false, e));
+        }
+        return { queued: !sent };
+    }
+
+    // Small note on the form while a save waits to reach the server.
+    function pending(docNo, unchecked, done, err) {
+        let bar = document.getElementById('kc-sync-notice');
+        if (!bar) {
+            bar = document.createElement('div');
+            bar.id = 'kc-sync-notice';
+            bar.className = 'kc-edit-notice';
+            bar.setAttribute('role', 'status');
+            const panel = document.querySelector('.form-panel') || document.body;
+            panel.prepend(bar);
+        }
+        bar.hidden = false;
+        if (err) {
+            bar.textContent = `ส่ง ${docNo} ขึ้นระบบไม่สำเร็จ: ${err.message || err} — ข้อมูลในฟอร์มยังอยู่ ลองบันทึกอีกครั้ง`;
+        } else if (done) {
+            bar.textContent = `ส่ง ${docNo} ขึ้นระบบเรียบร้อยแล้ว`;
+            setTimeout(() => { bar.hidden = true; }, 5000);
+        } else {
+            bar.textContent = `ยังไม่มีอินเทอร์เน็ต: ${docNo} บันทึกไว้ในเครื่องนี้แล้ว จะส่งขึ้นระบบเองเมื่อกลับมาออนไลน์ (อย่าออกจากระบบก่อน)`
+                + (unchecked ? ' · ยังตรวจเลขที่ซ้ำกับระบบไม่ได้ เช็กอีกครั้งเมื่อออนไลน์' : '');
+        }
     }
 
     /** Start a fresh document (clears edit mode and suggests a new number). */

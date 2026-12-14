@@ -6,12 +6,14 @@ kitten-code.com (Vercel) is the one public site. The old copy at
 kittencode-co-ltd.github.io/Kitten-Code/ used to serve the same pages, which
 split search results between two addresses. Now every page there is a tiny
 stub that sends people (and search engines) to the same page on
-kitten-code.com, keeping ?query and #hash (card.html?u=… still works).
+kitten-code.com at its clean address (no .html), keeping ?query and #hash (card.html?u=… goes to /card?u=…).
 Any other address under /Kitten-Code/ is caught by 404.html.
 
 Usage (CI, see .github/workflows/deploy.yml):  python3 scripts/redirect_pages.py public
 """
 import html
+import json
+import re
 import sys
 from pathlib import Path
 
@@ -19,13 +21,20 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://kitten-code.com/"
 REPO_PATH = "/Kitten-Code/"  # the project-site prefix on github.io
 
-# The same public pages Vercel serves (.vercelignore allowlist)
-PAGES = ["index.html", "trust.html", "privacy.html", "terms.html", "cookies.html", "card.html", "folio.html", "cv.html"]
-FOLDERS = ["services", "team-profile", "back-office"]
+# The public pages, by their old file names (app/_site/data/seo.json, written by scripts/seo.py), plus the
+# pages the back office links to. kitten-code.com serves them without .html (services/index.html -> /services).
+PAGES = list(json.loads((ROOT / "app/_site/data/seo.json").read_text(encoding="utf-8"))["pages"]) + ["card.html", "folio.html", "cv.html"]
+FOLDERS = ["back-office"]  # static HTML that keeps its .html address
+
+
+def clean(rel):
+    if rel.startswith("back-office/"):
+        return rel
+    return re.sub(r"\.html$", "", re.sub(r"(^|/)index\.html$", "", rel))
 
 
 def stub(rel):
-    target = BASE + ("" if rel == "index.html" else rel)
+    target = BASE + clean(rel)
     t = html.escape(target, quote=True)
     return (
         "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n"
@@ -46,6 +55,7 @@ NOT_FOUND = (
     "<script>\n"
     f"var p = location.pathname, pre = {REPO_PATH!r};\n"
     "var rest = p.indexOf(pre) === 0 ? p.slice(pre.length) : p.replace(/^\\//, '');\n"
+    "if (rest.indexOf('back-office/') !== 0) rest = rest.replace(/(^|\\/)index\\.html$/, '').replace(/\\.html$/, '');\n"
     f"location.replace({BASE!r} + rest + location.search + location.hash);\n"
     "</script>\n"
     "</head><body>\n"
@@ -57,7 +67,7 @@ NOT_FOUND = (
 def main(out_dir):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    rels = [p for p in PAGES if (ROOT / p).exists()]
+    rels = list(PAGES)
     for folder in FOLDERS:
         rels += [str(p.relative_to(ROOT)) for p in sorted((ROOT / folder).rglob("*.html"))]
     for rel in rels:
