@@ -184,7 +184,7 @@ export function askUI() {
       text.match(/我叫([\p{L}]{1,10})/u) || text.match(/名前は([\p{L}]{1,10}?)(?:です|だよ|。|$)/u) ||
       text.match(/제 이름은\s*([\p{L}]{1,10}?)(?:입니다|이에요|예요|이야|야)/u);
     // drop the polite ending Thai speakers add: ครับ ค่ะ นะ จ้า
-    return m ? m[1].replace(/(ครับ|ค่ะ|คะ|นะ|จ้า|จ้ะ|จ้ะ)+$/, '').slice(0, 20) : '';
+    return m ? m[1].replace(/(?:จ้ะ|จ้า|ครับ|ค่ะ|คะ|นะ)+$/, '').slice(0, 20) : '';
   }
   // now and then, a friendly nudge after a real answer (never twice in a row)
   function nudge(html: string) {
