@@ -14,7 +14,7 @@ const FIELDS = [
 const LIMITS = { name: 80, nameEn: 80, position: 80, positionEn: 80, tagline: 200, phone: 30, phone2: 30, linkedin: 200, portfolio: 200, tiktok: 200, youtube: 200, email: 100, line: 50, website: 200, facebook: 200, instagram: 200, address: 200 };
 const ACC_BG = { brand: '#ff4a17', blue: '#0a72e8', violet: '#5b3cc4', green: '#16803c', amber: '#a15c00', rose: '#c2255c', ink: '#1c1b19' };
 const BASE = new URL('/card', location.href);
-const urlOf = (slug) => `${BASE.origin}${BASE.pathname}?u=${slug}`;
+const urlOf = (slug) => `${BASE.origin}${BASE.pathname}?u=${encodeURIComponent(slug)}`;
 
 const draftKey = () => `kc_card_draft_${uid}`;
 let draftTimer = 0, photo = '', me, uid, saved = null, savedSlug = '', accent = 'blue', mount, userDoc = {}, dirty = false;

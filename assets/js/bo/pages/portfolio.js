@@ -10,7 +10,7 @@ const BASIC = [['name', 'ชื่อ–นามสกุล *', 'text', 1, 80]
 const ITEM_F = [['title', 'ชื่อผลงาน', 'text', 1, 100], ['role', 'บทบาท', 'text', 0, 80], ['year', 'ปี', 'text', 0, 20], ['link', 'ลิงก์ผลงาน', 'text', 1, 200], ['tags', 'แท็ก (คั่นด้วยจุลภาค)', 'text', 1, 120], ['desc', 'รายละเอียด', 'textarea', 1, 500]];
 const AC_BG = { brand: '#ff4a17', blue: '#0a72e8', violet: '#5b3cc4', green: '#16803c', amber: '#a15c00', rose: '#c2255c', ink: '#1c1b19' };
 const BASE = new URL('/folio', location.href);
-const urlOf = (slug) => `${BASE.origin}${BASE.pathname}?u=${slug}`;
+const urlOf = (slug) => `${BASE.origin}${BASE.pathname}?u=${encodeURIComponent(slug)}`;
 const draftKey = () => `kc_folio_draft_${uid}`;
 
 let canAuto = false, autoTimer = 0, me, uid, saved = null, savedSlug = '', userDoc = {}, dirty = false, draftTimer = 0;

@@ -1672,7 +1672,7 @@
   var MONTHS = { 'มกราคม': 'January', 'กุมภาพันธ์': 'February', 'มีนาคม': 'March', 'เมษายน': 'April', 'พฤษภาคม': 'May', 'มิถุนายน': 'June', 'กรกฎาคม': 'July', 'สิงหาคม': 'August', 'กันยายน': 'September', 'ตุลาคม': 'October', 'พฤศจิกายน': 'November', 'ธันวาคม': 'December',
     'ม.ค.': 'Jan', 'ก.พ.': 'Feb', 'มี.ค.': 'Mar', 'เม.ย.': 'Apr', 'พ.ค.': 'May', 'มิ.ย.': 'Jun', 'ก.ค.': 'Jul', 'ส.ค.': 'Aug', 'ก.ย.': 'Sep', 'ต.ค.': 'Oct', 'พ.ย.': 'Nov', 'ธ.ค.': 'Dec' };
   var DAYS = { 'อาทิตย์': 'Sunday', 'จันทร์': 'Monday', 'อังคาร': 'Tuesday', 'พุธ': 'Wednesday', 'พฤหัสบดี': 'Thursday', 'ศุกร์': 'Friday', 'เสาร์': 'Saturday' };
-  var MONTH_RE = new RegExp('(\\d{1,2})?\\s*(' + Object.keys(MONTHS).map(function (m) { return m.replace(/\./g, '\\.'); }).join('|') + ')\\s*(\\d{4})?', 'g');
+  var MONTH_RE = new RegExp('(\\d{1,2})?\\s*(' + Object.keys(MONTHS).map(function (m) { return m.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&'); }).join('|') + ')\\s*(\\d{4})?', 'g');
 
   // Dates and times written the Thai way ("วันจันทร์ที่ 14 ธันวาคม 2569 · 10:09 น.")
   function dates(s) {

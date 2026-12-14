@@ -7,7 +7,13 @@ const $ = (id) => document.getElementById(id);
 const MAX_LINKS = 5, DAY = 864e5;
 let uid = '', links = [], busy = false;
 
-const token = () => { const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789', a = crypto.getRandomValues(new Uint32Array(24)); return [...a].map((n) => abc[n % abc.length]).join(''); };
+// a 24-letter link key; each letter is picked evenly (bytes that would favour the first letters are skipped)
+const token = () => {
+    const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789', max = 256 - (256 % abc.length);
+    let out = '';
+    while (out.length < 24) for (const n of crypto.getRandomValues(new Uint8Array(32))) if (n < max && out.length < 24) out += abc[n % abc.length];
+    return out;
+};
 const when = (v) => (v && typeof v.toDate === 'function' ? v.toDate() : v && v.seconds ? new Date(v.seconds * 1000) : new Date(v));
 const urlOf = (id) => new URL('/cv?k=' + id, location.href).href;
 
